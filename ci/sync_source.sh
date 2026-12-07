@@ -16,7 +16,7 @@ mkdir -p $R/ci $R/.github/workflows
 cp $SRC/gha/ci/*.sh $R/ci/ && cp $SRC/gha/workflows/*.yml $R/.github/workflows/ && cp $SRC/gha/GHA.md $R/GHA.md && cp $SRC/gha/gitignore $R/.gitignore
 rm -f $R/.github/workflows/probe.yml $R/probe.py
 # guardia: la chiave non deve mai entrare nel repo
-if [ -s $SRC/secrets/odds_api_key ] && grep -rqF -- "$(cat $SRC/secrets/odds_api_key)" $R --exclude-dir=.git; then echo "SYNC_FAILED: chiave Odds API nel sorgente"; exit 1; fi
+if [ -s $SRC/secrets/odds_api_key ] && grep -rqF --exclude-dir=.git -- "$(cat $SRC/secrets/odds_api_key)" $R; then echo "SYNC_FAILED: chiave Odds API nel sorgente"; exit 1; fi
 if [ -n "$(find $R -path $R/.git -prune -o \( -name '*.keystore' -o -name '*.jks' -o -name 'odds_api_key' -o -name 'id_*' \) -print)" ]; then echo "SYNC_FAILED: file sensibile nel sorgente"; exit 1; fi
 cd $R && git add -A && git status --short | head -40
 if [ "$1" = "--push" ]; then
