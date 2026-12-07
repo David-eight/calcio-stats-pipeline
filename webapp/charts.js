@@ -35,7 +35,7 @@ function chPool(id,p){ const L=LEAGUE_OF[p.t]; const mr=CHS.cmp==="mantra"?((typ
     out.push([q,P,LL]); })));
   return {pool:out,minM,mr,L}; }
 function chDesc(p,minM,mr,L){ const g=(GRP[p.g]||"").toLowerCase(); return CHS.cmp==="top5"?`${g} dei Top 5 con almeno ${minM}′`:CHS.cmp==="lega"?`${p.g==="P"?"portieri":"giocatori di movimento"} della ${L.n} con almeno ${minM}′`:CHS.cmp==="mantra"?`ruolo Mantra ${MR[mr]||mr} in Serie A, almeno ${minM}′`:`${g} della ${L.n} con almeno ${minM}′`; }
-function chSet(k,v,id,isT){ (isT?TCHS:CHS)[k]=v; if(isT) viewTeam(+id,"gr"); else viewPlayer(id,"gr"); }
+function chSet(k,v,id,isT){ (isT?TCHS:CHS)[k]=v; if(isT) viewTeam(+id,"gr"); else viewPlayer(id,"map"); }
 function chSpec(pts,yk,yl,xk,xl,diag,title,legend){ const NAR=window.innerWidth<640;
   // etichette: il soggetto + i ~5 punti più estremi (distanza normalizzata dalla mediana)
   const xs=pts.map(q=>q.x), ys=pts.map(q=>q.y), mx=scMed(xs), my=scMed(ys), rx=(Math.max(...xs)-Math.min(...xs))||1, ry=(Math.max(...ys)-Math.min(...ys))||1;

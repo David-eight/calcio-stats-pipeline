@@ -13,7 +13,7 @@ const NI={rank:"M3 21h18M5 21v-7h4v7M10 21V5h4v16M15 21v-10h4v10",home:"M3 11l9-
  target:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01",grid:"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",filter:"M3 5h18l-7 8v6l-4 2v-8z",
  sort:"M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4",hash:"M5 9h14M5 15h14M10 3L8 21M16 3l-2 18",dot:"M12 13a1 1 0 1 0 0-.1"};
 function ico(n,c){ return `<svg class="ic${c?" "+c:""}" viewBox="0 0 24 24" aria-hidden="true"><path d="${NI[n]||NI.dot}"/></svg>`; }
-const SEC_IC={top:"rank",pan:"home",fo:"chart",sim:"swap",stat:"bars",adv:"chart",imp:"bolt",pj:"arrow",cp:"flag",gr:"dots",cal:"cal",rosa:"users",car:"clock",sto:"clock",info:"info",list:"list",str:"bolt",met:"flask",combo:"layers",
+const SEC_IC={val:"bolt",map:"dots",top:"rank",pan:"home",fo:"chart",sim:"swap",stat:"bars",adv:"chart",imp:"bolt",pj:"arrow",cp:"flag",gr:"dots",cal:"cal",rosa:"users",car:"clock",sto:"clock",info:"info",list:"list",str:"bolt",met:"flask",combo:"layers",
  form:"users",h2h:"swap",odds:"ticket",pron:"target",stats:"bars",mk:"ticket",tab:"grid",grp:"grid",ko:"trophy",cls:"list",tl:"list"};
 function secIc(id,l){ if(SEC_IC[id]) return SEC_IC[id]; l=(l||"").toLowerCase();
   return /classific/.test(l)?"list":/calend|giornat/.test(l)?"cal":/grafic/.test(l)?"dots":/statist/.test(l)?"bars":/formaz|rosa/.test(l)?"users":/tabell|giron/.test(l)?"grid":/quot|mercat/.test(l)?"ticket":/metod|backtest/.test(l)?"flask":"grid"; }

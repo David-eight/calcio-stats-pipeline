@@ -145,22 +145,45 @@ function viewLeague(id){
   $("#app").innerHTML = `<h2>${esc(L.n)} <span class="muted">${esc(L.c)} · ${esc(D.meta.stagione)}</span> </h2>
   <div class="card"><h3>Classifica <span class="muted">tocca una squadra per la rosa</span></h3>${standings(L)}</div>`;
 }
+/* ===== fase 3 · schede: alias delle vecchie sezioni (link #/t/id/gr, #/p/id/adv…) ===== */
+const TEAM_ALIAS={pan:"pan",fo:"fo",stat:"stat",cp:"stat",gr:"stat",cal:"cal",rosa:"rosa"};
+const PLAYER_ALIAS={pan:"pan",fo:"fo",stat:"stat",adv:"stat",cp:"stat",val:"val",imp:"val",pj:"val",map:"map",gr:"map",car:"car",sim:"car",sto:"car"};
+const TEAM_GSEC=["team-stat","team-cp","team-ov"];
+function stgOpenLater(sec,title){ setTimeout(()=>{ document.querySelectorAll(`.stg[data-sec="${sec}"]`).forEach(c=>{ if(title==null||c.dataset.g===title){ c.classList.add("open"); const b=c.querySelector(".stg-h"); if(b) b.setAttribute("aria-expanded","true"); const d=c.querySelector(".stg-b"); if(d) d.removeAttribute("inert"); } }); },0); }
+function scrollLater(sel){ setTimeout(()=>{ const e=document.querySelector(sel); if(e){ const y=e.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hh"))||0)-8; window.scrollTo(0,Math.max(0,y)); } },60); }
+function cmpIcon(href,label){ return `<a class="cmpi" href="${href}" aria-label="${esc(label)}" title="${esc(label)}">${ico("swap")}</a>`; }
 function viewTeam(id,tab){
   const t=TEAMS[id], L=LEAGUE_OF[id]; if(!t) return viewLeague();
   setLeagueChip(L.id);
+  const raw=tab||""; if(raw==="gr") TMODE[id]="graf"; else if(raw==="stat"||raw==="cp") TMODE[id]="list";
   const by={P:[],D:[],C:[],A:[]}; t.p.forEach(pid=>{const p=D.P[pid]; if(p) by[p.g||"C"].push([pid,p]);});
   const cols = Object.entries(by).filter(([g,a])=>a.length).map(([g,a])=>{
     a.sort((x,y)=>(sv(y[1],"min")||0)-(sv(x[1],"min")||0));
     return `<div class="card"><h3>${GRP[g]} <span class="muted">${a.length}</span></h3><div class="plist">${a.map(([pid,p])=>`<a href="#/p/${pid}"><span class="pl-n"><span class="num">${p.sh||""}</span><span class="ell">${esc(p.n)}</span></span><span class="pl-r">${sv(p,"rt")!=null?rtBadge(sv(p,"rt")):""}<span class="small">${sv(p,"min")?fmt(sv(p,"min"),"i")+"′ · "+(sv(p,"g")||0)+"G "+(sv(p,"a")||0)+"A":"nessun minuto"}</span></span></a>`).join("")}</div></div>`;}).join("");
   const T=D.TS&&D.TS[t.id];
-  const kp=`<div class="kpis big">${[[t.rk+"°","posizione"],[t.pts,"punti"],[t.gf+"-"+t.ga,"gol fatti-subiti"],[t.poss!=null?fmt(t.poss,"d1")+"%":ND,"possesso medio"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")}${t.coach?`<div class="kpi wide"><b class="ell" title="${esc(t.coach)}">${esc(t.coach)}</b><span>allenatore</span></div>`:""}</div>`;
-  $("#app").innerHTML = pageHead({crest:crest(t.n,t.col,44), title:t.n, sub:`<a href="#/l/${L.id}">${esc(L.n)}</a> · ${t.rk}° · ${t.pts} pt`, act:`<a class="chip act" href="#/tc/${t.id}/">Confronta</a>`, chips:(T?`<span class="small">Forma</span>${formChips(T.f5)}`:"")+xTeamLinks(t)})
-   + segTabs("team",[["pan","Panoramica",kp+teamOverview(t,L)],["fo","Trend di forma",typeof frTeamTab==="function"?frTeamTab(t):""],["stat","Statistiche",teamStatsHTML(t,x=>x!=="Calci piazzati","team-stat")],["cp","Calci piazzati",teamStatsHTML(t,x=>x==="Calci piazzati","team-cp")],["cal","Calendario",teamCalendar(t,L)],["rosa","Rosa",`<div class="grid g2">${cols}</div>`],["gr","Grafici",typeof teamCharts==="function"?teamCharts(t):""]],tab);
+  const xl=xTeamLinks(t);
+  const head=`<div class="c3hd"><div class="c3hd-top">${crest(t.n,t.col,48)}<div class="c3hd-t"><div class="c3hd-n" title="${esc(t.n)}">${esc(t.n)}</div><div class="c3hd-s">${esc(L.n)} · ${t.rk}° · ${t.pts} pt${t.coach?` · <span title="Allenatore">All. ${esc(t.coach)}</span>`:""}</div>${xl?`<div class="c3hd-x">${xl}</div>`:""}</div>${cmpIcon(`#/tc/${t.id}/`,"Confronta con un'altra squadra")}</div>${T&&T.f5&&T.f5.length?`<div class="c3hd-f" aria-label="Forma ultime 5"><span class="small">Forma</span>${formChips(T.f5)}</div>`:""}
+   <div class="ckpis k4">${[[t.pts,"Punti"],[`${t.gf}-${t.ga}`,"Gol F-S"],[T?fmt(tv(t.id,"xg"),"d1"):ND,"xG fatti"],[t.poss!=null?fmt(t.poss,"d1")+"%":ND,"Possesso"]].map(k=>`<div class="ckpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")}</div>`;
+  const ntab=TEAM_ALIAS[raw]||null;
+  $("#app").innerHTML = head + segTabs("team",[["pan","Panoramica",teamPan(t,L)],["fo","Forma",typeof frTeamTab==="function"?frTeamTab(t):""],["stat","Statistiche",teamStatsMerged(t)],["cal","Partite",teamCalendar(t,L)],["rosa","Rosa",`<div class="grid g2">${cols}</div>`]],ntab);
+  if(raw==="cp") stgOpenLater("team-cp","Calci piazzati");
 }
-function statTables(p,flt,sec){
+const TMODE={};
+function teamStatsMerged(t){
+  const T=D.TS&&D.TS[t.id]; const graf=TMODE[t.id]==="graf"; const charts=typeof teamCharts==="function"?teamCharts(t):"";
+  const sw=charts?`<div class="segsw" role="tablist" aria-label="Lista o grafici"><button type="button" role="tab" aria-selected="${!graf}" class="${graf?"":"on"}" onclick="teamMode(${t.id},'list')">Lista</button><button type="button" role="tab" aria-selected="${graf}" class="${graf?"on":""}" onclick="teamMode(${t.id},'graf')">Grafici</button></div>`:"";
+  if(graf&&charts) return `<div class="stgbar">${sw}</div><div id="tstatbox">${charts}</div>`;
+  return `<div class="stgbar">${sw}${stgTools(TEAM_GSEC.join(","))}</div><div id="tstatbox">${teamStatsHTML(t,null,"team-stat")}</div>`;
+}
+function teamMode(id,m){ TMODE[id]=m; const box=document.getElementById("tstatbox"); if(!box) return viewTeam(id,"stat");
+  const t=TEAMS[id]; const pane=box.closest(".tpane")||box.parentElement; const wrap=pane.querySelector(".stgbar");
+  const tmp=document.createElement("div"); tmp.innerHTML=teamStatsMerged(t); const nb=tmp.querySelector(".stgbar"), nx=tmp.querySelector("#tstatbox");
+  if(wrap&&nb) wrap.replaceWith(nb); box.replaceWith(nx); }
+function statTables(p,flt,sec,split){
   sec=sec||"player-stat";
   const isGK = p.g==="P";
   return D.meta.groups.filter(([title])=>!flt||flt(title)).map(([title,items])=>{
+    const gsec=split?(BASEG.has(title)?"player-stat":title==="Calci piazzati"?"player-cp":"player-adv"):sec; /* fase 3: memoria cs_stg_open conservata */
     if(title==="Portiere" && !isGK) return "";
     const prev=[], pcts=[]; let nRows=0;
     const rows = items.map(([k,l,f,k90,tip])=>{ const v=sv(p,k), v90=k90?sv(p,k90):null; const [pc,nt,pt]=pPct(p,k,k90); 
@@ -176,7 +199,7 @@ function statTables(p,flt,sec){
     if(rows.every(r=>r[0]==null&&r[1]==null)) return "";
     if(isGK && ["Attacco","Tiri","Dribbling e possesso","Duelli","Difesa"].includes(title)) return "";
     const table=`<table><tr><th>Statistica</th><th>Totale</th><th>Per 90′</th><th title="Percentile vs stesso ruolo nello stesso campionato (minimo ${D.meta.minR}′); per 90′ quando disponibile">Pct.</th></tr>${rows.map(r=>r[2]).join("")}</table>`;
-    return stgCard(sec, title, table, stgPreview(prev, pcts), nRows);
+    return stgCard(gsec, title, table, stgPreview(prev, pcts), nRows);
   }).join("");
 }
 function careerHistory(p){
@@ -189,26 +212,53 @@ function careerHistory(p){
 }
 function viewPlayer(id,tab){
   const p=D.P[id]; if(!p) return viewLeague(); const t=TEAMS[p.t]||{}, L=LEAGUE_OF[p.t]; setLeagueChip(L&&L.id);
+  const raw=tab||""; const ntab=PLAYER_ALIAS[raw]||null;
   const a=p.b?age(p.b):(p.ag||null), mn=sv(p,"min");
   const facts=[["Data di nascita",p.b?dateIt(p.b)+(a!=null?` (${a} anni)`:""):null],["Nazionalità",p.nat],["Altezza",p.h?p.h+" cm":null],["Piede",p.ft],["Ruolo",p.pos||GRP[p.g]],["Valore di mercato",p.mv]];
   const radar = p.r && D.meta.radar[p.g] ? `<div class="card"><h3>Radar percentili <span class="muted">vs ${esc(GRP[p.g].toLowerCase())} della ${esc(L.n)} (${p.rn})</span>${info(D.meta.radarNote)}</h3>${(mn||0)<D.meta.minR?`<div class="small">Meno di ${D.meta.minR} minuti: percentili indicativi.</div>`:""}${radarSvg(p.r,D.meta.radar[p.g])}</div>`:"";
   const rt=sv(p,"rt");
-  const head=pageHead({crest:`<span class="pav">${avatar(+id,p)}</span>`, title:p.n, sub:`<a href="#/t/${t.id}">${esc(t.n||"")}</a> · ${esc(p.pos||GRP[p.g]||"")}${p.sh?" · n. "+p.sh:""}`, act:`<a class="chip act" href="#/c/${id}/">Confronta</a>`,
-    chips:`${rt!=null?`${rtBadge(rt,true)}<span class="small">voto medio</span>`:""}${a!=null?`<span class="kc">${a} anni</span>`:""}${p.nat?`<span class="kc ell" title="${esc(p.nat)}">${esc(p.nat)}</span>`:""}${mn!=null?`<span class="kc">${fmt(mn,"i")}′</span>`:""}`});
-  const pan=`<div class="card"><div class="facts">${facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]==null?ND:esc(f[1])}</b></div>`).join("")}</div>
-    <div class="kpis big">${[["mp","Presenze","i"],["min","Minuti","i"],["g","Gol","i"],["a","Assist","i"],["xg","xG","d2"],["xa","xA","d2"]].map(k=>`<div class="kpi"><b>${fmt(sv(p,k[0]),k[2])}</b><span>${k[1]}</span></div>`).join("")}</div></div>
-  <div class="grid g3" style="margin-top:12px">
-   ${impMini(id,p)}
-   ${p.pp&&p.pp.length?`<div class="card"><h3>Posizioni più giocate${info("Ruoli occupati e numero di partite in ciascuno (FotMob, ultime stagioni). Attacco verso destra.")}</h3>${posSvg(p.pp)}<div class="legend">${p.pp.slice().sort((a,b)=>b[2]-a[2]).map(x=>`<span>${esc(x[1])}: ${x[2]}</span>`).join("")}</div></div>`:""}
-   ${p.hm?`<div class="card"><h3>Heat map ${esc(lgSeason(L))}${info("Densità dei tocchi in campionato, attacco verso destra.")}</h3>${heatSvg(p.hm)}</div>`:`<div class="card"><h3>Heat map</h3><div class="small">Non disponibile per questo giocatore.</div></div>`}
-   ${p.sm&&p.sm.length?`<div class="card"><h3>Shot map <span class="muted">${p.sm.length} tiri</span></h3>${shotSvg(p.sm)}</div>`:""}
-   ${radar}
-  </div>`;
-  const st=p.v?`<div class="small" style="margin:0 2px 8px">${esc(L.n)} ${esc(lgSeason(L))} · percentile vs ${esc((GRP[p.g]||"").toLowerCase())} del campionato</div><div class="grid g2">${statTables(p,x=>x!=="Calci piazzati")}</div>`:`<div class="card">Nessuna presenza in ${esc(L.n)} in questa stagione.</div>`;
-  const cp=p.v?stgTools("player-cp")+statTables(p,x=>x==="Calci piazzati","player-cp"):"";
+  const sub=[t.n,p.pos||GRP[p.g],p.sh?"n. "+p.sh:null,a!=null?a+" anni":null,p.nat].filter(Boolean).map(esc).join(" · ");
+  const ga=`${sv(p,"g")??0} gol · ${sv(p,"a")??0} assist`;
+  const head=`<div class="c3hd"><div class="c3hd-top"><span class="pav">${avatar(+id,p)}</span><div class="c3hd-t"><div class="c3hd-n" title="${esc(p.n)}">${esc(p.n)}</div><div class="c3hd-s">${sub}</div></div>${rt!=null?`<div class="c3hd-rt" title="Voto medio">${rtBadge(rt,true)}</div>`:""}${cmpIcon(`#/c/${id}/`,"Confronta con un altro giocatore")}</div>
+   <div class="ckpis k3">${[[fmt(sv(p,"mp"),"i"),"Presenze"],[fmt(mn,"i"),"Minuti"],[ga,""]].map((k,i)=>i<2?`<div class="ckpi"><b>${k[0]}</b><span>${k[1]}</span></div>`:`<div class="ckpi"><b>${sv(p,"g")??ND}</b><span>Gol · <b class="inl">${sv(p,"a")??ND}</b> assist</span></div>`).join("")}${``}</div>`;
+  /* Panoramica: impatto (riassunto) + percentili del radar in righe + giocatori simili (anteprima) + anagrafica */
+  const pan=impMini(id,p)+pPctList(id,p,L)+simPreview(id,p)
+   +`<div class="card"><h3>Anagrafica</h3><div class="facts">${facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]==null?ND:esc(f[1])}</b></div>`).join("")}</div>
+    <div class="kpis">${[["xg","xG","d2"],["xa","xA","d2"],["st","Da titolare","i"]].map(k=>`<div class="kpi"><b>${fmt(sv(p,k[0]),k[2])}</b><span>${k[1]}</span></div>`).join("")}</div></div>`;
+  const maps=(p.pp&&p.pp.length?`<div class="card"><h3>Posizioni più giocate${info("Ruoli occupati e numero di partite in ciascuno (FotMob, ultime stagioni). Attacco verso destra.")}</h3>${posSvg(p.pp)}<div class="legend">${p.pp.slice().sort((a,b)=>b[2]-a[2]).map(x=>`<span>${esc(x[1])}: ${x[2]}</span>`).join("")}</div></div>`:"")
+   +(p.hm?`<div class="card"><h3>Heat map ${esc(lgSeason(L))}${info("Densità dei tocchi in campionato, attacco verso destra.")}</h3>${heatSvg(p.hm)}</div>`:`<div class="card"><h3>Heat map</h3><div class="small">Non disponibile per questo giocatore.</div></div>`)
+   +(p.sm&&p.sm.length?`<div class="card"><h3>Shot map <span class="muted">${p.sm.length} tiri</span></h3>${shotSvg(p.sm)}</div>`:"")
+   +radar;
+  const charts=typeof playerCharts==="function"?playerCharts(id,p):"";
+  const map=`<div class="grid g2">${maps}</div>${charts?`<h3 class="subh">Grafici di confronto</h3>${charts}`:""}`;
   const BH=p.v?`<div class="small" style="margin:0 2px 8px">${esc(L.n)} ${esc(lgSeason(L))} · percentile vs ${esc((GRP[p.g]||"").toLowerCase())} della competizione</div>`:"";
-  const sb=p.v?BH+stgTools("player-stat")+`<div class="grid g2">${statTables(p,x=>BASEG.has(x),"player-stat")}</div>`:st, sa=p.v?BH+stgTools("player-adv")+`<div class="grid g2">${statTables(p,x=>!BASEG.has(x)&&x!=="Calci piazzati"&&x!==IMPG,"player-adv")}</div>`:"";
-  $("#app").innerHTML = head + segTabs("player",[["pan","Panoramica",pan],["fo","Trend di forma",typeof frPlayerTab==="function"?frPlayerTab(id,p):""],["stat","Statistiche base",sb],["adv","Statistiche avanzate",sa],["imp","Impatto e valore",impTab(id,p)],["pj","Proiezione in campionato",typeof pjTab==="function"?pjTab(id,p):""],["gr","Grafici",typeof playerCharts==="function"?playerCharts(id,p):""],["sim","Giocatori simili",typeof simTab==="function"?simTab(id,p):""],["cp","Calci piazzati",cp?`<div class="grid g2">${cp}</div>`:""],["sto","Storico",careerHistory(p)]],tab);
+  const stat=p.v?BH+`<div class="stgbar">${stgTools("player-stat,player-adv,player-cp")}</div><div class="grid g2">${statTables(p,x=>x!==IMPG,null,true)}</div>`:`<div class="card">Nessuna presenza in ${esc(L.n)} in questa stagione.</div>`;
+  const val=`<div id="pval-imp">${impTab(id,p)}</div>`+(typeof pjTab==="function"?`<h3 class="subh" id="pval-pj">Proiezione in campionato</h3>${pjTab(id,p)}`:"");
+  const car=(typeof simTab==="function"?simTab(id,p):"")+(careerHistory(p)||`<div class="card small">Storico n.d. per questo giocatore.</div>`);
+  $("#app").innerHTML = head + segTabs("player",[["pan","Panoramica",pan],["fo","Forma",typeof frPlayerTab==="function"?frPlayerTab(id,p):""],["stat","Statistiche",stat],["val","Valore",val],["map","Mappe e grafici",map],["car","Carriera e simili",car]],ntab);
+  if(raw==="cp") stgOpenLater("player-cp","Calci piazzati");
+  if(raw==="pj") scrollLater("#pval-pj");
+  if(raw==="sto") scrollLater('.tpane[data-key="player"][data-tab="car"] .card h3');
+  if(ntab==="car") setTimeout(()=>{ if(document.querySelector(".tpane.on #simbox")) simKick(); },0);
+}
+/* righe percentile (assi del radar) con valore e barra colorata */
+function pPctList(id,p,L){
+  const keys=D.meta.radarK&&D.meta.radarK[p.g], labels=D.meta.radar&&D.meta.radar[p.g]; if(!keys||!labels||!p.r||!p.v) return "";
+  const rows=keys.map((k,i)=>{ const pc=p.r[i]; if(pc==null) return ""; const v=sv(p,k);
+    return `<div class="ppl"><span class="ppl-n ell">${esc(labels[i])}</span><b class="ppl-v">${v==null?ND:fmtT(v)}</b>${pctCell(pc,false)}</div>`; }).join("");
+  if(!rows) return "";
+  return `<div class="card"><div class="pch"><h3>Percentili <span class="muted">vs ${esc((GRP[p.g]||"").toLowerCase())}</span></h3><a class="pmore" href="javascript:void 0" onclick="segGo('player','stat')">Statistiche ›</a></div>${(sv(p,"min")||0)<D.meta.minR?`<div class="small">Meno di ${D.meta.minR} minuti: percentili indicativi.</div>`:""}<div class="ppls">${rows}</div></div>`;
+}
+function simPreview(id,p){ setTimeout(()=>simPrevKick(id),0);
+  return `<div class="card" id="simprev" data-id="${esc(id)}"><div class="pch"><h3>Giocatori simili</h3><a class="pmore" href="javascript:void 0" onclick="segGo('player','car')">Tutti ›</a></div><div class="small">Caricamento…</div></div>`; }
+function simPrevKick(id){ const el=document.getElementById("simprev"); if(!el||String(el.dataset.id)!==String(id)) return;
+  const body=h=>{ const e=document.getElementById("simprev"); if(e&&String(e.dataset.id)===String(id)){ const old=e.querySelector(".small,.simpv"); if(old) old.remove(); e.insertAdjacentHTML("beforeend",h); } };
+  if(!window.SIMV){ if(typeof simLoad==="function") simLoad().then(()=>simPrevKick(id),()=>body(`<div class="small">Giocatori simili n.d.</div>`)); return; }
+  const S=window.SIMV, me=S.P[id]; if(!me){ body(`<div class="small">Giocatori simili n.d.: servono almeno ${S.minR}′ in campionato.</div>`); return; }
+  const [g,lid]=me, ks=S.roles[g], q=me[8], dims=ks.map((k,j)=>q[j]>=0?j:-1).filter(j=>j>=0); const res=[];
+  for(const cid in S.P){ if(cid===String(id)) continue; const c=S.P[cid]; if(c[0]!==g) continue; let s=0,n=0; for(const j of dims){ const b=c[8][j]; if(b<0) continue; const e=q[j]-b; s+=e*e; n++; } if(n<Math.max(4,Math.ceil(dims.length*0.7))) continue; res.push([100-Math.sqrt(s/n),cid,c]); }
+  res.sort((a,b)=>b[0]-a[0]);
+  body(`<div class="simpv">${res.slice(0,3).map(([sm,cid,c])=>`<a class="ppr" href="#/p/${cid}"><span class="pav sm">${typeof avatar==="function"?avatar(+cid,D.P[cid]||{n:c[2]}):""}</span><span class="ppn"><b class="ell">${esc(c[2])}</b><small class="ell">${esc(c[3]||"")} · ${esc(S.L[c[1]]||"")}</small></span><b class="ppv">${Math.round(sm)}%</b></a>`).join("")||`<div class="small">Nessun giocatore simile.</div>`}</div>`);
 }
 function viewInfo(){
   const cov=D.meta.copertura;
@@ -309,9 +359,9 @@ document.addEventListener("click", e=>{
   if(!e.target.closest) return;
   const all=e.target.closest("[data-stg-all]");
   if(all){
-    const sec=all.getAttribute("data-sec");
+    const sec=all.getAttribute("data-sec"), secs=sec.split(",");
     const open=all.getAttribute("data-stg-all")==="1";
-    document.querySelectorAll(".stg").forEach(card=>{ if(card.dataset.sec===sec) stgApply(card, open); });
+    document.querySelectorAll(".stg").forEach(card=>{ if(secs.includes(card.dataset.sec)) stgApply(card, open); });
     return;
   }
   const h=e.target.closest(".stg-h");
@@ -512,9 +562,10 @@ function mrow(r,me){ const played=r[7]===1, live=r[7]===2, canc=r[7]===3, link=(
   const inner=`${tcol}<div class="mr-teams">${side(r[3],r[5],r[6])}${side(r[4],r[6],r[5])}</div><div class="mr-r">${res}${link?`<span class="chev">›</span>`:""}</div>`;
   return link?`<a class="mrow" href="#/m/${r[0]}">${inner}</a>`:`<div class="mrow">${inner}</div>`; }
 function formChips(f){ return (f||[]).map(r=>`<a class="fpill ${r[5]==="V"?"w":r[5]==="N"?"d":"l"}" href="#/m/${r[0]}" title="${esc((r[2]?"vs ":"@ ")+tName(r[1])+" "+r[3]+"-"+r[4])}"><b>${r[5]}</b><span>${r[3]}-${r[4]}</span></a>`).join(""); }
-function teamStatTables(ids,cols,flt,sec){
+function teamStatTables(ids,cols,flt,sec,split){
   sec=sec||(ids.length>1?"team-compare":"team-stat");
   return D.meta.tgroups.filter(([title])=>!flt||flt(title)).map(([title,items])=>{
+    const gsec=split?(title==="Calci piazzati"?"team-cp":"team-stat"):sec; /* fase 3: memoria cs_stg_open delle vecchie sezioni conservata */
     const prev=[], pcts=[]; let nRows=0;
     const rows=items.map(([k,l,f,tip])=>{ const vals=ids.map(id=>tv(id,k)); if(vals.every(v=>v==null)) return "";
       nRows++;
@@ -528,8 +579,14 @@ function teamStatTables(ids,cols,flt,sec){
       return `<tr class="lbrow" data-lb="t|${ids.join(",")}|${k}"><td>${esc(l)}${info(tip)}</td>${vals.map((v,i)=>{ const [pc,nt,pt]=pcs[i]; return ids.length===1?`<td>${fmt(v,f)}</td><td>${v==null?"":pctCell(pc,nt,pt)}</td>`:`<td class="${i===win?"win":""}">${fmt(v,f)}<div>${v==null?"":pctCell(pc,nt,pt)}</div></td>`; }).join("")}</tr>`; }).join("");
     if(!rows) return "";
     const table=`<table><tr><th>Statistica</th>${cols.map(c=>`<th>${c}</th>`).join("")}${ids.length===1?`<th title="Percentile vs squadre dello stesso campionato">Pct.</th>`:""}</tr>${rows}</table>`;
-    return stgCard(sec, title, table, stgPreview(prev, pcts), nRows);
+    return stgCard(gsec, title, table, stgPreview(prev, pcts), nRows);
   }).join("");
+}
+function teamPan(t,L){
+  const rows=(MD.F[L.id]||[]).filter(r=>(r[3]===t.id||r[4]===t.id)).slice().sort((a,b)=>(a[2]||"").localeCompare(b[2]||""));
+  const nx=rows.filter(r=>r[7]===0).slice(0,3), last=rows.filter(r=>r[7]===1).slice(-3).reverse();
+  const blk=(title,arr)=>arr.length?`<div class="card pad0"><div class="pch" style="padding:12px 14px 0"><h3>${title}</h3><a class="pmore" href="javascript:void 0" onclick="segGo('team','cal')">Tutte ›</a></div><div class="mlist">${arr.map(r=>mrow(r,t.id)).join("")}</div></div>`:"";
+  return blk("Prossime partite",nx)+blk("Ultime partite",last)+teamOverview(t,L);
 }
 function teamOverview(t,L){
   const T=D.TS&&D.TS[t.id]; if(!T) return "";
@@ -541,8 +598,8 @@ function teamOverview(t,L){
    <div class="card"><h3>Radar percentili <span class="muted">vs squadre della ${esc(L.n)}</span>${info("Percentile tra le squadre dello stesso campionato (0 = peggiore, 100 = migliore; per xGA e PPDA conta il valore più basso).")}</h3>${radarSvg(T.r,D.meta.tradar)}</div>
   </div>`;
 }
-function teamStatsHTML(t,flt,sec){ const T=D.TS&&D.TS[t.id]; if(!T) return `<div class="card muted">Statistiche squadra n.d.</div>`; sec=sec||"team-stat"; const h=teamStatTables([t.id],["Valore"],flt,sec); if(!h) return "";
-  return `${stgTools(sec)}<div class="grid g2">${h}</div><p class="small">Medie a partita calcolate dalle statistiche partita FotMob. Calci piazzati dalle situazioni di tiro delle shot map FotMob. Non disponibili: ${esc(D.meta.tnd.join("; "))}.</p>`;
+function teamStatsHTML(t,flt,sec){ const T=D.TS&&D.TS[t.id]; if(!T) return `<div class="card muted">Statistiche squadra n.d.</div>`; sec=sec||"team-stat"; const h=teamStatTables([t.id],["Valore"],flt,sec,true); if(!h) return "";
+  return `<div class="grid g2">${h}</div><p class="small">Medie a partita calcolate dalle statistiche partita FotMob. Calci piazzati dalle situazioni di tiro delle shot map FotMob. Non disponibili: ${esc(D.meta.tnd.join("; "))}.</p>`;
 }
 function teamPicker(id,slot,other){
   return `<div class="picker"><input placeholder="Cerca squadra (tutti i campionati)…" autocomplete="off" oninput="teamPick(${slot},this.value,'${other}')" value="${id&&TEAMS[id]?esc(TEAMS[id].n):""}"><div class="qres" id="tpr${slot}"></div></div>`;

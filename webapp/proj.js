@@ -5,7 +5,7 @@ const PJ_SKIP=new Set(["min","mp","st","dist","spr","tsp","minga"]);
 const PJ_TOTK=new Set(["gar","gav","goff","gdef","gmxg","npgmxg","xgotmxg","amxa","spxg","fkxg"]);
 function pjDefTo(p){ const L=LEAGUE_OF[p.t]; const id=L&&L.id; return id===55?47:55; }
 function pjRowKey(it){ const [k,l,f,k90]=it; if(PJ_SKIP.has(k)) return null; if(k90) return k90; if(k==="war") return "war90"; if((f==="i"&&!NEUTRAL.has(k))||PJ_TOTK.has(k)) return k+"~"; return k; }
-function pjChange(id,v){ PJTO=+v; SEGS.player="pj"; pjEnsure(PJTO).then(()=>viewPlayer(id,"pj"),()=>viewPlayer(id,"pj")); }
+function pjChange(id,v){ PJTO=+v; SEGS.player="val"; pjEnsure(PJTO).then(()=>viewPlayer(id,"pj"),()=>viewPlayer(id,"pj")); }
 function pjTab(id,p){
   const L=LEAGUE_OF[p.t]; if(!p.v||!L) return "";
   if(UEFA_IDS.has(L.id)) return `<div class="card small">Le statistiche di coppa (UEFA) non si proiettano: apri la scheda del giocatore nel suo campionato per la proiezione.</div>`;

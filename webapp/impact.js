@@ -4,7 +4,7 @@ const IMPG="Impatto e valore", BASEG=new Set(["Generale","Attacco","Disciplina"]
 function impMeta(L){ if(!L) return null; return L.x?L.imp:((D.meta.imp||{}).L||{})[L.id]; }
 function impMini(id,p){ const w=sv(p,"war"); if(w==null) return "";
   const [pc]=pPct(p,"war","war90");
-  return `<div class="card imini" onclick="segGo('player','imp')"><h3>Impatto e valore <span class="muted">stima</span></h3><div class="imh"><div><b class="iwar">${fmt(w,"d2")}</b><small>WAR · punti sopra il rimpiazzo</small></div><div><b>${fmt(sv(p,"war90"),"d3")}</b><small>per 90′</small></div></div>${pc!=null?`<div class="small">Percentile vs ${esc(GRP[p.g].toLowerCase())}: <b>${pc}</b></div>${pctCell(pc,false)}`:""}<div class="small" style="margin-top:6px;color:var(--acc)">Apri Impatto e valore ›</div></div>`; }
+  return `<div class="card imini" onclick="segGo('player','val')"><h3>Impatto e valore <span class="muted">stima</span></h3><div class="imh"><div><b class="iwar">${fmt(w,"d2")}</b><small>WAR · punti sopra il rimpiazzo</small></div><div><b>${fmt(sv(p,"war90"),"d3")}</b><small>per 90′</small></div></div>${pc!=null?`<div class="small">Percentile vs ${esc(GRP[p.g].toLowerCase())}: <b>${pc}</b></div>${pctCell(pc,false)}`:""}<div class="small" style="margin-top:6px;color:var(--acc)">Dettagli ›</div></div>`; }
 function impTab(id,p){
   const L=LEAGUE_OF[p.t]; const w=sv(p,"war");
   if(!p.v||w==null) return `<div class="card"><h3>Impatto e valore</h3><div class="small">n.d.: nessun minuto in questa competizione o dati insufficienti.</div></div>`;
