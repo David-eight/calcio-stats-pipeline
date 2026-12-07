@@ -1,0 +1,110 @@
+name: Aggiornamento Calcio Stats
+# 05:00, 18:00, 23:00 ora di Roma. GitHub usa UTC: due serie di orari (ora solare UTC+1 / ora legale UTC+2),
+# il job "gate" lascia passare solo quella giusta per il periodo dell'anno.
+on:
+  schedule:
+    - cron: "2 4,17,22 * * *"   # ora solare (UTC+1): 05:02, 18:02, 23:02 Roma
+    - cron: "2 3,16,21 * * *"   # ora legale (UTC+2): 05:02, 18:02, 23:02 Roma
+  workflow_dispatch:
+    inputs:
+      skip_publish:
+        description: "Non pubblicare su GitHub Pages (prova)"
+        type: boolean
+        default: false
+concurrency:
+  group: calcio-stats-update
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.g.outputs.run }}
+    steps:
+      - id: g
+        run: |
+          OFF=$(TZ=Europe/Rome date +%z)
+          S="${{ github.event.schedule }}"
+          RUN=1
+          if [ "${{ github.event_name }}" = schedule ]; then
+            case "$S" in
+              "2 4,17,22 * * *") [ "$OFF" = "+0100" ] || RUN=0 ;;
+              "2 3,16,21 * * *") [ "$OFF" = "+0200" ] || RUN=0 ;;
+            esac
+          fi
+          echo "Roma $(TZ=Europe/Rome date '+%F %H:%M %z') · schedule '$S' · run=$RUN"
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+  update:
+    needs: gate
+    if: needs.gate.outputs.run == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TZ: Europe/Rome
+      GH_TOKEN: ${{ github.token }}
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      FA_PUSH_URL: git@github.com:David-eight/calcio-stats-data.git
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Ambiente (percorsi del box, venv, Gradle, SDK Android)
+        run: |
+          sudo mkdir -p /workspace && sudo chown "$USER" /workspace
+          ln -s "$GITHUB_WORKSPACE" /workspace/football-app
+          ln -s "$JAVA_HOME" /workspace/jdk
+          ln -s "$ANDROID_HOME" /workspace/android-sdk
+          curl -sSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.9-bin.zip && unzip -q /tmp/gradle.zip -d /workspace && rm /tmp/gradle.zip
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" >/dev/null
+          python -m venv venv && ./venv/bin/pip install -q -r requirements.txt
+          mkdir -p ~/.android && echo "${{ secrets.ANDROID_DEBUG_KEYSTORE_B64 }}" | base64 -d > ~/.android/debug.keystore
+          mkdir -p ~/.ssh && echo "${{ secrets.PAGES_DEPLOY_KEY }}" > ~/.ssh/id_pages && chmod 600 ~/.ssh/id_pages
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
+          printf 'Host github.com\n  IdentityFile ~/.ssh/id_pages\n  IdentitiesOnly yes\n' > ~/.ssh/config
+      - uses: actions/cache@v4
+        with:
+          path: ~/.gradle/caches
+          key: gradle-${{ hashFiles('android/**/*.gradle') }}
+      - name: Ripristino stato
+        id: restore
+        run: ./ci/state_restore.sh
+      - name: Pipeline (run_update.sh)
+        id: pipeline
+        run: |
+          if [ "${{ inputs.skip_publish }}" = "true" ]; then sed -i 's#^  echo "== $(date) pubblicazione"; ./pipeline/publish.sh#  echo "== $(date) pubblicazione SALTATA (prova)"#' run_update.sh; fi
+          T0=$(date +%s)
+          ./run_update.sh || echo "run_update.sh uscito con errore"
+          echo "--- log completo ---"; cat logs/update_*.log
+          echo "durata $(( ($(date +%s)-T0)/60 )) min"
+          grep -q "PUBLISH_OK " logs/update_*.log || [ "${{ inputs.skip_publish }}" = "true" ] || { echo "::error::pubblicazione non confermata (manca PUBLISH_OK)"; exit 1; }
+      - name: Salvataggio stato
+        if: always() && steps.restore.outcome == 'success'
+        run: ./ci/state_save.sh "$(date +%Y%m%d-%H%M)-${{ github.run_id }}"
+      - name: APK come asset della release "apk"
+        if: steps.pipeline.outcome == 'success'
+        run: |
+          gh release view apk >/dev/null 2>&1 || gh release create apk --title "APK Calcio Stats e Corner PL" --notes "APK debug aggiornati a ogni giro. Link fissi: .../releases/download/apk/CalcioStats-debug.apk e CornerPL-debug.apk" --latest
+          gh release upload apk apk-release/CalcioStats-debug.apk apk-release/CornerPL-debug.apk --clobber
+          gh release edit apk --notes "APK debug aggiornati il $(date '+%F %H:%M') (ora di Roma). Link fissi: https://github.com/${GITHUB_REPOSITORY}/releases/download/apk/CalcioStats-debug.apk · https://github.com/${GITHUB_REPOSITORY}/releases/download/apk/CornerPL-debug.apk"
+      - name: Controllo chiave assente (repo, Pages)
+        if: always()
+        run: |
+          [ -n "$ODDS_API_KEY" ] || exit 0
+          if grep -rqF -- "$ODDS_API_KEY" pipeline tools webapp corner android run_update.sh ci .github; then echo "::error::chiave nel sorgente"; exit 1; fi
+          for u in app_data.json bets.json odds_live.json data/odds_live.js corner/data/corners.js corner/data/verify.js; do
+            if curl -s "https://david-eight.github.io/calcio-stats-data/$u?t=$(date +%s)" | grep -qF -- "$ODDS_API_KEY"; then echo "::error::chiave su Pages ($u)"; exit 1; fi
+          done
+          echo "chiave assente da sorgente e Pages"

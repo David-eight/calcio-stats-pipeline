@@ -1,0 +1,20 @@
+# mai nel repo: segreti, dati, cache, build
+secrets/
+venv/
+data/
+logs/
+shots/
+publish-repo/
+apk-release/
+android-corner/
+android/app/build/
+android/.gradle/
+android/local.properties
+android/app/src/main/assets/www/
+webapp/data/
+corner/data/
+*.keystore
+*.jks
+*.bak*
+__pycache__/
+state-*.tar.gz
