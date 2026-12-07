@@ -29,6 +29,9 @@ sul runner sono collegamenti simbolici (passo "Ambiente"), così box e Actions e
 Il sorgente vive sul box. Dopo ogni modifica: `gha/ci/sync_source.sh --push "messaggio"` (copia pipeline/, tools/, webapp/ senza data,
 corner/ senza data, android/ senza build, controlla che la chiave non ci sia e fa push su `main`). Il giro successivo usa il nuovo codice.
 
+## Riportare lo stato sul box
+`gha/ci/pull_state.sh` scarica sul box l'archivio e i file critici più recenti (da fare prima di pubblicare a mano dal box, o per tornare all'aggiornamento sul box).
+
 ## APK
 Link fissi: https://github.com/David-eight/calcio-stats-pipeline/releases/download/apk/CalcioStats-debug.apk
 e https://github.com/David-eight/calcio-stats-pipeline/releases/download/apk/CornerPL-debug.apk

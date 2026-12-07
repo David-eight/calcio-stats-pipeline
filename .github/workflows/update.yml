@@ -45,6 +45,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
       FA_PUSH_URL: git@github.com:David-eight/calcio-stats-data.git
+      APK_CERT: f68a2344200ed1f882242433a2166fcff43baab4ad0580d33eaadaa4e1a50410   # SHA-256 del certificato debug del box (pubblico)
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,7 +54,7 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -70,7 +71,13 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" >/dev/null
           python -m venv venv && ./venv/bin/pip install -q -r requirements.txt
+          sudo apt-get install -y -qq poppler-utils >/dev/null   # pdftotext (tabella moduli Mantra)
+          # keystore debug del box: stessa firma, gli APK si aggiornano sopra quelli installati
+          echo "env Android: $(env | grep -E '^ANDROID_(USER_HOME|SDK_HOME|PREFS_ROOT)=' | tr '\n' ' ')"
           mkdir -p ~/.android && echo "${{ secrets.ANDROID_DEBUG_KEYSTORE_B64 }}" | base64 -d > ~/.android/debug.keystore
+          for d in "${ANDROID_USER_HOME:-}" "${ANDROID_PREFS_ROOT:+$ANDROID_PREFS_ROOT/.android}" "${ANDROID_SDK_HOME:+$ANDROID_SDK_HOME/.android}"; do [ -n "$d" ] && mkdir -p "$d" && cp ~/.android/debug.keystore "$d/"; done
+          echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
+          keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep -m1 'SHA256:'
           mkdir -p ~/.ssh && echo "${{ secrets.PAGES_DEPLOY_KEY }}" > ~/.ssh/id_pages && chmod 600 ~/.ssh/id_pages
           ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
           printf 'Host github.com\n  IdentityFile ~/.ssh/id_pages\n  IdentitiesOnly yes\n' > ~/.ssh/config
@@ -96,6 +103,11 @@ jobs:
       - name: APK come asset della release "apk"
         if: steps.pipeline.outcome == 'success'
         run: |
+          # firma uguale a quella del box (altrimenti Android rifiuta l'aggiornamento): se diversa, non si caricano
+          for a in apk-release/CalcioStats-debug.apk apk-release/CornerPL-debug.apk; do
+            C=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$a" | grep -m1 'SHA-256' | awk '{print $NF}')
+            echo "$a firma $C"; [ "$C" = "$APK_CERT" ] || { echo "::error::firma APK diversa da quella del box ($a)"; exit 1; }
+          done
           gh release view apk >/dev/null 2>&1 || gh release create apk --title "APK Calcio Stats e Corner PL" --notes "APK debug aggiornati a ogni giro. Link fissi: .../releases/download/apk/CalcioStats-debug.apk e CornerPL-debug.apk" --latest
           gh release upload apk apk-release/CalcioStats-debug.apk apk-release/CornerPL-debug.apk --clobber
           gh release edit apk --notes "APK debug aggiornati il $(date '+%F %H:%M') (ora di Roma). Link fissi: https://github.com/${GITHUB_REPOSITORY}/releases/download/apk/CalcioStats-debug.apk · https://github.com/${GITHUB_REPOSITORY}/releases/download/apk/CornerPL-debug.apk"
