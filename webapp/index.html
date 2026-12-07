@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1c2431">
+<meta name="theme-color" content="#141b26">
 <title>Calcio Stats · Top 5</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -15,7 +15,7 @@
 </header>
 <nav id="leagues" class="chips"></nav>
 <div id="dmask" class="dmask" onclick="drawer(false)"></div>
-<aside id="drawer" class="drawer"><div class="dhead"><div id="dctx" class="dctx"></div><button class="burger" onclick="drawer(false)" aria-label="Chiudi">&#10005;</button></div>
+<aside id="drawer" class="drawer" data-ov="drawer"><div class="dhead"><div id="dctx" class="dctx"></div><button class="burger" onclick="drawer(false)" aria-label="Chiudi">&#10005;</button></div>
 <label class="dsrch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"/></svg><input id="dq" type="search" placeholder="Cerca squadra o giocatore…" autocomplete="off"></label><div id="dtree" class="dtree"></div></aside>
 <main id="app"><div class="skel"><div class="sk sk-h"></div><div class="sk sk-c"></div><div class="sk sk-c"></div><div class="sk sk-c short"></div></div></main>
 <nav id="bnav" class="bn" aria-label="Navigazione principale">
@@ -31,6 +31,7 @@
 <script src="data/fanta.js"></script>
 <script src="data/bets.js"></script><script src="data/odds_live.js"></script><script src="data/combo.js"></script>
 <script src="data/lg/index.js"></script>
+<script src="ds.js"></script>
 <script src="scatter.js"></script>
 <script src="fanta.js"></script>
 <script src="ui.js"></script><script src="sheet.js"></script><script src="best.js"></script><script src="cmpprof.js"></script><script src="bet.js"></script><script src="odds.js"></script><script src="xl.js"></script><script src="impact.js"></script><script src="lb.js"></script><script src="proj.js"></script><script src="slip.js"></script><script src="charts.js"></script>

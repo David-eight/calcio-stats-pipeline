@@ -26,11 +26,11 @@ const fN=(v,d=2)=>v==null||isNaN(v)?"n.d.":Number(v).toLocaleString("it-IT",{min
 /* grafico a barre compatto: una barra per partita, avversario sull'asse x */
 function frBars(title,ms,vals,o){ o=o||{}; const n=ms.length, W=300, H=118, l=26, r=6, t=16, b=30, pw=W-l-r, ph=H-t-b, bw=pw/n;
   const lo=o.lo||0, vs=vals.filter(v=>v!=null); let hi=Math.max(o.hi||0,...vs,o.avg||0)*1.12; if(!(hi>lo)) hi=lo+1; const y=v=>t+ph-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*ph;
-  let s=`<line x1="${l}" x2="${W-r}" y1="${t+ph}" y2="${t+ph}" stroke="#3a4659"/>`;
+  let s=`<line x1="${l}" x2="${W-r}" y1="${t+ph}" y2="${t+ph}" stroke="#3a4860"/>`;
   [lo,(lo+hi)/2].forEach(v=>{ s+=`<text x="${l-4}" y="${y(v)+3}" font-size="9" fill="#8b9ab0" text-anchor="end">${fN(v,o.dy==null?1:o.dy)}</text>`; });
   vals.forEach((v,i)=>{ const x=l+i*bw, m=ms[i], cx=x+bw/2;
-    if(v==null){ s+=`<text x="${cx}" y="${t+ph-4}" font-size="8.5" fill="#6b7a90" text-anchor="middle">n.d.</text>`; }
-    else { const c=o.col?o.col(v,m):"#6fb7ff", yy=y(v); s+=`<rect x="${(x+bw*.17).toFixed(1)}" y="${yy.toFixed(1)}" width="${(bw*.66).toFixed(1)}" height="${Math.max(1,t+ph-yy).toFixed(1)}" rx="2" fill="${c}" data-tip="${esc(`${m.lab} · ${title}: ${fN(v,o.d==null?2:o.d)}`)}"/><text x="${cx}" y="${(yy-3).toFixed(1)}" font-size="${n>6?7.5:9}" fill="#dfe6ef" text-anchor="middle">${fN(v,n>6&&(o.d==null?2:o.d)>1?1:(o.d==null?2:o.d))}</text>`; }
+    if(v==null){ s+=`<text x="${cx}" y="${t+ph-4}" font-size="8.5" fill="#6e7c92" text-anchor="middle">n.d.</text>`; }
+    else { const c=o.col?o.col(v,m):"#5aa9ff", yy=y(v); s+=`<rect x="${(x+bw*.17).toFixed(1)}" y="${yy.toFixed(1)}" width="${(bw*.66).toFixed(1)}" height="${Math.max(1,t+ph-yy).toFixed(1)}" rx="2" fill="${c}" data-tip="${esc(`${m.lab} · ${title}: ${fN(v,o.d==null?2:o.d)}`)}"/><text x="${cx}" y="${(yy-3).toFixed(1)}" font-size="${n>6?7.5:9}" fill="#dfe6ef" text-anchor="middle">${fN(v,n>6&&(o.d==null?2:o.d)>1?1:(o.d==null?2:o.d))}</text>`; }
     s+=`${frX(m,cx,H,n)}`; });
   if(o.avg!=null){ const ya=y(o.avg); s+=`<line x1="${l}" x2="${W-r}" y1="${ya}" y2="${ya}" stroke="#f2c46d" stroke-dasharray="4 3" opacity=".8"/>`; }
   return `<div class="frch"><div class="frct"><b>${esc(title)}</b>${o.avg!=null?`<span class="small"><i class="frleg"></i>media stagione ${fN(o.avg,o.ad==null?2:o.ad)}</span>`:""}</div><svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">${s}</svg></div>`; }
@@ -49,16 +49,16 @@ function frPlayerInner(id,p){ const R=frPlayerApps(id,p); const sel=frSel("p",id
   const fvN=isSA?avg(ms.map(m=>m.fv)):null, fvS=isSA?avg(sea.map(m=>m.fv)):null, d=rtN!=null&&rtS!=null?rtN-rtS:null;
   const verdict=d==null?"n.d.":d>=0.15?"in crescita":d<=-0.15?"in calo":"stabile";
   const cov=[["voto FotMob",ms.filter(m=>m.rt!=null).length],...(isSA?[["fantavoto",ms.filter(m=>m.fv!=null).length]]:[]),...(GK?[]:[["xG",ms.filter(m=>m.xg!=null).length]])];
-  const rc=v=>v>=7.5?"#3f9a68":v>=6.5?"#5b8fd0":v>=6?"#6b7a90":"#b4534f";
+  const rc=v=>v>=7.5?"#3f9a68":v>=6.5?"#5b8fd0":v>=6?"#6e7c92":"#b4534f";
   const kp=`<div class="card"><div class="frhd"><span>Forma ${frArrow(d,0.15)} <b>${verdict}</b></span><span class="small">ultime ${ms.length} presenze vs stagione</span></div>
     <div class="frkp"><div><b>${fN(rtN)}</b><span>voto medio (stag. ${fN(rtS)}) ${frArrow(d,0.15)}</span></div>
     ${isSA?`<div><b>${fN(fvN)}</b><span>fantavoto medio (stag. ${fN(fvS)}) ${frArrow(fvN!=null&&fvS!=null?fvN-fvS:null,0.4)}</span></div>`:""}
     ${GK?"":`<div><b>${fN(gaN)}</b><span>G+A /90 (stag. ${fN(gaS)}) ${frArrow(gaN!=null&&gaS!=null?gaN-gaS:null,0.1)}</span></div><div><b>${fN(xgN)}</b><span>xG /90 (stag. ${fN(xgS)}) ${frArrow(xgN!=null&&xgS!=null?xgN-xgS:null,0.08)}</span></div>`}
     <div><b>${fN(avg(ms.map(m=>m.min)),0)}′</b><span>minuti medi · ${ms.filter(m=>m.st).length}/${ms.length} da titolare</span></div></div></div>`;
   const ch=[frBars("Voto FotMob",ms,ms.map(m=>m.rt),{lo:4,hi:9,avg:rtS,col:rc,d:1,dy:0,ad:2}),
-    isSA?frBars("Fantavoto",ms,ms.map(m=>m.fv),{lo:0,avg:fvS,col:v=>v>=7?"#3f9a68":v>=6?"#6b7a90":"#b4534f",d:1,dy:0}):"",
-    GK?"":frBars("Gol + assist",ms,ms.map(m=>m.g+m.a),{hi:2,col:v=>v>0?"#3f9a68":"#3a4659",d:0,dy:0}),
-    GK?"":frBars("xG (shot map)",ms,ms.map(m=>m.xg),{hi:0.6,col:()=>"#6fb7ff",d:2}),
+    isSA?frBars("Fantavoto",ms,ms.map(m=>m.fv),{lo:0,avg:fvS,col:v=>v>=7?"#3f9a68":v>=6?"#6e7c92":"#b4534f",d:1,dy:0}):"",
+    GK?"":frBars("Gol + assist",ms,ms.map(m=>m.g+m.a),{hi:2,col:v=>v>0?"#3f9a68":"#3a4860",d:0,dy:0}),
+    GK?"":frBars("xG (shot map)",ms,ms.map(m=>m.xg),{hi:0.6,col:()=>"#5aa9ff",d:2}),
     frBars("Minuti",ms,ms.map(m=>m.min),{hi:90,col:(v,m)=>m.st?"#5b8fd0":"#a0782f",d:0,dy:0})].filter(Boolean);
   return sel+kp+`<div class="grid g2" style="margin-top:12px">${ch.map(c=>`<div class="card">${c}</div>`).join("")}</div>
    <div class="small" style="margin-top:8px">Solo partite di ${esc(R.L.n)} con ${esc(tName(p.t))} (${all.length} presenze su ${R.team} partite giocate dalla squadra; formazioni disponibili per ${R.det}). Copertura nelle ultime ${ms.length}: ${cov.map(([k,v])=>`${k} ${v}/${ms.length}`).join(" · ")}. xA per singola partita non disponibile (n.d.). Minuti stimati da cambi ed espulsioni su 90′ regolamentari; barre arancioni = entrato dalla panchina. Linea tratteggiata = media stagione.</div>`; }
@@ -77,17 +77,17 @@ function frTeamInner(tid){ const L=LEAGUE_OF[tid], sel=frSel("t",tid); if(!L) re
     <div class="frkp"><div><b>${fN(ppN)}</b><span>punti a partita (stag. ${fN(ppS)}) ${frArrow(d,0.3)}</span></div><div><b>${fN(xfN)}</b><span>xG fatti (stag. ${fN(xfS)}) ${frArrow(xfN!=null&&xfS!=null?xfN-xfS:null,0.15)}</span></div>
     <div><b>${fN(xaN)}</b><span>xG subiti (stag. ${fN(xaS)}) ${frArrow(xaN!=null&&xaS!=null?xaS-xaN:null,0.15)}</span></div><div><b>${ms.reduce((s,m)=>s+m.gf,0)}-${ms.reduce((s,m)=>s+m.ga,0)}</b><span>gol fatti-subiti</span></div></div>
     <div class="small">Per gli xG subiti la freccia ▲ indica un miglioramento (ne concede meno).</div></div>`;
-  const xgCh=(()=>{ const n=ms.length, W=300, H=124, l=26, r=6, t=16, b=30, pw=W-l-r, ph=H-t-b, bw=pw/n, hi=Math.max(1,...ms.map(m=>Math.max(m.xf||0,m.xa||0)))*1.12, y=v=>t+ph-v/hi*ph; let s=`<line x1="${l}" x2="${W-r}" y1="${t+ph}" y2="${t+ph}" stroke="#3a4659"/>`;
+  const xgCh=(()=>{ const n=ms.length, W=300, H=124, l=26, r=6, t=16, b=30, pw=W-l-r, ph=H-t-b, bw=pw/n, hi=Math.max(1,...ms.map(m=>Math.max(m.xf||0,m.xa||0)))*1.12, y=v=>t+ph-v/hi*ph; let s=`<line x1="${l}" x2="${W-r}" y1="${t+ph}" y2="${t+ph}" stroke="#3a4860"/>`;
     [0,hi/2].forEach(v=>s+=`<text x="${l-4}" y="${y(v)+3}" font-size="9" fill="#8b9ab0" text-anchor="end">${fN(v,1)}</text>`);
-    ms.forEach((m,i)=>{ const x=l+i*bw, cx=x+bw/2, w=bw*.33; if(m.xf==null) s+=`<text x="${cx}" y="${t+ph-4}" font-size="8.5" fill="#6b7a90" text-anchor="middle">n.d.</text>`; else [[m.xf,"#6fb7ff",-1,"xG fatti"],[m.xa,"#d0605e",0,"xG subiti"]].forEach(([v,c,k,lb])=>{ const yy=y(v); s+=`<rect x="${(cx+k*w).toFixed(1)}" y="${yy.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1,t+ph-yy).toFixed(1)}" rx="2" fill="${c}" data-tip="${esc(m.lab+" · "+lb+" "+fN(v))}"/>`; });
+    ms.forEach((m,i)=>{ const x=l+i*bw, cx=x+bw/2, w=bw*.33; if(m.xf==null) s+=`<text x="${cx}" y="${t+ph-4}" font-size="8.5" fill="#6e7c92" text-anchor="middle">n.d.</text>`; else [[m.xf,"#5aa9ff",-1,"xG fatti"],[m.xa,"#d0605e",0,"xG subiti"]].forEach(([v,c,k,lb])=>{ const yy=y(v); s+=`<rect x="${(cx+k*w).toFixed(1)}" y="${yy.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1,t+ph-yy).toFixed(1)}" rx="2" fill="${c}" data-tip="${esc(m.lab+" · "+lb+" "+fN(v))}"/>`; });
       s+=`${frX(m,cx,H,n)}`; });
-    return `<div class="frch"><div class="frct"><b>xG fatti e subiti</b><span class="small"><i class="frleg" style="background:#6fb7ff"></i>fatti <i class="frleg" style="background:#d0605e"></i>subiti</span></div><svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">${s}</svg></div>`; })();
+    return `<div class="frch"><div class="frct"><b>xG fatti e subiti</b><span class="small"><i class="frleg" style="background:#5aa9ff"></i>fatti <i class="frleg" style="background:#d0605e"></i>subiti</span></div><svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">${s}</svg></div>`; })();
   const ch=[frBars("Punti",ms,ms.map(m=>m.pts),{hi:3,avg:ppS,col:v=>RC[v],d:0,dy:0}),xgCh,frDiff("Differenza xG (fatti − subiti)",ms,ms.map(m=>m.xf!=null&&m.xa!=null?m.xf-m.xa:null))];
   return sel+kp+`<div class="grid g2" style="margin-top:12px">${ch.map(c=>`<div class="card">${c}</div>`).join("")}</div>
    <div class="small" style="margin-top:8px">Partite di ${esc(L.n)} (${all.length} giocate). xG FotMob disponibili per ${xc}/${ms.length} delle ultime ${ms.length}${all.filter(m=>m.xf!=null).length<all.length?` e ${all.filter(m=>m.xf!=null).length}/${all.length} in stagione (medie stagionali solo su quelle)`:""}. Tocca una barra per i dettagli della partita.</div>`; }
 function frDiff(title,ms,vals){ const n=ms.length, W=300, H=124, l=26, r=6, t=14, b=30, pw=W-l-r, ph=H-t-b, bw=pw/n, m0=Math.max(1,...vals.filter(v=>v!=null).map(Math.abs))*1.15, y=v=>t+ph/2-v/m0*ph/2;
-  let s=`<line x1="${l}" x2="${W-r}" y1="${y(0)}" y2="${y(0)}" stroke="#3a4659"/>`; [m0*.8,-m0*.8].forEach(v=>s+=`<text x="${l-4}" y="${y(v)+3}" font-size="9" fill="#8b9ab0" text-anchor="end">${v>0?"+":""}${fN(v,1)}</text>`);
-  vals.forEach((v,i)=>{ const m=ms[i], cx=l+i*bw+bw/2; if(v==null) s+=`<text x="${cx}" y="${y(0)-4}" font-size="8.5" fill="#6b7a90" text-anchor="middle">n.d.</text>`; else { const a=y(Math.max(0,v)), h=Math.abs(y(v)-y(0)); s+=`<rect x="${(cx-bw*.33).toFixed(1)}" y="${a.toFixed(1)}" width="${(bw*.66).toFixed(1)}" height="${Math.max(1,h).toFixed(1)}" rx="2" fill="${v>=0?"#3f9a68":"#b4534f"}" data-tip="${esc(m.lab+" · "+title+": "+fN(v))}"/>`; }
+  let s=`<line x1="${l}" x2="${W-r}" y1="${y(0)}" y2="${y(0)}" stroke="#3a4860"/>`; [m0*.8,-m0*.8].forEach(v=>s+=`<text x="${l-4}" y="${y(v)+3}" font-size="9" fill="#8b9ab0" text-anchor="end">${v>0?"+":""}${fN(v,1)}</text>`);
+  vals.forEach((v,i)=>{ const m=ms[i], cx=l+i*bw+bw/2; if(v==null) s+=`<text x="${cx}" y="${y(0)-4}" font-size="8.5" fill="#6e7c92" text-anchor="middle">n.d.</text>`; else { const a=y(Math.max(0,v)), h=Math.abs(y(v)-y(0)); s+=`<rect x="${(cx-bw*.33).toFixed(1)}" y="${a.toFixed(1)}" width="${(bw*.66).toFixed(1)}" height="${Math.max(1,h).toFixed(1)}" rx="2" fill="${v>=0?"#3f9a68":"#b4534f"}" data-tip="${esc(m.lab+" · "+title+": "+fN(v))}"/>`; }
     s+=`${frX(m,cx,H,n)}`; });
   return `<div class="frch"><div class="frct"><b>${esc(title)}</b></div><svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">${s}</svg></div>`; }
 
@@ -121,7 +121,7 @@ function simHTML(id){ const S=window.SIMV, me=S.P[id], p=D.P[id];
      <a class="chip simc" href="#/c/${id}/${cid}" title="Confronta">Confronta</a></div>`; }).join("");
   const ex=[SIMF.age&&nAge?`${nAge} senza età`:"",SIMF.mv&&nMv?`${nMv} senza valore di mercato`:""].filter(Boolean).join(" e ");
   return `<div style="margin-bottom:8px">${sel("Bacino","trophy",pools,"pool",1)}</div><div class="dgrid2">${sel("Età massima","user",AG,"age")}${sel("Valore massimo","ticket",MV,"mv")}</div>
-   <div class="card"><h3>10 più simili a ${esc(p?p.n:me[2])} <span class="muted">${esc(GRP[g]||"")} · ${res.length} candidati</span></h3>${rows||`<div class="small">Nessun giocatore con questi filtri.</div>`}
+   <div class="card"><h3>10 più simili a ${esc(p?p.n:me[2])} <span class="muted">${esc(GRP[g]||"")} · ${res.length} candidati</span></h3>${rows||emptyBox("filter","Nessun giocatore","Nessun giocatore con questi filtri: prova ad allargarli.")}
    ${ex?`<div class="small" style="margin-top:6px">Esclusi ${ex}.</div>`:""}</div>
    <div class="small" style="margin-top:8px">Metodo: percentili per ruolo su tutte le leghe nazionali (≥ ${S.minR}′, coppe UEFA escluse) di ${ks.length} statistiche per 90′ (azioni difensive aggiustate per il possesso); somiglianza = 100 − scarto quadratico medio tra i percentili. Dati del ${esc(fDate(S.agg))}.</div>`; }
 

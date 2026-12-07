@@ -1,10 +1,10 @@
 /* ===================== Fantacalcio (solo Serie A) ===================== */
 let FA = window.FANTA || null;
 const FR = {p:"P",d:"D",c:"C",a:"A"}, FRN={p:"Portiere",d:"Difensore",c:"Centrocampista",a:"Attaccante"};
-const FRC = {p:"#93a1b5",d:"#5fd4c6",c:"#f2c46d",a:"#6fb7ff"};
+const FRC = {p:"#a2afc1",d:"#5fd4c6",c:"#f2c46d",a:"#5aa9ff"};
 /* Moduli: ogni slot = [etichetta, ruoli Mantra indicativi, ruolo Classic]. Qualsiasi giocatore può andare in qualsiasi slot (avviso, mai blocco). */
 const MR={por:"Por",dc:"Dc",dd:"Dd",ds:"Ds",b:"B",e:"E",m:"M",c:"C",t:"T",w:"W",a:"A",pc:"Pc"};
-const MRC={por:"#93a1b5",dc:"#5fd4c6",dd:"#5fd4c6",ds:"#5fd4c6",b:"#5fd4c6",e:"#8fd18a",m:"#f2c46d",c:"#f2c46d",t:"#f0a35e",w:"#f0a35e",a:"#6fb7ff",pc:"#6fb7ff"};
+const MRC={por:"#a2afc1",dc:"#5fd4c6",dd:"#5fd4c6",ds:"#5fd4c6",b:"#5fd4c6",e:"#8fd18a",m:"#f2c46d",c:"#f2c46d",t:"#f0a35e",w:"#f0a35e",a:"#5aa9ff",pc:"#5aa9ff"};
 /* Moduli Mantra ufficiali: dalla tabella sostituzioni per schema di Fantacalcio.it (FA.MANTRA), mai inventati */
 const MCOL2K={Por:"por",Dd:"dd",Ds:"ds",Dc:"dc",B:"b",E:"e",M:"m",C:"c",T:"t",W:"w",A:"a",Pc:"pc"};
 const CLS={"3-4-3":[3,4,3],"3-5-2":[3,5,2],"4-3-3":[4,3,3],"4-4-2":[4,4,2],"4-5-1":[4,5,1],"5-3-2":[5,3,2],"5-4-1":[5,4,1]};
@@ -34,14 +34,14 @@ function fMigrate(L){ // vecchie chiavi p_0/d_0… -> s0…s10
   if(!L||!L.slots) return L; const ks=Object.keys(L.slots); if(!ks.some(k=>k.includes("_"))) return L;
   const ord=["p","d","c","a"], out={}; let i=0; ord.forEach(r=>{ ks.filter(k=>k.startsWith(r+"_")).sort((a,b)=>+a.split("_")[1]-+b.split("_")[1]).forEach(k=>{ out["s"+(i++)]=L.slots[k]; }); });
   L.slots=out; if(!MODULI[L.mod]) L.mod=(CLS[L.mod]?"C ":"M ")+L.mod; return L; }
-const STC = {titolare:"#3f7d5a", ballottaggio:"#a0782f", panchina:"#56637a", infortunato:"#8a4b4b", squalificato:"#8a4b4b", "non in lista":"#3a4659"};
+const STC = {titolare:"#3f7d5a", ballottaggio:"#a0782f", panchina:"#56637a", infortunato:"#8a4b4b", squalificato:"#8a4b4b", "non in lista":"#3a4860"};
 const f1=(v,d=1)=>v==null||isNaN(v)?"n.d.":Number(v).toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d});
 const pc=(v,d=0)=>v==null||isNaN(v)?"n.d.":(v*100).toLocaleString("it-IT",{maximumFractionDigits:d})+"%";
 function fT(tid){ const t=FA&&FA.T[tid]; return t?t.n:"n.d."; }
 function fRole(r){ return `<span class="frole" style="background:${FRC[r]||"#888"}">${FR[r]||"?"}</span>`; }
 function fStatus(p){ const s=p.st||{lab:"non in lista"}; let t=s.lab; if(s.lab==="ballottaggio"&&s.bal&&s.bal[1]) t+=` ${s.bal[0]}% vs ${s.bal[1]}`; else if(s.lab==="ballottaggio") t+=` ${Math.round((s.ps||0)*100)}%`;
   const tip=[`Titolare: ${pc(s.ps)}`, s.fc!=null?`Fantacalcio.it ${s.fc}%`:"Fantacalcio.it n.d.", s.sos!=null?`SOS Fanta ${s.sos}%`:"SOS Fanta n.d.", s.psub?`Ingresso dalla panchina ${pc(s.psub)}`:"", ...(s.note||[])].filter(Boolean).join(" · ");
-  return `<span class="fst" style="background:${STC[s.lab]||"#3a4659"}" data-tip="${esc(tip)}">${esc(t)}</span>${s.dub?` <span class="fst" style="background:#6b5a2c" data-tip="In dubbio">dubbio</span>`:""}${s.diff?` <span class="fst" style="background:#6b4a2c" data-tip="Diffidato: al prossimo giallo salta una giornata">diffidato</span>`:""}`; }
+  return `<span class="fst" style="background:${STC[s.lab]||"#3a4860"}" data-tip="${esc(tip)}">${esc(t)}</span>${s.dub?` <span class="fst" style="background:#6b5a2c" data-tip="In dubbio">dubbio</span>`:""}${s.diff?` <span class="fst" style="background:#6b4a2c" data-tip="Diffidato: al prossimo giallo salta una giornata">diffidato</span>`:""}`; }
 function fBadges(p){ return (p.rig?`<span class="fbad" data-tip="Rigorista n. ${p.rig} (Fantacalcio.it)">R${p.rig}</span>`:"")+(p.cp?`<span class="fbad" data-tip="Calci piazzati n. ${p.cp} (Fantacalcio.it)">CP${p.cp}</span>`:""); }
 function fOpp(p){ const j=p.pj; if(!j) return `<span class="muted">non gioca</span>`; return `${j.home?"vs":"@"} ${esc(fT(j.opp))}`; }
 function fLink(fid,p){ return p.fm&&D.P[p.fm]?`<a href="#/p/${p.fm}" style="color:var(--text)">${esc(p.n)}</a>`:esc(p.n); }
@@ -87,11 +87,10 @@ function fPick(side,key){
    <input id="fpkq" type="search" placeholder="${fromR?"Cerca nella rosa (nome o squadra)…":"Cerca qualsiasi giocatore di Serie A (nome o squadra)…"}" autocomplete="off" oninput="fPickRes('${side}','${key}')">
    <label class="small" style="display:${ros?"none":"flex"};gap:6px;align-items:center;margin:6px 2px"><input type="checkbox" id="fpkfit" onchange="fPickRes('${side}','${key}')"> mostra prima i ruoli adatti allo slot</label>
    <div id="fpkres" class="fpk-res"></div></div>`;
-  el.style.display="flex"; document.body.style.overflow="hidden"; try{ history.pushState({fpick:1},""); }catch(e){}
+  el.style.display="flex"; document.body.style.overflow="hidden"; ovPush("fpick",()=>fPickClose(true));
   fPickRes(side,key); setTimeout(()=>{ const q=document.getElementById("fpkq"); if(q) q.focus(); },30);
 }
-function fPickClose(fromPop){ const el=document.getElementById("fpick"); if(!el||el.style.display==="none") return; el.style.display="none"; document.body.style.overflow=""; if(location.hash.startsWith("#/fanta/sq")) setTimeout(()=>viewFanta("sq"),0); if(!fromPop){ try{ if(history.state&&history.state.fpick) history.back(); }catch(e){} } }
-window.addEventListener("popstate",()=>fPickClose(true));
+function fPickClose(fromPop){ if(!fromPop&&ovIs("fpick")){ ovClose("fpick"); return; } ovForget("fpick"); const el=document.getElementById("fpick"); if(!el||el.style.display==="none") return; el.style.display="none"; document.body.style.overflow=""; if(location.hash.startsWith("#/fanta/sq")) setTimeout(()=>viewFanta("sq"),0); }
 function fPickRes(side,key){
   const q=norm((document.getElementById("fpkq")||{}).value||"").trim(), fit=(document.getElementById("fpkfit")||{}).checked;
   const ros=side==="rosa", L=FST.me, mod=fModOf(L), slot=ros?null:mod.s[+key.slice(1)], RS=new Set(fRosa());
@@ -235,7 +234,7 @@ function fProj(hdr,keep){
 const FSS={sort:"fmv",dir:-1,role:"",mr:"",team:"",minp:3,q:""};
 function fsSet(k,v){ if(k==="sort"){ if(FSS.sort===v) FSS.dir=-FSS.dir; else { FSS.sort=v; FSS.dir=-1; } } else FSS[k]=k==="minp"?+v:v; fStats(null,true); }
 function fTrend(p){ const l=p.l5||[]; if(!l.length||p.fmv==null) return null; return l.reduce((a,x)=>a+x[1],0)/l.length-p.fmv; }
-function fSpark(p){ const l=p.l5||[]; if(!l.length) return "n.d."; return `<span class="fspark">${l.map(x=>{ const c=x[1]>=7?"#4fbf86":x[1]>=6?"#93a1b5":"#d0605e"; return `<i style="background:${c}" title="${x[0]}ª: FV ${f1(x[1],1)} (voto ${f1(x[2],1)})">${f1(x[1],1)}</i>`; }).join("")}</span>`; }
+function fSpark(p){ const l=p.l5||[]; if(!l.length) return "n.d."; return `<span class="fspark">${l.map(x=>{ const c=x[1]>=7?"#4fbf86":x[1]>=6?"#a2afc1":"#d0605e"; return `<i style="background:${c}" title="${x[0]}ª: FV ${f1(x[1],1)} (voto ${f1(x[2],1)})">${f1(x[1],1)}</i>`; }).join("")}</span>`; }
 const FLBK={fmv:"f_fmv",mv:"f_mv",pres:"f_pres",pv:"f_pv",gol:"f_gol",ass:"f_ass",amm:"f_amm",esp:"f_esp",bon:"f_bon",qa:"f_qa",fvm:"f_fvm",xg90:"xg90",xa90:"xa90",min:"min"};
 function fStats(hdr,keep){
   hdr=hdr||""; const y0=window.scrollY;
@@ -456,31 +455,29 @@ function fShOpen(fn){ FSH.fn=fn; let m=document.getElementById("fsheet"); if(!m)
     const k=document.createElement("div"); k.id="fsmask"; k.className="dmask fsmask"; k.onclick=()=>fShClose(); document.body.appendChild(k);
     m.addEventListener("keydown",e=>{ if(e.key==="Escape") fShClose(); }); }
   fShRender(); requestAnimationFrame(()=>{ m.classList.add("open"); document.getElementById("fsmask").classList.add("open"); try{ m.focus({preventScroll:true}); }catch(e){} });
-  if(!FSH.open){ FSH.open=true; try{ history.pushState(Object.assign({},history.state||{},{fsh:1}),""); FSH.pushed=true; }catch(e){ FSH.pushed=false; } } }
+  if(!FSH.open){ FSH.open=true; ovPush("fsh",()=>fShShut()); } }
 function fShRender(){ const m=document.getElementById("fsheet"); if(!m||!FSH.fn) return; const r=FSH.fn(); if(!r) return fShClose();
   const sc=m.querySelector(".ssb"), y=sc?sc.scrollTop:0;
   m.innerHTML=`<div class="ssh"><span class="ssgrab"></span><div class="ssht"><b>${r[0]}</b><button type="button" class="burger" onclick="fShClose()" aria-label="Chiudi">✕</button></div></div><div class="ssb">${r[1]}</div>`; const n=m.querySelector(".ssb"); if(n) n.scrollTop=y; }
-function fShShut(){ FSH.open=false; FSH.fn=null; const m=document.getElementById("fsheet"), k=document.getElementById("fsmask"); if(m) m.classList.remove("open"); if(k) k.classList.remove("open"); }
-function fShClose(){ if(!FSH.open) return; if(FSH.pushed){ FSH.pushed=false; history.back(); } else fShShut(); }
-function fShThen(fn){ FSH.pushed=false; fShShut(); fn(); }  // per aprire un altro pannello (es. selettore giocatore)
-window.addEventListener("popstate",e=>{ if(!FSH.open) return; e.stopImmediatePropagation(); FSH.pushed=false; fShShut(); },true);
-window.addEventListener("hashchange",()=>{ if(FSH.open){ FSH.pushed=false; fShShut(); } });
+function fShShut(){ ovForget("fsh"); FSH.open=false; FSH.fn=null; const m=document.getElementById("fsheet"), k=document.getElementById("fsmask"); if(m) m.classList.remove("open"); if(k) k.classList.remove("open"); }
+function fShClose(){ if(!FSH.open) return; if(ovIs("fsh")) ovClose("fsh"); else fShShut(); }
+function fShThen(fn){ ovHand("fsh"); fShShut(); fn(); }  // per aprire un altro pannello (es. selettore giocatore)
+
 const fOptRow=(on,lab,desc,act)=>`<button type="button" class="ssr${on?" on":""}" onclick="${act}"><span class="ssl"><b>${lab}</b>${desc?`<small>${desc}</small>`:""}</span>${on?'<span class="ssk">✓</span>':""}</button>`;
 function fWhere(fid){ fid=String(fid); for(const k in FST.me.slots) if(String(FST.me.slots[k])===fid) return ["xi",k]; const i=FST.me.bench.map(String).indexOf(fid), nb=FST.opts.nb||12; return i<0?["out",-1]:i<nb?["b",i]:["tri",i]; }
 /* ---- card giocatore in stile Football Manager: sovrapposta alla pagina (che resta sotto, scroll invariato) ---- */
 const FPC={open:false,pushed:false,fid:null,ctx:""};
 function fPC(fid,ctx){ FPC.fid=String(fid); FPC.ctx=ctx||""; let o=document.getElementById("pcard");
-  if(!o){ o=document.createElement("div"); o.id="pcard"; o.className="pcov"; o.innerHTML='<div class="pcbk" onclick="fPCClose()"></div><div class="pcc" role="dialog" aria-modal="true" aria-label="Scheda rapida giocatore" tabindex="-1"></div>'; document.body.appendChild(o); o.addEventListener("keydown",e=>{ if(e.key==="Escape") fPCClose(); }); }
+  if(!o){ o=document.createElement("div"); o.id="pcard"; o.className="pcov"; o.dataset.ov="fpc"; o.innerHTML='<div class="pcbk" onclick="fPCClose()"></div><div class="pcc" role="dialog" aria-modal="true" aria-label="Scheda rapida giocatore" tabindex="-1"></div>'; document.body.appendChild(o); o.addEventListener("keydown",e=>{ if(e.key==="Escape") fPCClose(); }); }
   if(!fPCRender()) return; o.style.display="flex"; document.body.classList.add("pcopen"); requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("open"))); try{ o.querySelector(".pcc").focus({preventScroll:true}); }catch(e){}
-  if(!FPC.open){ FPC.open=true; try{ history.pushState(Object.assign({},history.state||{},{pc:1}),""); FPC.pushed=true; }catch(e){ FPC.pushed=false; } } }
+  if(!FPC.open){ FPC.open=true; ovPush("fpc",()=>fPCShut()); } }
 function fPCRender(){ const o=document.getElementById("pcard"); if(!o) return false; const h=fPCHtml(FPC.fid,FPC.ctx); if(!h){ fPCClose(); return false; } const c=o.querySelector(".pcc"), y=c.scrollTop; c.innerHTML=h; c.scrollTop=y; return true; }
-function fPCShut(){ FPC.open=false; const o=document.getElementById("pcard"); document.body.classList.remove("pcopen"); if(!o) return; o.classList.remove("open"); setTimeout(()=>{ if(!FPC.open) o.style.display="none"; },220); }
-function fPCClose(){ if(!FPC.open) return; if(FPC.pushed){ FPC.pushed=false; history.back(); } else fPCShut(); }
-function fPCThen(fn){ FPC.pushed=false; fPCShut(); fn(); }
-window.addEventListener("popstate",e=>{ if(!FPC.open) return; e.stopImmediatePropagation(); FPC.pushed=false; fPCShut(); },true);
-window.addEventListener("hashchange",()=>{ if(FPC.open){ FPC.pushed=false; fPCShut(); } });
+function fPCShut(){ ovForget("fpc"); FPC.open=false; const o=document.getElementById("pcard"); document.body.classList.remove("pcopen"); if(!o) return; o.classList.remove("open"); setTimeout(()=>{ if(!FPC.open) o.style.display="none"; },220); }
+function fPCClose(){ if(!FPC.open) return; if(ovIs("fpc")) ovClose("fpc"); else fPCShut(); }
+function fPCThen(fn){ ovHand("fpc"); fPCShut(); fn(); }
+
 function fShP(fid){ fPC(fid,"sq"); }
-function fPCBar(l,v,txt,tip){ const w=v==null?0:Math.max(2,Math.min(100,v*100)), c=v==null?"#3a4659":v>=.66?"#3f9a68":v>=.33?"#5b8fd0":v>=.12?"#a0782f":"#6b7a90";
+function fPCBar(l,v,txt,tip){ const w=v==null?0:Math.max(2,Math.min(100,v*100)), c=v==null?"#3a4860":v>=.66?"#3f9a68":v>=.33?"#5b8fd0":v>=.12?"#a0782f":"#6e7c92";
   return `<div class="pcbar" data-tip="${esc(tip||"")}"><span>${l}</span><i><em style="width:${w}%;background:${c}"></em></i><b>${txt}</b></div>`; }
 function fPCHtml(fid,ctx){ const p=FA.PJ[fid]; if(!p) return null; const s=p.st||{}, RS=FA.meta.ruoli[p.r], sd=p.sd!=null?p.sd:RS.sd, j=p.pj, sq=ctx==="sq";
   const [w,k]=sq?fWhere(fid):["",-1], mod=fModOf(FST.me);
@@ -504,7 +501,7 @@ function fPCHtml(fid,ctx){ const p=FA.PJ[fid]; if(!p) return null; const s=p.st|
    <div class="pct pcnx"><span class="pccap">Prossima partita · ${FA.meta.giornata}ª</span>${nx?`<div><b>${nx[2]?"vs":"@"} ${esc(fT(nx[1]))}</b> <span class="fcal" style="background:${FCOLS[nx[dI]]}">${FDIFF[nx[dI]]}</span></div><small>${esc(dIt(nx[5],true))} · ${nx[2]?"in casa":"in trasferta"}</small>`:`<div><b>${j?fOpp(p):"non gioca"}</b></div>`}</div>
    <div class="pct"><span class="pccap">Probabilità nella prossima partita</span>${bars}</div>
    <div class="pct"><span class="pccap">Forma · ultimi 5 fantavoti</span><div class="pcl5">${l5||'<span class="small">n.d.</span>'}<span class="small">FM ${f1(p.fmv,2)}</span></div></div>
-   <div class="pct"><span class="pccap">Stato e rischi</span><div class="fpd3">${p.st?fStatus(p):'<span class="fst" style="background:#3a4659">non in lista</span>'} ${fBadges(p)}</div>${rs.length?`<div class="small">${rs.map(x=>`<span class="${x[1]>=2?"frhi":""}">${esc(x[0])}</span>`).join(" · ")}</div>`:'<div class="small">Nessun allarme.</div>'}${warn?`<div class="fwarn">⚠ ${esc(warn)}</div>`:""}</div>
+   <div class="pct"><span class="pccap">Stato e rischi</span><div class="fpd3">${p.st?fStatus(p):'<span class="fst" style="background:#3a4860">non in lista</span>'} ${fBadges(p)}</div>${rs.length?`<div class="small">${rs.map(x=>`<span class="${x[1]>=2?"frhi":""}">${esc(x[0])}</span>`).join(" · ")}</div>`:'<div class="small">Nessun allarme.</div>'}${warn?`<div class="fwarn">⚠ ${esc(warn)}</div>`:""}</div>
    ${act.length?`<div class="pcact">${act.join("")}</div>`:""}
    <div class="pcf">${fp?`<a href="#/p/${p.fm}">Scheda completa →</a>`:'<span class="muted">Scheda completa n.d.</span>'}<span class="small">Range 80% se gioca · stime ${FA.meta.giornata}ª</span></div>`; }
 /* ---- foglio impostazioni (modificatore, riserve, soglie, panchina, formazioni salvate) ---- */
@@ -534,7 +531,7 @@ function fSquadra(hdr){ const ids=fRosa().filter(f=>FA.PJ[f]);
   const modSel=dsel("Modulo","grid",(FST.me.auto?"Auto · ":"")+mod.n,`<select aria-label="Modulo" onchange="fSetMod(this.value)"><option value="auto" data-desc="il modulo che rende di più con la tua rosa" ${FST.me.auto?"selected":""}>Migliore per la rosa</option><optgroup label="Moduli ${fam}">${Object.entries(MODULI).filter(([k,m])=>m.t===fam).map(([k,m])=>`<option value="${k}" ${!FST.me.auto&&k===FST.me.mod?"selected":""}>${m.n}</option>`).join("")}</optgroup></select>`);
   const top=`<div class="ftop">${famSel}${modSel}<button class="ficb" onclick="fShSet()" aria-label="Impostazioni">${ico("sliders","")}</button></div>`;
   const risky=Object.values(FST.me.slots).map(f=>FA.PJ[f]).filter(p=>p&&fRiskLv(p)>=2);
-  const GL=["0 gol","1 gol","2 gol","3+ gol"], GC=["#3a4659","#3f6f9a","#4f8fd0","#6fb7ff"];
+  const GL=["0 gol","1 gol","2 gol","3+ gol"], GC=["#3a4860","#3f6f9a","#4f8fd0","#5aa9ff"];
   const hero=sim?`<div class="card fhero"><div class="fh1"><div><span class="seccap">Totale atteso</span><b class="fhtot">${f1(sim.m,1)}</b><small>80%: ${f1(sim.lo,0)}–${f1(sim.hi,0)} · ${sim.n}/11 schierati</small></div>
      <div class="fhthr">${sim.p.map(([t,v])=>`<div><span>≥ ${t}</span><b>${pc(v)}</b></div>`).join("")}</div></div>
      <div class="fhg">${sim.g.map((v,i)=>v>0.005?`<div style="flex:${v};background:${GC[i]}" title="${GL[i]} (${(([g,st])=>[`sotto ${g}`,`da ${g} a meno di ${g+st}`,`da ${g+st} a meno di ${g+2*st}`,`da ${g+2*st} in su`])(fGS())[i]} punti) ${pc(v)}">${v>=0.12?`<span>${GL[i]}</span><b>${pc(v)}</b>`:""}</div>`:"").join("")}</div>

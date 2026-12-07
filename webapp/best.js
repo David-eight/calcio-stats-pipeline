@@ -94,7 +94,7 @@ function viewBest(){
   const allT=[]; BL.forEach(L=>{ if(BS.leagues&&BS.leagues.has(L.id)) L.t.forEach(t=>allT.push(t)); });
   const sel=[...BS.sel].filter(id=>D.P[id]);
   let overlay="";
-  if(sel.length>=2&&BS.stats.length>=3){ const cols=["#6fb7ff","#f2c46d","#5fd4c6","#e07a9f","#a58cff","#9bd16b"]; const sr=sel.slice(0,6).map((id,i)=>{ const r=rows.find(x=>x.id===id); return {c:cols[i], v:BS.stats.map((s,j)=>r?r.pct[j]:null), n:D.P[id].n}; });
+  if(sel.length>=2&&BS.stats.length>=3){ const cols=["#5aa9ff","#f2c46d","#5fd4c6","#e07a9f","#a58cff","#9bd16b"]; const sr=sel.slice(0,6).map((id,i)=>{ const r=rows.find(x=>x.id===id); return {c:cols[i], v:BS.stats.map((s,j)=>r?r.pct[j]:null), n:D.P[id].n}; });
     overlay=`<div class="card" style="margin-top:12px;max-width:640px"><h3>Radar percentili sovrapposti <span class="muted">${BS.base==="ruolo"?"per ruolo nel pool":"nel pool"}</span></h3>${radarOverlay(sr,BS.stats.map(s=>CM[s.k].l))}<div class="legend">${sr.map(x=>`<span><i style="background:${x.c}"></i>${esc(x.n)}</span>`).join("")}</div></div>`; }
   $("#app").innerHTML=`<h2>Cerca migliori <span class="muted">valutazione incrociata su più statistiche</span></h2>
   ${typeof cpModeSel==="function"?`<div class="ctl cpmode">${cpModeSel()}</div>`:""}

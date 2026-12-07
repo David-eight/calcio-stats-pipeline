@@ -1,7 +1,7 @@
 "use strict";
 /* ===== Cerca migliori › Confronta profili: 2–4 giocatori di qualsiasi campionato contro un pool definito con i filtri di Cerca migliori =====
    Percentili calcolati sul pool scelto (non sul campionato del giocatore). Opzione «Correggi per forza campionato» (predefinito: spento). */
-const CPC=["#6fb7ff","#f2c46d","#5fd4c6","#e07a9f"];
+const CPC=["#5aa9ff","#f2c46d","#5fd4c6","#e07a9f"];
 Object.assign(BS,{view:"rank",cp:[],cpAdj:false,cpRole:"",cpX:"",cpY:""});
 /* --- correzione per forza campionato (indice 100 = media Top 5) ---
    Statistiche offensive e creative (per 90′): valore × e^(−k), con k = coefficiente di traduzione della lega per quella statistica

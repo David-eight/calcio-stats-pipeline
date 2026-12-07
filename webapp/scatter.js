@@ -26,10 +26,10 @@ function scRender(spec, view, W, H, o){
   const tx=scNice(view.x0,view.x1,NAR?4:7), ty=scNice(view.y0,view.y1,NAR?5:7);
   let s=`<defs><clipPath id="scclip${fs?"f":""}"><rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}"/></clipPath></defs>`;
   s+=`<rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent" class="scbg"/>`;
-  s+=tx.filter(v=>v>=view.x0&&v<=view.x1).map(v=>`<line x1="${sx(v)}" x2="${sx(v)}" y1="${m.t}" y2="${m.t+ph}" stroke="#2f3d52"/><text x="${sx(v)}" y="${m.t+ph+17}" fill="#93a1b5" font-size="12" text-anchor="middle">${scFmt(v)}</text>`).join("");
-  s+=ty.filter(v=>v>=view.y0&&v<=view.y1).map(v=>`<line x1="${m.l}" x2="${m.l+pw}" y1="${sy(v)}" y2="${sy(v)}" stroke="#2f3d52"/><text x="${m.l-7}" y="${sy(v)+4}" fill="#93a1b5" font-size="12" text-anchor="end">${scFmt(v)}</text>`).join("");
+  s+=tx.filter(v=>v>=view.x0&&v<=view.x1).map(v=>`<line x1="${sx(v)}" x2="${sx(v)}" y1="${m.t}" y2="${m.t+ph}" stroke="#2d3a50"/><text x="${sx(v)}" y="${m.t+ph+17}" fill="#a2afc1" font-size="12" text-anchor="middle">${scFmt(v)}</text>`).join("");
+  s+=ty.filter(v=>v>=view.y0&&v<=view.y1).map(v=>`<line x1="${m.l}" x2="${m.l+pw}" y1="${sy(v)}" y2="${sy(v)}" stroke="#2d3a50"/><text x="${m.l-7}" y="${sy(v)+4}" fill="#a2afc1" font-size="12" text-anchor="end">${scFmt(v)}</text>`).join("");
   const E=spec._ext;
-  s+=`<g clip-path="url(#scclip${fs?"f":""})"><line x1="${sx(E.mx)}" x2="${sx(E.mx)}" y1="${m.t}" y2="${m.t+ph}" stroke="#93a1b5" stroke-dasharray="4 4" opacity=".55"/><line x1="${m.l}" x2="${m.l+pw}" y1="${sy(E.my)}" y2="${sy(E.my)}" stroke="#93a1b5" stroke-dasharray="4 4" opacity=".55"/>`;
+  s+=`<g clip-path="url(#scclip${fs?"f":""})"><line x1="${sx(E.mx)}" x2="${sx(E.mx)}" y1="${m.t}" y2="${m.t+ph}" stroke="#a2afc1" stroke-dasharray="4 4" opacity=".55"/><line x1="${m.l}" x2="${m.l+pw}" y1="${sy(E.my)}" y2="${sy(E.my)}" stroke="#a2afc1" stroke-dasharray="4 4" opacity=".55"/>`;
   if(spec.diag){ const a=Math.max(view.x0,view.y0), b=Math.min(view.x1,view.y1); if(b>a) s+=`<line x1="${sx(a)}" y1="${sy(a)}" x2="${sx(b)}" y2="${sy(b)}" stroke="#f2c46d" stroke-dasharray="6 4" opacity=".6"/>`; }
   s+=`</g><text x="${m.l+pw/2}" y="${H-6}" fill="#c7d1de" font-size="13" text-anchor="middle">${esc(spec.xl)}</text><text transform="translate(13 ${m.t+ph/2}) rotate(-90)" fill="#c7d1de" font-size="13" text-anchor="middle">${esc(spec.yl)}</text>`;
   // punti visibili
@@ -65,7 +65,7 @@ function scRender(spec, view, W, H, o){
         if(hit(b)||(fs&&hitDot(b,self))) continue;
         placed.push(b); n++;
         const tx_=anc==="start"?bx:anc==="end"?bx+w:bx+w/2;
-        const HL=spec.pts[i].hl; labs+=`<text x="${tx_.toFixed(1)}" y="${(by+LH-3).toFixed(1)}" fill="${HL?"#ffd88a":SCX.sel===i&&fs?"#fff":"#e6ebf2"}" font-size="${HL?12:11}" ${SCX.sel===i&&fs||HL?'font-weight="700"':""} text-anchor="${anc}" pointer-events="none" paint-order="stroke" stroke="#1c2431" stroke-width="3">${esc(t)}</text>`;
+        const HL=spec.pts[i].hl; labs+=`<text x="${tx_.toFixed(1)}" y="${(by+LH-3).toFixed(1)}" fill="${HL?"#ffd88a":SCX.sel===i&&fs?"#fff":"#e9eef5"}" font-size="${HL?12:11}" ${SCX.sel===i&&fs||HL?'font-weight="700"':""} text-anchor="${anc}" pointer-events="none" paint-order="stroke" stroke="#141b26" stroke-width="3">${esc(t)}</text>`;
         break;
       }
     }
@@ -94,14 +94,13 @@ function scOpen(ix){
    <div class="scfs-info" id="scfsinfo"><span class="small muted">Rotella o pizzico per lo zoom · trascina per spostarti · tocca un punto per i dettagli · doppio tocco per ingrandire</span></div>
    ${spec.legend?`<div class="legend" style="padding:0 12px 10px">${spec.legend}</div>`:""}`;
   el.style.display="flex"; document.body.style.overflow="hidden";
-  try{ history.pushState({scfs:1},""); }catch(e){}
+  ovPush("scfs",()=>scClose(true));
   const sv=document.getElementById("scfsvg");
   sv.addEventListener("pointerdown",scDown); sv.addEventListener("pointermove",scMove); sv.addEventListener("pointerup",scUp); sv.addEventListener("pointercancel",scUp);
   sv.addEventListener("wheel",scWheel,{passive:false}); sv.addEventListener("dblclick",e=>{ const p=scPt(e); scZoomAt(p.x,p.y,1/2); });
   SCX.m=null; scDraw(true);
 }
-function scClose(fromPop){ const el=document.getElementById("scfs"); if(!el||el.style.display==="none") return; el.style.display="none"; document.body.style.overflow=""; SCX.ptrs.clear(); if(!fromPop){ try{ if(history.state&&history.state.scfs) history.back(); }catch(e){} } }
-window.addEventListener("popstate",()=>scClose(true));
+function scClose(fromPop){ if(!fromPop&&ovIs("scfs")){ ovClose("scfs"); return; } ovForget("scfs"); const el=document.getElementById("scfs"); if(!el||el.style.display==="none") return; el.style.display="none"; document.body.style.overflow=""; SCX.ptrs.clear(); }
 window.addEventListener("resize",()=>{ const el=document.getElementById("scfs"); if(el&&el.style.display!=="none") scDraw(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") scClose(); });
 function scGeom(){ const sv=document.getElementById("scfsvg"); const b=sv.getBoundingClientRect(); return {sv,W:Math.max(200,b.width),H:Math.max(200,b.height),b}; }

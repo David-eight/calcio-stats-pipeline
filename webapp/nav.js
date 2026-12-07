@@ -138,12 +138,14 @@ function msOpen(id){ const c=MSX[id]; if(!c) return; let m=document.getElementBy
   m.innerHTML=`<div class="msh-h"><b>${esc(c.title)}</b><button class="burger" onclick="msClose()" aria-label="Chiudi">&#10005;</button></div>${c.note?`<div class="small" style="padding:0 4px 8px">${esc(c.note)}</div>`:""}
    <div class="mslist">${c.groups.map(([g,o])=>`<div class="dsec">${esc(g)}</div>${o.map(([v,l])=>`<label class="msrow"><input type="checkbox" value="${esc(String(v))}" ${S.has(v)?"checked":""}><span>${esc(l)}</span></label>`).join("")}`).join("")}</div>
    <div class="msbtn">${c.reset?`<button class="chip" onclick="msReset()">${esc(c.reset[0])}</button>`:""}<button class="chip on" onclick="msApply()">Applica</button></div>`;
+  ovPush("ms",()=>msShut());
   requestAnimationFrame(()=>{ m.classList.add("open"); document.getElementById("msmask").classList.add("open"); }); }
-function msClose(){ const m=document.getElementById("mssheet"); if(m) m.classList.remove("open"); const k=document.getElementById("msmask"); if(k) k.classList.remove("open"); }
+function msClose(after){ ovDone("ms",msShut,after); }
+function msShut(){ ovForget("ms"); const m=document.getElementById("mssheet"); if(m) m.classList.remove("open"); const k=document.getElementById("msmask"); if(k) k.classList.remove("open"); }
 function msVals(){ const m=document.getElementById("mssheet"), c=MSX[m.dataset.id]; return [c,[...m.querySelectorAll("input:checked")].map(i=>{ const raw=i.value; return c.num?+raw:raw; })]; }
-function msApply(){ const [c,v]=msVals(); if(c.min&&v.length<c.min) return; msClose(); c.apply(v); }
-function msReset(){ const m=document.getElementById("mssheet"), c=MSX[m.dataset.id]; msClose(); c.apply(c.reset[1]); }
-window.addEventListener("hashchange",msClose);
+function msApply(){ const [c,v]=msVals(); if(c.min&&v.length<c.min) return; msClose(()=>c.apply(v)); }
+function msReset(){ const m=document.getElementById("mssheet"), c=MSX[m.dataset.id]; msClose(()=>c.apply(c.reset[1])); }
+
 
 /* ---- NB-21: riga «indietro» compatta nelle schede giocatore e squadra ---- */
 (function(){ if(document.getElementById("crbcss")) return; const st=document.createElement("style"); st.id="crbcss"; st.textContent=`
@@ -151,7 +153,7 @@ window.addEventListener("hashchange",msClose);
 .crback{flex:none;width:44px;height:42px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--text);cursor:pointer;border-radius:10px;padding:0}
 .crback svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .crback:active{background:var(--panel2)}
-.crpath{display:flex;align-items:center;gap:7px;min-width:0;flex:1;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden}
+.crpath{display:flex;align-items:center;gap:7px;min-width:0;flex:1;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden}
 .crpath a,.crpath span.cri{color:var(--acc);text-decoration:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:10px 0}
 .crpath a:active{opacity:.7}
 .crsep{color:var(--muted);flex:none}

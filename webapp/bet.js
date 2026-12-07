@@ -61,7 +61,7 @@ function viewBets(lid,keep){
   const dSel=`<label>Giorno<select onchange="bSet('day',this.value)"><option value="">Tutti i giorni</option>${days.map(d=>`<option value="${d}" ${BTS.day===d?"selected":""}>${new Date(d+"T12:00:00").toLocaleDateString("it-IT",{weekday:"short",day:"2-digit",month:"2-digit"})}</option>`).join("")}</select></label>`;
   const pane1=`${bOddsBanner(rows)}<div class="card"><div class="ctl">${bLeagueSelect(BTS.lid,"bSet('lid',this.value)",true)}${mkSel}${soSel}${dSel}</div>
     <div class="small" style="margin:-4px 0 8px">Per ogni esito: probabilità del modello e quota equa (eq = 1/probabilità)${anyOdds?"; con «q» la quota media dei bookmaker, bordo verde = valore atteso ≥ +5%":""}. Tocca una partita per tutti i mercati.</div>
-    <div class="mlist">${list||'<div class="small">Nessuna partita nei prossimi giorni.</div>'}</div></div>${bCornerLink()}${bNote()}`;
+    <div class="mlist">${list||emptyBox("cal","Nessuna partita","Nei prossimi giorni non ci sono partite in programma.")}</div></div>${bCornerLink()}${bNote()}`;
   if(BTS.lid!=="all"&&scopeOf(BTS.lid)!==SCOPE) BTS.lid="all";
   const rl=BTS.rl&&BD.L[BTS.rl]&&scopeOf(BTS.rl)===SCOPE?BTS.rl:(BTS.lid!=="all"?BTS.lid:String(D.L[0].id));
   $("#app").innerHTML=pageHead({title:"Scommesse",sub:`Pronostici del modello · agg. ${new Date(BD.agg.replace(" ","T")+":00Z").toLocaleString("it-IT",{...tz,day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}`,crest:`<span class="crest round bico" aria-hidden="true">%</span>`})
@@ -72,7 +72,7 @@ function bRat(lid){ const L=BD.L[lid]; return L?L.rat.map(r=>({t:r[0],att:r[1],d
 function bStrength(lid){ const R=bRat(lid); if(!R.length) return `<div class="card">n.d.</div>`;
   const low=new Set(["def","cora","spa","card"]); const keys=[["net","Netto","npxG attesi fatti − subiti contro una squadra media"],["att","Att.","npxG attesi a favore"],["def","Dif.","npxG attesi concessi (più basso è meglio)"],["cor","Corner +",""],["cora","Corner −","Corner concessi attesi"],["card","Cart.","Cartellini ricevuti attesi"],["sp","Piazz.","xG da palla inattiva attesi"]];
   const rank=(k,v)=>{ const a=R.map(r=>r[k]).filter(x=>x!=null).sort((x,y)=>x-y); if(v==null||a.length<3) return null; let p=a.filter(x=>x<v).length/(a.length-1); return low.has(k)?1-p:p; };
-  const col=p=>p==null?"transparent":`hsl(${Math.round(p*120)},55%,38%)`;
+  const col=p=>p==null?"transparent":`color-mix(in srgb, var(--p${pctBand(Math.round(p*100))}) 52%, var(--s1))`;
   const s=BTS.rs; R.sort((a,b)=>(low.has(s)?1:-1)*((a[s]??99)-(b[s]??99)));
   return `<div class="card"><div class="ctl">${bLeagueSelect(lid,"BTS.rl=this.value;viewBets(BTS.lid);segGo('bet','str',true)",false)}
    <label>Ordina per<select onchange="BTS.rs=this.value;viewBets(BTS.lid);segGo('bet','str',true)">${keys.map(([k,l])=>`<option value="${k}" ${s===k?"selected":""}>${l}</option>`).join("")}</select></label></div>

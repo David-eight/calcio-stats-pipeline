@@ -3,7 +3,7 @@
    Unico controllo: «Confronta con». Il giocatore/la squadra della scheda è evidenziato, gli altri attenuati;
    etichette solo per lui e per ~5 casi estremi; linee tratteggiate = mediana del gruppo. */
 const CHS={cmp:"ruolo"}, TCHS={cmp:"lega"};
-const ACC="#6fb7ff";
+const ACC="#5aa9ff";
 const W90=["war90","WAR/90 (punti sopra il rimpiazzo)","min","Minuti giocati",0,"Contributo stimato per 90′ rispetto al minutaggio (stima nostra)"];
 /* [y, titolo Y, x, titolo X, diagonale, nota] */
 const PCH={

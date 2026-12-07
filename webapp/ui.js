@@ -20,12 +20,12 @@ function bnavUpdate(){ document.documentElement.style.setProperty("--hh",topH()+
 }
 /* foglio "Altro" della barra inferiore */
 function moreSheet(open){ let m=document.getElementById("msheet");
-  if(!open){ if(m) m.classList.remove("open"); const k=document.getElementById("mmask"); if(k) k.classList.remove("open"); return; }
-  if(!m){ m=document.createElement("div"); m.id="msheet"; m.className="msheet"; document.body.appendChild(m); const k=document.createElement("div"); k.id="mmask"; k.className="dmask"; k.onclick=()=>moreSheet(false); document.body.appendChild(k); }
+  if(!open){ if(ovIs("more")&&open!==0){ ovClose("more"); return; } ovForget("more"); if(m) m.classList.remove("open"); const k=document.getElementById("mmask"); if(k) k.classList.remove("open"); return; }
+  if(!m){ m=document.createElement("div"); m.id="msheet"; m.className="msheet"; m.dataset.ov="more"; document.body.appendChild(m); const k=document.createElement("div"); k.id="mmask"; k.className="dmask"; k.onclick=()=>moreSheet(false); document.body.appendChild(k); }
   const lid=(LEAGUE_OF&&location.hash.match(/^#\/(?:l|r|t|gioc|bet)\/(\d+)/))?+RegExp.$1:D.L[0].id; const L=D.L.find(l=>l.id===lid)?lid:D.L[0].id;
   const it=[["#/best","Cerca migliori","Classifica multi-statistica con pesi"],["#/c","Confronta giocatori",""],["#/tc","Confronta squadre",""],["#/info","Info e fonti",""]];
   m.innerHTML=`<div class="msh-h"><b>Altro</b><button class="burger" onclick="moreSheet(false)" aria-label="Chiudi">&#10005;</button></div>${it.map(([h,t,s])=>`<a href="${h}" onclick="moreSheet(false)"><b>${t}</b>${s?`<small>${s}</small>`:""}</a>`).join("")}`;
+  ovPush("more",()=>moreSheet(0));
   requestAnimationFrame(()=>{ m.classList.add("open"); document.getElementById("mmask").classList.add("open"); }); }
-window.addEventListener("hashchange",()=>moreSheet(false));
 
 window.addEventListener("resize",()=>document.documentElement.style.setProperty("--hh",topH()+"px"));

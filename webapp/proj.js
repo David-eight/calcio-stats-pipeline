@@ -14,12 +14,12 @@ function pjTab(id,p){
   const T=pjTargets().filter(([x])=>x!==L.id);
   const o=(x,n)=>`<option value="${x}" ${x===to?"selected":""}>${esc(n)}</option>`;
   const sel=`<label class="pjsel">Proietta in<select onchange="pjChange('${id}',this.value)">${[["top5","Top 5"],["eu","Altre leghe · Europa"],["row","Altre leghe · Resto del mondo"],["min","Altre leghe · Serie minori"]].map(([g,n])=>{ const xs=T.filter(([x])=>(scopeOf(x))===g); return xs.length?`<optgroup label="${n}">${xs.map(([x,nn])=>o(x,nn)).join("")}</optgroup>`:""; }).join("")}</select></label>`;
-  if(!LBY[to]){ pjEnsure(to).then(()=>{ if(location.hash.startsWith("#/p/"+id)) viewPlayer(id,"pj"); }); return `<div class="card">${sel}<div class="lbload"><div class="spin"></div><span class="small">Caricamento ${esc(lgName(to))}…</span></div></div>`; }
+  if(!LBY[to]){ pjEnsure(to).then(()=>{ if(location.hash.startsWith("#/p/"+id)) viewPlayer(id,"pj"); }); return `<div class="card">${sel}<div class="lbload">${skelRows(5,"Caricamento "+esc(lgName(to))+"…")}</div></div>`; }
   const C=pjConf(p,to), mn=sv(p,"min")||0, mr=minR(LBY[to]);
   const bar=(x,c)=>`<span class="pct"><i style="width:${Math.max(3,Math.round((x||0)*100))}%;background:${c}"></i></span>`;
   const head=`<div class="card pjh">${sel}
    <div class="pjc"><div><span class="small">Affidabilità</span><b class="pjl ${C.lab}">${C.lab}</b></div>
-    <div><span class="small">Coppia di campionati</span><span class="pcb">${bar(C.pair,"#6fb7ff")}<b>${C.pair==null?"n.d.":fmt(C.pair*100,"i")+"%"}</b></span></div>
+    <div><span class="small">Coppia di campionati</span><span class="pcb">${bar(C.pair,"#5aa9ff")}<b>${C.pair==null?"n.d.":fmt(C.pair*100,"i")+"%"}</b></span></div>
     <div><span class="small">Peso minuti (${fmt(mn,"i")}′)</span><span class="pcb">${bar(C.w,"#5fd4c6")}<b>${fmt(C.w*100,"i")}%</b></span></div></div>
    <div class="small">Forza: ${esc(L.n)} ${fmt(C.idxF,"d1")} → ${esc(lgName(to))} ${fmt(C.idxT,"d1")} (100 = media Top 5). Metodo: valore per 90′ × fattore della statistica stimato dai giocatori trasferiti e dalle partite UEFA (tiri e dribbling cambiano più dei passaggi); percentuali tra 0 e 100; WAR ricalcolato con rimpiazzo e punti per gol del campionato di destinazione. Percentile vs ${esc((GRP[p.g]||"").toLowerCase())} della ${esc(lgName(to))} con almeno ${mr}′. Stima nostra.</div></div>`;
   const from=L.id; let nT=0, nN=0;

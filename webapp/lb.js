@@ -72,7 +72,7 @@ function lbRender(){ const S=LBS; if(!S) return; const s=lbEl(); const it=lbItem
     if(it.k90) ctl+=`<label>Valore<select onchange="lbSet('mode',this.value)">${o("tot","Totale",S.mode)}${o("p90","Per 90′",S.mode)}</select></label>`;
     if(!it.fa&&!S.place&&S.src!=="uefa"&&!UEFA_IDS.has(+S.src)&&typeof pjTargets==="function") ctl+=`<label>Proietta in<select onchange="lbSet('pj',this.value)">${o("","Nessuna proiezione",S.pj)}${pjTargets().filter(([id])=>String(id)!==String(S.src)).map(([id,n])=>o(id,n,S.pj)).join("")}</select></label>`;
   }
-  if(need.length){ s.innerHTML=head+`<div class="lbc">${ctl}</div><div class="lbload"><div class="spin"></div><span class="small">Caricamento ${esc(lbSrcName(S.src))}…</span></div>`;
+  if(need.length){ s.innerHTML=head+`<div class="lbc">${ctl}</div><div class="lbload">${skelRows(6,"Caricamento "+esc(lbSrcName(S.src))+"…")}</div>`;
     lbShowEl(); Promise.all(need.map(loadPack)).then(()=>{ if(LBS===S) lbRender(); },()=>{ if(LBS===S) s.querySelector(".lbload").innerHTML=`<span class="small">Impossibile caricare ${esc(lbSrcName(S.src))}: serve la connessione.</span>`; }); return; }
   if(S.pj&&!LBY[S.pj]&&xInfo(S.pj)&&!XL[S.pj]){ loadPack(+S.pj).then(()=>{ if(LBS===S) lbRender(); }); }
   const {out,skip,key,low,neutral}=lbRows(S,it);
@@ -88,7 +88,7 @@ function lbRender(){ const S=LBS; if(!S) return; const s=lbEl(); const it=lbItem
     return `<div class="lbr me pin out"><span class="lbk">–</span><span class="lbn"><b>${esc(P.n)}</b><small>non in classifica: ${esc(why)}</small></span></div>`; }).join("");
   const PJ=S.pj&&LBY[S.pj]?+S.pj:0;
   const foot=`<div class="small lbf">${out.length} ${S.kind==="t"?"squadre":"giocatori"} con valore${S.kind==="p"?` · min. ${S.min}′`:""} · ${low&&!neutral?"più basso = meglio":neutral?"statistica neutra (ordinata dal valore più alto)":"più alto = meglio"} · esclusi i valori n.d.${PJ?` · valori proiettati in ${esc(lgName(PJ))} (stima)`:""}${it.g==="Impatto e valore"?" · stime nostre":""}${S.place&&out.some(r=>r.proj)?" · il giocatore evidenziato è inserito con il valore proiettato (stima)":""}. Tocca un nome per aprire la scheda; Indietro torna qui.</div>`;
-  s.innerHTML=head+`<div class="lbc">${ctl}</div><div class="lbl">${top.map(r=>row(r)).join("")||`<div class="small" style="padding:12px">Nessun valore disponibile con questi filtri.</div>`}</div>${pins?`<div class="lbpins">${pins}</div>`:""}${foot}`;
+  s.innerHTML=head+`<div class="lbc">${ctl}</div><div class="lbl">${top.map(r=>row(r)).join("")||`<div>${emptyBox("filter","Nessun valore","Nessun valore disponibile con questi filtri.")}</div>`}</div>${pins?`<div class="lbpins">${pins}</div>`:""}${foot}`;
   lbShowEl(); }
 function lbShowEl(){ const s=lbEl(); document.body.classList.add("lbon"); requestAnimationFrame(()=>{ s.classList.add("open"); document.getElementById("lbm").classList.add("open"); }); }
 function lbAfterRoute(){ const st=history.state; if(st&&st.lb){ LBS=st.lb; lbRender(); } else if(LBS||document.body.classList.contains("lbon")) lbHide(); }

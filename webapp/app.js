@@ -73,11 +73,11 @@ function posSvg(pp){
   const mx = Math.max(...pp.map(x=>x[2]),1);
   const dots = pp.map(x=>{ // right: 0..1 laterale, top: 0..1 (0 = porta avversaria). Campo orizzontale: attacco a destra
     const X = (1-x[4])*105, Y = x[3]*68, r = 3+5*(x[2]/mx);
-    return `<circle cx="${X}" cy="${Y}" r="${r}" fill="var(--acc)" fill-opacity="${0.35+0.6*(x[2]/mx)}"/><text x="${X}" y="${Y+1.3}" font-size="3.6" text-anchor="middle" fill="#0f1722" font-weight="700">${esc(x[0])}</text>`;}).join("");
+    return `<circle cx="${X}" cy="${Y}" r="${r}" fill="var(--acc)" fill-opacity="${0.35+0.6*(x[2]/mx)}"/><text x="${X}" y="${Y+1.3}" font-size="3.6" text-anchor="middle" fill="#0b1420" font-weight="700">${esc(x[0])}</text>`;}).join("");
   return pitch(0,0,dots);
 }
 function shotSvg(sm){
-  const C=["#7ed69b","#6fb7ff","#93a1b5","#f2c46d"];
+  const C=["#3fbf7f","#5aa9ff","#a2afc1","#f2c46d"];
   const dots = sm.map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="${1+Math.sqrt(s[2]/100)*4.5}" fill="${C[s[3]]}" fill-opacity="${s[3]===0?.95:.6}" stroke="${s[3]===0?"#fff":"none"}" stroke-width=".3"><title>xG ${(s[2]/100).toFixed(2)}</title></circle>`).join("");
   return `<svg viewBox="50 -2 57 72" width="100%" style="display:block"><rect x="52.5" y="0" width="52.5" height="68" fill="#22303f"/>
   <g fill="none" stroke="rgba(220,232,245,.28)" stroke-width=".35"><rect x="52.5" y="0" width="52.5" height="68"/><rect x="88.5" y="13.84" width="16.5" height="40.32"/><rect x="99.5" y="24.84" width="5.5" height="18.32"/><path d="M88.5 26.7 a9.15 9.15 0 0 0 0 14.6"/><path d="M52.5 24.85 a9.15 9.15 0 0 1 0 18.3"/></g>${dots}</svg>
@@ -87,9 +87,9 @@ function radarSvg(vals,labels){
   const n=labels.length, cx=150, cy=135, R=95; const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n; return [cx+Math.cos(a)*R*v, cy+Math.sin(a)*R*v];};
   let g=""; [0.25,.5,.75,1].forEach(f=>{g+=`<polygon points="${labels.map((_,i)=>pt(i,f).join(",")).join(" ")}" fill="none" stroke="#3a4a61" stroke-width="1"/>`;});
   labels.forEach((l,i)=>{const [x,y]=pt(i,1); g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#3a4a61"/>`;
-    const [lx,ly]=pt(i,1.2); const v=vals[i]; g+=`<text x="${lx}" y="${ly}" font-size="10.5" fill="#c7d1de" text-anchor="${lx<cx-5?"end":lx>cx+5?"start":"middle"}" dominant-baseline="middle">${esc(l)} <tspan fill="#6fb7ff" font-weight="700">${v==null?"n.d.":v}</tspan></text>`;});
+    const [lx,ly]=pt(i,1.2); const v=vals[i]; g+=`<text x="${lx}" y="${ly}" font-size="10.5" fill="#c7d1de" text-anchor="${lx<cx-5?"end":lx>cx+5?"start":"middle"}" dominant-baseline="middle">${esc(l)} <tspan fill="#5aa9ff" font-weight="700">${v==null?"n.d.":v}</tspan></text>`;});
   const poly = labels.map((_,i)=>pt(i,(vals[i]||0)/100).join(",")).join(" ");
-  return `<svg viewBox="-70 0 440 270" width="100%">${g}<polygon points="${poly}" fill="rgba(111,183,255,.28)" stroke="#6fb7ff" stroke-width="2"/></svg>`;
+  return `<svg viewBox="-70 0 440 270" width="100%">${g}<polygon points="${poly}" fill="rgba(90,169,255,.28)" stroke="#5aa9ff" stroke-width="2"/></svg>`;
 }
 
 /* ---------- Viste ---------- */
@@ -273,7 +273,7 @@ function stgPreview(bits, pcts){
   const parts=[];
   if(pcts&&pcts.length){
     const avg=Math.round(pcts.reduce((a,b)=>a+b,0)/pcts.length);
-    parts.push("pct. medio "+avg);
+    parts.push(pctMini(avg)+"pct. medio "+avg);
   }
   parts.push(...bits.slice(0,2).map(x=>esc(x)));
   return parts.join(" · ");
@@ -320,8 +320,8 @@ document.addEventListener("click", e=>{
 /* percentile come numero piccolo + barra colorata (0 rosso → 100 verde; grigio = statistica neutra) */
 function pctCell(v,neutral,tip){
   if(v==null) return `<span class="pcb nd" title="Percentile n.d. (campione troppo piccolo o valore mancante)"><span class="pct"></span><b>n.d.</b></span>`;
-  const h=neutral?null:Math.round(v*1.2); const col=neutral?"#6b7a90":`hsl(${h},55%,48%)`;
-  return `<span class="pcb" title="${esc(tip||"")}"><span class="pct"><i style="width:${Math.max(3,v)}%;background:${col}"></i></span><b>${v}</b></span>`; }
+  const col=pctColor(v,neutral);
+  return `<span class="pcb${neutral?"":" q"+pctBand(v)}" title="${esc(tip||"")}"><span class="pct"><i style="width:${Math.max(3,v)}%;background:${col}"></i></span><b>${v}</b></span>`; }
 function pPct(p,k,k90){ const L=LEAGUE_OF[p.t]; if(!L) return [null,false,""]; const key=k90&&sv(p,k90)!=null?k90:k;
   const raw=pctOf(p,key,L.id,p.g); const neutral=NEUTRAL.has(k)||NEUTRAL.has(key); const low=LOWER_BETTER.has(k)||LOWER_BETTER.has(key);
   return [raw==null?null:(low&&!neutral?100-raw:raw), neutral, `Percentile${key!==k?" (per 90′)":""} vs ${GRP[p.g].toLowerCase()} della ${L.n} con almeno ${D.meta.minR}′${low&&!neutral?" · più basso = meglio":""}${neutral?" · statistica neutra":""}`]; }
@@ -350,20 +350,20 @@ function radarOverlay(series,labels){
   const n=labels.length, cx=150, cy=135, R=95; const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n; return [cx+Math.cos(a)*R*v, cy+Math.sin(a)*R*v];};
   let g=""; [0.25,.5,.75,1].forEach(f=>{g+=`<polygon points="${labels.map((_,i)=>pt(i,f).join(",")).join(" ")}" fill="none" stroke="#3a4a61"/>`;});
   labels.forEach((l,i)=>{const [x,y]=pt(i,1); g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#3a4a61"/>`; const [lx,ly]=pt(i,1.2);
-    g+=`<text x="${lx}" y="${ly}" font-size="10.5" fill="#c7d1de" text-anchor="${lx<cx-5?"end":lx>cx+5?"start":"middle"}" dominant-baseline="middle">${esc(l)} <tspan fill="${series[0].c}" font-weight="700">${series[0].v[i]==null?"–":series[0].v[i]}</tspan><tspan fill="#93a1b5">/</tspan><tspan fill="${series[1].c}" font-weight="700">${series[1].v[i]==null?"–":series[1].v[i]}</tspan></text>`;});
+    g+=`<text x="${lx}" y="${ly}" font-size="10.5" fill="#c7d1de" text-anchor="${lx<cx-5?"end":lx>cx+5?"start":"middle"}" dominant-baseline="middle">${esc(l)} <tspan fill="${series[0].c}" font-weight="700">${series[0].v[i]==null?"–":series[0].v[i]}</tspan><tspan fill="#a2afc1">/</tspan><tspan fill="${series[1].c}" font-weight="700">${series[1].v[i]==null?"–":series[1].v[i]}</tspan></text>`;});
   series.forEach(s=>{ g+=`<polygon points="${labels.map((_,i)=>pt(i,(s.v[i]||0)/100).join(",")).join(" ")}" fill="${s.c}" fill-opacity=".2" stroke="${s.c}" stroke-width="2"/>`; });
   return `<svg viewBox="-70 0 440 270" width="100%">${g}</svg>`;
 }
 function miniCard(id,p,col){
   const t=TEAMS[p.t]||{}, L=LEAGUE_OF[p.t]||{}; const a=age(p.b);
   return `<div class="card" style="border-top:3px solid ${col}"><div class="hero" style="grid-template-columns:96px 1fr;gap:14px"><div class="av">${avatar(+id,p)}</div><div>
-   <a href="#/p/${id}" class="pname" style="font-size:19px;display:block">${esc(p.n)}</a><p class="psub" style="margin-bottom:8px">${esc(t.n)} · ${esc(L.n)} · ${esc(p.pos||GRP[p.g])}</p>
+   <a href="#/p/${id}" class="pname" style="font-size:20px;display:block">${esc(p.n)}</a><p class="psub" style="margin-bottom:8px">${esc(t.n)} · ${esc(L.n)} · ${esc(p.pos||GRP[p.g])}</p>
    <div class="small">${p.b?dateIt(p.b)+(a!=null?` (${a} anni)`:""):"n.d."} · ${esc(p.nat||"n.d.")} · ${p.h?p.h+" cm":"altezza n.d."}</div>
    <div class="kpis" style="margin-top:10px">${[["min","Minuti","i"],["g","Gol","i"],["a","Assist","i"],["rt","Voto","d2"]].map(k=>`<div class="kpi"><b>${fmt(sv(p,k[0]),k[2])}</b><span>${k[1]}</span></div>`).join("")}</div></div></div></div>`;
 }
 function viewCompare(a,b){
   setLeagueChip(null,"c");
-  const A=D.P[a], B=D.P[b], CA="#6fb7ff", CB="#f2c46d";
+  const A=D.P[a], B=D.P[b], CA="#5aa9ff", CB="#f2c46d";
   let body="";
   if(A&&B){
     const la=LEAGUE_OF[A.t].id, lb=LEAGUE_OF[B.t].id, g=A.g; const PJ=CMPJ&&LBY[CMPJ]?+CMPJ:0;
@@ -388,8 +388,8 @@ function viewCompare(a,b){
     body = `${PJ?pjNote(PJ):""}<div class="grid g2" style="margin-top:14px">${miniCard(a,A,CA)}${miniCard(b,B,CB)}</div><div style="margin-top:14px;max-width:640px">${radar}</div>
       <p class="small" style="margin:14px 0 8px">In evidenza il valore migliore (per 90′ quando disponibile; per falli, palle perse, cartellini e gol subiti vince il valore più basso; minuti e presenze non sono evidenziati).</p>
       <div class="grid g2">${tables}</div>`;
-  } else body = `<div class="card" style="margin-top:14px"><div class="small">Scegli due giocatori per vedere schede, radar sovrapposti e statistiche a confronto.</div></div>`;
-  $("#app").innerHTML = `<h2>Confronta giocatori <a class="chip" style="font-size:12px;vertical-align:middle" href="#/best">Cerca migliori per più statistiche →</a></h2><div class="ctl"><label style="flex:1;min-width:220px">Trova giocatori simili a un profilo<select onchange="if(this.value){location.hash='#/best';setTimeout(()=>bsPreset(this.value),0);}"><option value="">Preset Cerca migliori…</option>${[...new Set(BPRESETS.map(p=>p[1]))].map(c=>`<optgroup label="${esc(c)}">${BPRESETS.filter(p=>p[1]===c).map(p=>`<option value="${p[0]}">${esc(p[2])}</option>`).join("")}</optgroup>`).join("")}</select></label>${pjSelect(CMPJ,`cmPj(this.value,'${a}','${b}')`)}<label>Cerca giocatori in<select onchange="cmScope(this.value,'${a}','${b}')">${SCOPES.filter(([x])=>x==="top5"||scopeIds(x).length).map(([x,l])=>`<option value="${x}" ${x===(CPS||SCOPE)?"selected":""}>${esc(l)}</option>`).join("")}</select></label></div><h2 style="display:none"></h2><div class="grid g2"><div><div class="small" style="margin-bottom:4px;color:#6fb7ff">Giocatore 1</div>${picker(a,0,b)}</div><div><div class="small" style="margin-bottom:4px;color:#f2c46d">Giocatore 2</div>${picker(b,1,a)}</div></div>${body}`;
+  } else body = `<div class="card" style="margin-top:14px">${emptyBox("swap","Scegli due giocatori","Vedrai schede, radar sovrapposti e statistiche a confronto.")}</div>`;
+  $("#app").innerHTML = `<h2>Confronta giocatori <a class="chip" style="font-size:12px;vertical-align:middle" href="#/best">Cerca migliori per più statistiche →</a></h2><div class="ctl"><label style="flex:1;min-width:220px">Trova giocatori simili a un profilo<select onchange="if(this.value){location.hash='#/best';setTimeout(()=>bsPreset(this.value),0);}"><option value="">Preset Cerca migliori…</option>${[...new Set(BPRESETS.map(p=>p[1]))].map(c=>`<optgroup label="${esc(c)}">${BPRESETS.filter(p=>p[1]===c).map(p=>`<option value="${p[0]}">${esc(p[2])}</option>`).join("")}</optgroup>`).join("")}</select></label>${pjSelect(CMPJ,`cmPj(this.value,'${a}','${b}')`)}<label>Cerca giocatori in<select onchange="cmScope(this.value,'${a}','${b}')">${SCOPES.filter(([x])=>x==="top5"||scopeIds(x).length).map(([x,l])=>`<option value="${x}" ${x===(CPS||SCOPE)?"selected":""}>${esc(l)}</option>`).join("")}</select></label></div><h2 style="display:none"></h2><div class="grid g2"><div><div class="small" style="margin-bottom:4px;color:#5aa9ff">Giocatore 1</div>${picker(a,0,b)}</div><div><div class="small" style="margin-bottom:4px;color:#f2c46d">Giocatore 2</div>${picker(b,1,a)}</div></div>${body}`;
 }
 
 /* Grafici: ora solo dentro le schede (charts.js). Le vecchie pagine #/g e #/tg sono state rimosse. */
@@ -400,7 +400,8 @@ function viewPlayersHome(lid){
   $("#app").innerHTML=`<h2>Classifiche giocatori <span class="muted">${esc(L.n)} · ${esc(lgSeason(L))}</span></h2>
    <div class="card ldc">${leaders(L,"viewPlayersHome",30)}</div>`;
 }
-function drawer(open){ const d=$("#drawer"), m=$("#dmask"); if(!d) return; if(open){ const q=$("#dq"); if(q) q.value=""; buildCtx(); } d.classList.toggle("open",!!open); m.classList.toggle("open",!!open); }
+function drawer(open){ const d=$("#drawer"), m=$("#dmask"); if(!d) return; if(!open&&ovIs("drawer")){ ovClose("drawer"); return; }
+  if(open){ const q=$("#dq"); if(q) q.value=""; buildCtx(); ovPush("drawer",()=>drawer(false)); } else ovForget("drawer"); d.classList.toggle("open",!!open); m.classList.toggle("open",!!open); }
 /* menu laterale contestuale: sezioni della pagina corrente + strumenti della sezione (niente doppioni del menu in alto) */
 function hText(h){ let t=""; h.childNodes.forEach(n=>{ if(n.nodeType===3) t+=n.textContent; else if(n.nodeType===1&&!n.classList.contains("muted")&&!n.classList.contains("info")&&n.tagName!=="BUTTON"&&n.tagName!=="SPAN") t+=n.textContent; else if(n.nodeType===1&&n.classList.contains("tm")) t+=n.textContent; }); return t.replace(/\s+/g," ").trim(); }
 function dGo(id){ drawer(false); if(id.startsWith("seg:")){ const [,k,t]=id.split(":"); segGo(k,t); return; } const e=document.getElementById(id); revealPane(e); if(e) setTimeout(()=>e.scrollIntoView({behavior:"smooth",block:"start"}),30); }
@@ -445,7 +446,7 @@ function viewResults(lid,round){
    <div class="small" style="margin-top:8px">Orari in ora di Roma. Tocca una partita giocata per il riepilogo statistico.</div></div>`;
 }
 function matchShotSvg(sm,m){
-  const C=["#7ed69b","#6fb7ff","#93a1b5","#f2c46d"];
+  const C=["#3fbf7f","#5aa9ff","#a2afc1","#f2c46d"];
   // ogni squadra attacca verso x=105 nei dati: la squadra di casa viene ribaltata sulla metà sinistra
   const dots=sm.map(s=>{ const x=s[4]?105-s[0]:s[0], y=s[4]?68-s[1]:s[1]; return `<circle cx="${x}" cy="${y}" r="${1+Math.sqrt(s[2]/100)*4.5}" fill="${C[s[3]]}" fill-opacity="${s[3]===0?.95:.6}" stroke="${s[3]===0?"#fff":"none"}" stroke-width=".3" data-tip="${esc((s[5]||"")+" · "+s[6]+"′ · xG "+(s[2]/100).toFixed(2))}"></circle>`; }).join("");
   return pitch(0,0,dots)+`<div class="legend"><span>← ${esc(tName(m[3]))}</span><span>${esc(tName(m[4]))} →</span><span><i style="background:${C[0]}"></i>Gol</span><span><i style="background:${C[1]}"></i>Parato</span><span><i style="background:${C[2]}"></i>Fuori</span><span><i style="background:${C[3]}"></i>Murato</span><span>Dimensione = xG</span></div>`;
@@ -453,7 +454,7 @@ function matchShotSvg(sm,m){
 function lineupSvg(lu){
   let s="";
   lu.forEach((t,i)=>{ if(!t) return; t.s.forEach(p=>{ if(p[5]==null) return; let x=p[5]*52.5, y=p[6]*68; if(i===1){x=105-x; y=68-y;}
-    s+=`<circle cx="${x}" cy="${y}" r="3.2" fill="${i?"#f2c46d":"#6fb7ff"}"/><text x="${x}" y="${y+1.2}" font-size="2.8" text-anchor="middle" fill="#0f1722" font-weight="700">${esc(p[0]||"")}</text><text x="${x}" y="${y+6.2}" font-size="2.5" text-anchor="middle" fill="#e6ebf2">${esc((p[1]||"").split(" ").slice(-1)[0])}</text>`; }); });
+    s+=`<circle cx="${x}" cy="${y}" r="3.2" fill="${i?"#f2c46d":"#5aa9ff"}"/><text x="${x}" y="${y+1.2}" font-size="2.8" text-anchor="middle" fill="#0b1420" font-weight="700">${esc(p[0]||"")}</text><text x="${x}" y="${y+6.2}" font-size="2.5" text-anchor="middle" fill="#e9eef5">${esc((p[1]||"").split(" ").slice(-1)[0])}</text>`; }); });
   return pitch(0,0,s);
 }
 function viewMatch(mid,tab){
@@ -470,7 +471,7 @@ function viewMatch(mid,tab){
   const num=v=>parseFloat(String(v).replace(",","."))||0;
   const stats=d.st.map(([lab,h,a])=>{ const hv=num(h), av=num(a), tot=hv+av||1;
     return `<div style="padding:6px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between"><b class="${hv>av?"":""}" style="color:${hv>av?"var(--acc)":"var(--text)"}">${esc(h)}${lab==="Possesso palla"?"%":""}</b><span class="small">${esc(lab)}</span><b style="color:${av>hv?"#f2c46d":"var(--text)"}">${esc(a)}${lab==="Possesso palla"?"%":""}</b></div>
-     <div style="display:flex;gap:4px;margin-top:4px"><div class="bar" style="flex:1;direction:rtl"><i style="width:${hv/tot*100}%;background:#6fb7ff"></i></div><div class="bar" style="flex:1"><i style="width:${av/tot*100}%;background:#f2c46d"></i></div></div></div>`; }).join("");
+     <div style="display:flex;gap:4px;margin-top:4px"><div class="bar" style="flex:1;direction:rtl"><i style="width:${hv/tot*100}%;background:#5aa9ff"></i></div><div class="bar" style="flex:1"><i style="width:${av/tot*100}%;background:#f2c46d"></i></div></div></div>`; }).join("");
   const luList=(t,i)=>t?`<div><h3 style="margin:0 0 6px;font-size:13px">${esc(tName(i?m[4]:m[3]))} <span class="muted">${esc(t.f||"")}${t.c?" · all. "+esc(t.c):""}</span></h3><table>${t.s.map(p=>`<tr><td>${esc(p[0]||"")} ${plink(p[1],p[4])}${p[3]?` <span class="small">↓${p[3]}′</span>`:""}</td><td>${p[2]?fmt(+p[2],"d1"):""}</td></tr>`).join("")}
      <tr><td colspan="2" class="small" style="padding-top:10px">Panchina</td></tr>${t.b.filter(p=>p[3]||p[2]).map(p=>`<tr><td>${esc(p[0]||"")} ${plink(p[1],p[4])} <span class="small">↑${p[3]||""}′</span></td><td>${p[2]?fmt(+p[2],"d1"):""}</td></tr>`).join("")}</table></div>`:"";
   $("#app").innerHTML=`<div class="crumbs"><a href="#/r/${L.id}/${m[1]}">‹ ${esc(L.n)} · Giornata ${m[1]}</a></div>
@@ -550,14 +551,14 @@ function teamPick(slot,q,other){
   box.style.display="block";
 }
 function viewTeamCompare(a,b){
-  setLeagueChip(null,"tc"); const A=TEAMS[a], B=TEAMS[b], CA="#6fb7ff", CB="#f2c46d"; let body="";
+  setLeagueChip(null,"tc"); const A=TEAMS[a], B=TEAMS[b], CA="#5aa9ff", CB="#f2c46d"; let body="";
   if(A&&B&&D.TS[a]&&D.TS[b]){
-    const card=(t,c)=>{ const L=LEAGUE_OF[t.id]; return `<div class="card" style="border-top:3px solid ${c}"><a href="#/t/${t.id}" class="pname" style="font-size:19px;display:block"><span class="tm"><span class="sw" style="background:${t.col||"#888"}"></span>${esc(t.n)}</span></a><p class="psub">${esc(L.n)} · ${t.rk}° · ${t.pts} punti</p><div>${formChips(D.TS[t.id].f5)}</div></div>`; };
+    const card=(t,c)=>{ const L=LEAGUE_OF[t.id]; return `<div class="card" style="border-top:3px solid ${c}"><a href="#/t/${t.id}" class="pname" style="font-size:20px;display:block"><span class="tm"><span class="sw" style="background:${t.col||"#888"}"></span>${esc(t.n)}</span></a><p class="psub">${esc(L.n)} · ${t.rk}° · ${t.pts} punti</p><div>${formChips(D.TS[t.id].f5)}</div></div>`; };
     body=`<div class="grid g2" style="margin-top:14px">${card(A,CA)}${card(B,CB)}</div>
      <div style="margin-top:14px;max-width:640px"><div class="card"><h3>Radar percentili sovrapposti${info("Ogni squadra è confrontata con le squadre del proprio campionato.")}</h3>${radarOverlay([{c:CA,v:D.TS[a].r},{c:CB,v:D.TS[b].r}],D.meta.tradar)}<div class="legend"><span><i style="background:${CA}"></i>${esc(A.n)}</span><span><i style="background:${CB}"></i>${esc(B.n)}</span></div></div></div>
      <p class="small" style="margin:14px 0 8px">In evidenza il valore migliore (per gol e xG subiti, PPDA, falli e cartellini vince il più basso).</p>
      ${stgTools("team-compare")}<div class="grid g2">${teamStatTables([a,b],[`<span style="color:${CA}">${esc(A.sn||A.n)}</span>`,`<span style="color:${CB}">${esc(B.sn||B.n)}</span>`],null,"team-compare")}</div>`;
-  } else body=`<div class="card" style="margin-top:14px"><div class="small">Scegli due squadre (anche di campionati diversi).</div></div>`;
+  } else body=`<div class="card" style="margin-top:14px">${emptyBox("swap","Scegli due squadre","Anche di campionati diversi.")}</div>`;
   $("#app").innerHTML=`<h2>Confronta squadre</h2><div class="grid g2"><div><div class="small" style="margin-bottom:4px;color:${CA}">Squadra 1</div>${teamPicker(a,0,b)}</div><div><div class="small" style="margin-bottom:4px;color:${CB}">Squadra 2</div>${teamPicker(b,1,a)}</div></div>${body}`;
 }
 initMatches();

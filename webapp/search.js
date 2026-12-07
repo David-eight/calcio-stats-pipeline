@@ -6,7 +6,7 @@
 (function(){
 const SRCH_CSS=`
 .qres .qsf{display:flex;gap:2px;margin:8px 8px 4px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:10px;position:sticky;top:0;z-index:1}
-.qres .qsf button{flex:1 1 0;min-width:0;border:0;background:transparent;color:var(--muted);border-radius:7px;padding:6px 4px;font:inherit;font-size:12.5px;cursor:pointer;min-height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qres .qsf button{flex:1 1 0;min-width:0;border:0;background:transparent;color:var(--muted);border-radius:7px;padding:6px 4px;font:inherit;font-size:13px;cursor:pointer;min-height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qres .qsf button.on{background:var(--panel);color:var(--text);font-weight:600;box-shadow:0 0 0 1px var(--line)}
 .qres .qsf button span{opacity:.75;font-weight:400;font-variant-numeric:tabular-nums}
 .qres .qgh{padding:8px 12px 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:650;border-bottom:1px solid var(--line)}

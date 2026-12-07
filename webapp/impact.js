@@ -15,7 +15,7 @@ function impTab(id,p){
   const hero=`<div class="card ihero"><h3>WAR calcistico <span class="muted">${esc(L?L.n:"")} · stima propria</span></h3>
    <div class="imh"><div><b class="iwar">${fmt(w,"d2")}</b><small>punti sopra il rimpiazzo</small></div><div><b>${fmt(sv(p,"war90"),"d3")}</b><small>per 90′</small></div><div><b>${pc==null?"n.d.":pc}</b><small>percentile ruolo</small></div></div>
    ${pc!=null?pctCell(pc,false,tip):""}
-   <div class="ibrs">${bar("Attacco",goff,"#6fb7ff")}${bar("Difesa",gdef,"#5fd4c6")}${bar("− rimpiazzo",rep==null?null:-rep,"#93a1b5")}${bar("= gol sopra rimpiazzo",gar,"#f2c46d")}</div>
+   <div class="ibrs">${bar("Attacco",goff,"#5aa9ff")}${bar("Difesa",gdef,"#5fd4c6")}${bar("− rimpiazzo",rep==null?null:-rep,"#a2afc1")}${bar("= gol sopra rimpiazzo",gar,"#f2c46d")}</div>
    <div class="small">Gol → punti: ${M.gpp?`1 punto ogni ${fmt(M.gpp,"d2")} gol di differenza (pendenza stimata sul campionato)`:"n.d."}. Rimpiazzo = 20° percentile del ruolo per 90′.</div></div>`;
   const tab=stgTools("player-imp")+statTables(p,x=>x===IMPG,"player-imp");
   const curve=ageCurve(p);
@@ -34,7 +34,7 @@ function ageCurve(p){ const C0=((D.meta.imp||{}).agec||{})[p.g]; if(!C0||!C0.len
   const yt=[y0,(y0+y1)/2,y1].filter((v,i,ar)=>ar.indexOf(v)===i).map(v=>`<text x="${l-4}" y="${Y(v)+3}" class="ax" text-anchor="end">${fmt(v,"d2")}</text><line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/>`).join("");
   const dot=y!=null&&a!=null&&a>=17&&a<=37?(clip?`<path d="M${X(a)-6},${Y(y)+(yv>y1?8:-8)} L${X(a)+6},${Y(y)+(yv>y1?8:-8)} L${X(a)},${Y(y)} Z" fill="#f2c46d"/>`:`<circle cx="${X(a)}" cy="${Y(y)}" r="5" fill="#f2c46d" stroke="#18202b" stroke-width="2"/>`):"";
   return `<div class="card"><h3>Curva d'età · ${esc(GRP[p.g].toLowerCase())}${LEAGUE_OF[p.t]&&LEAGUE_OF[p.t].x?' <span class="muted">curva Top 5</span>':""}${info("Media del WAR per 90′ per età dei giocatori dello stesso ruolo nei Top 5 (almeno 450′, media mobile di ±1,5 anni pesata per minuti). Il punto giallo è il giocatore.")}</h3>
-   <svg viewBox="0 0 ${W} ${H}" width="100%" class="agec">${yt}${ticks}<path d="${line}" fill="none" stroke="#6fb7ff" stroke-width="2.5"/>${dot}</svg>
+   <svg viewBox="0 0 ${W} ${H}" width="100%" class="agec">${yt}${ticks}<path d="${line}" fill="none" stroke="#5aa9ff" stroke-width="2.5"/>${dot}</svg>
    <div class="small">${dot?`${clip?"(fuori scala) ":""}${a} anni: ${fmt(yv,"d3")} WAR/90 contro ${fmt(sv(p,"agerel")!=null?yv-sv(p,"agerel"):null,"d3")} della curva (${sv(p,"agerel")==null?"n.d.":(sv(p,"agerel")>=0?"+":"")+fmt(sv(p,"agerel"),"d3")}).`:"Età o minuti insufficienti: n.d."}</div></div>`; }
 function impInfoCard(){ const I=D.meta.imp; if(!I) return "";
   const rows=[...TOPL||D.L].map(L=>[L.n,I.L[L.id]]).concat((XI.leagues||[]).map(l=>[l.n,(XI.imp||{})[l.id]])).filter(x=>x[1]);

@@ -7,7 +7,7 @@
 .ltsrow.two .dsel{padding-left:10px}
 .ltscard{padding:6px 8px 8px}
 .ltsh,.ltsr{display:grid;grid-template-columns:24px 22px minmax(0,1fr) auto 78px;align-items:center;gap:7px}
-.ltsh{padding:6px 4px 4px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
+.ltsh{padding:6px 4px 4px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
 .ltsh span:nth-child(4),.ltsh span:nth-child(5){text-align:right}
 .ltsr{padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.04)}
 .ltsr:last-child{border-bottom:0}

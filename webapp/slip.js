@@ -132,7 +132,7 @@ function viewSlip(){ slipLive(); const {ev,P,Q,QM,nf}=slipCalc(); const st=SLIP.
   const saved=slipAll(); const sv=Object.keys(saved);
   const store=`<div class="card"><h3>Schedine salvate</h3><div class="slsv"><input id="slname" placeholder="Nome schedina"><button class="chip act" onclick="slipStore()">Salva</button>${n?`<button class="chip" onclick="slipClear()">Svuota</button>`:""}</div>
     ${sv.length?sv.map(k=>`<div class="slsr"><span class="ell">${esc(k)} <small class="muted">${saved[k].sel.length} sel.</small></span><button class="chip" onclick="slipOpen('${esc(k).replace(/'/g,"\\'")}')">Apri</button><button class="chip" onclick="slipRm('${esc(k).replace(/'/g,"\\'")}')">Elimina</button></div>`).join(""):`<div class="small">Nessuna schedina salvata (rimangono solo su questo dispositivo).</div>`}</div>`;
-  $("#app").innerHTML=`<h2>Schedina</h2>${n?"":`<div class="card small">Schedina vuota. Apri una partita in <a href="#/bet">Scommesse</a> e tocca una probabilità/quota (anche nella scheda «Combo») per aggiungerla.</div>`}${rows}${tot}${sys}${store}
+  $("#app").innerHTML=`<h2>Schedina</h2>${n?"":`<div class="card">${emptyBox("ticket","Schedina vuota","Apri una partita in Scommesse e tocca una probabilità o una quota (anche nella scheda «Combo») per aggiungerla.",'<a href="#/bet">Vai a Scommesse</a>')}</div>`}${rows}${tot}${sys}${store}
    <div class="small" style="margin:6px 2px">Probabilità del modello (Poisson con correzione Dixon-Coles); quote eque = 1/p, senza margine. Quote bookmaker: medie football-data.co.uk quando disponibili, altrimenti inserite da te. Non è un consiglio di gioco.</div>${bNote()}`;
   slipBadge(); }
 /* calibrazione walk-forward dei mercati combinati (pipeline/combo.py) */
