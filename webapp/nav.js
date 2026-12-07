@@ -42,30 +42,45 @@ function compOpts(cur){ const top=(TOPL||D.L), o=(id,n)=>`<option value="${id}" 
   SCOPES.filter(([s])=>s!=="top5").forEach(([s,l])=>{ const ls=XI.leagues.filter(x=>x.grp===s); if(ls.length) h+=`<optgroup label="${esc(l)}">${ls.map(x=>o(x.id,x.n)).join("")}</optgroup>`; });
   return h; }
 let NAVV="l", CURL=0; /* competizione scelta nel menu in alto: la seguono tutte le pagine */
-const NAV_V={squadre:[["l","Classifica","list"],["ts","Statistiche squadre","bars"],["r","Risultati e calendario","cal"],["gioc","Migliori giocatori","trophy"],["tc","Confronta squadre","swap"]],
- giocatori:[["gioc","Classifiche giocatori","trophy"],["l","Classifica squadre","list"],["c","Confronta giocatori","swap"],["best","Cerca migliori","search"]]};
+/* fase 2: un solo schema di testata = titolo che è anche il selettore (campionato ▾) + un menu «Sezione» fisso (#hubsec) */
+const NAV_V={comp:[["pan","Panoramica","home","Prossima giornata, classifica e migliori in breve"],["l","Classifica","list","Tocca una squadra per la scheda"],["r","Partite","cal","Risultati e calendario"],["ts","Statistiche squadre","bars","Una statistica alla volta, con percentili"],["gioc","Statistiche giocatori","trophy","Classifiche dei migliori, top 30"]],
+ analisi:[["best","Cerca migliori","search","Classifica multi-statistica con pesi"],["cp","Confronta profili","layers","Profili statistici sovrapposti"],["c","Confronta giocatori","swap","Due giocatori, anche di campionati diversi"],["tc","Confronta squadre","shield","Due squadre a confronto"]]};
+const BET_V=[["list","Partite","list","Pronostici partita per partita"],["top","Top 50 probabili","target","Le giocate più probabili del turno"],["slip","Schedina","ticket","Le tue selezioni e le schedine salvate"],["str","Forza squadre","bolt","Attacco e difesa stimati dal modello"],["met","Metodo e backtest","flask","Come funziona e quanto ha reso"]];
+function hubBar(key,list,cur,onch,cap){ const i=Math.max(0,list.findIndex(x=>x[0]===cur)), c=list[i];
+  return `<div class="secbar hubbar"${key?` data-key="${key}"`:""}>${ico(c[2],"secic")}<div class="secw"><span class="seccap">${cap||"Sezione"} <span class="secn">${i+1}/${list.length}</span></span><b class="secv">${esc(c[1])}</b></div><span class="secchev">▾</span>
+   <select aria-label="${cap||"Sezione"}" onchange="${onch}">${list.map(([k,l,ic,d])=>`<option value="${k}" data-ic="${ic}"${d?` data-desc="${esc(d)}"`:""} ${k===c[0]?"selected":""}>${esc(l)}</option>`).join("")}</select></div>`; }
+function hubTitle(t,sub,sel){ return `<div class="hubt${sel?" sw":""}"><div class="hubw"><b class="hubn"><span>${esc(t)}</span>${sel?`<span class="hubc" aria-hidden="true">▾</span>`:""}</b>${sub?`<small>${esc(sub)}</small>`:""}</div>${sel||""}</div>`; }
+function isTop5(id){ return typeof TOP5IDS!=="undefined"?TOP5IDS.has(+id):!!(D.L.find(l=>l.id===+id)&&!D.L.find(l=>l.id===+id).x); }
 function subnav(sec,lid){
   SECTION=sec; setTimeout(bnavUpdate,0); document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.s===sec));
-  const nav=$("#leagues"); nav.className="topsel";
-  const hh=location.hash.replace(/^#\/?/,"").split("/"); const v=hh[0]||"l";
+  const nav=$("#leagues"), hs=$("#hubsec"); nav.className="topsel"; if(hs) hs.innerHTML="";
+  const hh=location.hash.replace(/^#\/?/,"").split("/"); const v=hh[0]||"pan";
   if(lid) CURL=lid; else if(!CURL&&D.L[0]) CURL=D.L[0].id;
-  /* NB-21: nelle schede giocatore/squadra niente menu Competizione/Vista: riga compatta «‹ squadra · campionato» */
-  if((v==="p"||v==="t")&&cardCrumb(nav,v,hh[1])) return;
-  if(sec==="squadre"||sec==="giocatori"){ const cur=lid||CURL||(D.L[0]&&D.L[0].id); if(!CURL) CURL=cur; const Lc=LBY[cur]||xInfo(cur)||D.L[0];
-    const vs=NAV_V[sec].slice(); let vv=vs.some(x=>x[0]===v)?v:null;
-    if(!vv){ const card=v==="t"?["t","Scheda squadra","shield"]:v==="p"?["p","Scheda giocatore","user"]:v==="m"?["m","Partita","ball"]:null; if(card){ vs.unshift(card); vv=card[0]; } else vv=vs[0][0]; }
-    NAVV=vv; const cv=vs.find(x=>x[0]===vv);
-    nav.innerHTML=dsel("Competizione","trophy",Lc?Lc.n:"",`<select aria-label="Competizione" onchange="navComp(+this.value)">${compOpts(cur)}</select>`)
-      +dsel("Vista",cv[2],cv[1],`<select aria-label="Vista" onchange="navView(this.value,${+cur||0})">${vs.map(([k,l,ic])=>`<option value="${k}" data-ic="${ic}" ${k===vv?"selected":""} ${["t","p","m"].includes(k)?"disabled":""}>${esc(l)}</option>`).join("")}</select>`); }
+  if(CURL&&sec==="comp") try{ localStorage.setItem("cs_lastl",String(CURL)); }catch(e){}
+  /* schede giocatore/squadra/partita: riga compatta «‹ squadra · campionato» */
+  if((v==="p"||v==="t"||v==="m")&&cardCrumb(nav,v,hh[1])) return;
+  if(sec==="comp"){ const cur=lid||CURL||(D.L[0]&&D.L[0].id); const Lc=LBY[cur]||xInfo(cur)||D.L[0];
+    const vs=NAV_V.comp.filter(x=>x[0]!=="pan"||isTop5(cur)); const vv=vs.some(x=>x[0]===v)?v:vs[0][0]; NAVV=vv;
+    nav.className="hubtop";
+    nav.innerHTML=hubTitle(Lc?Lc.n:"",[Lc&&Lc.c,lgSeason(Lc)].filter(Boolean).join(" · "),`<select aria-label="Competizione" onchange="navComp(+this.value)">${compOpts(cur)}</select>`);
+    if(hs) hs.innerHTML=hubBar("",vs,vv,`navView(this.value,${+cur||0})`); }
+  else if(sec==="analisi"){ const vv=NAV_V.analisi.some(x=>x[0]===v)?v:"best"; NAVV=vv; nav.className="hubtop";
+    nav.innerHTML=hubTitle("Analisi","Ricerche e confronti su tutti i campionati");
+    if(hs) hs.innerHTML=hubBar("",NAV_V.analisi,vv,`location.hash='#/'+this.value`); }
+  else if(sec==="scommesse"){ nav.innerHTML=""; const cur=v==="schedina"?"slip":(hh[0]==="bet"&&hh[2]?hh[2]:(SEGS.bet||"list"));
+    if(hs) hs.innerHTML=hubBar("bet",BET_V,BET_V.some(x=>x[0]===cur)?cur:"list","betSec(this.value)"); }
   else if(sec==="fanta"){ const cur=({calc:"sq",rosa:"sq"})[hh[1]]||hh[1]||"prob";
     const M=[["prob","Probabili formazioni","users","Titolari, ballottaggi e indisponibili, una partita alla volta"],["stats","Statistiche giocatori Fantacalcio","bars","Fantamedia, bonus, titolarità"],["sq","La mia squadra","user","Rosa, formazione suggerita, panchina e totale atteso"]], A=[["proj","Proiezioni prossima giornata","arrow","Fantavoto atteso per giocatore"],["voti","Voti","list","Voti e fantavoti per giornata e partita"],["cal","Calendario difficoltà","cal","Prossime giornate squadra per squadra"],["extra","Extra","flag","Rigoristi, porta inviolata, cartellini…"],["metodo","Metodo e backtest","flask","Come funzionano le stime e quanto sbagliano"]];
     const lab=([...M,...A].find(x=>x[0]===cur)||M[0])[1]; const o=a=>a.map(([k,l,ic,d])=>`<option value="${k}" data-ic="${ic}" data-desc="${esc(d)}" ${k===cur?"selected":""}>${l}</option>`).join("");
-    nav.innerHTML=dsel("Fantacalcio","ball",lab,`<select aria-label="Fantacalcio" onchange="location.hash='#/fanta/'+this.value">${o(M)}<optgroup label="Altro">${o(A)}</optgroup></select>`,"full"); }
+    const ic=([...M,...A].find(x=>x[0]===cur)||M[0])[2], n=[...M,...A].findIndex(x=>x[0]===cur);
+    nav.className="hubtop"; nav.innerHTML=hubTitle("Fantacalcio","Serie A · "+(lgSeason(LBY[55])||""));
+    if(hs) hs.innerHTML=`<div class="secbar hubbar">${ico(ic,"secic")}<div class="secw"><span class="seccap">Sezione <span class="secn">${Math.max(n,0)+1}/${M.length+A.length}</span></span><b class="secv">${esc(lab)}</b></div><span class="secchev">▾</span><select aria-label="Sezione" onchange="location.hash='#/fanta/'+this.value">${o(M)}<optgroup label="Altro">${o(A)}</optgroup></select></div>`; }
   else nav.innerHTML="";
 }
-function navComp(id){ const v=NAVV; location.hash=(v==="r"?"#/r/":v==="ts"?"#/ts/":v==="gioc"||SECTION==="giocatori"&&v!=="l"?"#/gioc/":"#/l/")+id; }
+function navComp(id){ const v=NAVV; location.hash=(v==="r"?"#/r/":v==="ts"?"#/ts/":v==="gioc"?"#/gioc/":v==="pan"&&isTop5(id)?"#/pan/":"#/l/")+id; }
 function navView(v,lid){ location.hash=v==="tc"?"#/tc":v==="c"?"#/c":v==="best"?"#/best":`#/${v}/${lid||""}`; }
-function setLeagueChip(id){ if(!id) return; const s=document.querySelector('#leagues select[aria-label="Competizione"]'); if(s&&[...s.options].some(o=>+o.value===+id)&&+s.value!==+id){ s.value=id; const b=s.closest(".dsel").querySelector(".secv"); b.textContent=s.options[s.selectedIndex].textContent; } }
+function betSec(v){ if(v==="slip"){ location.hash="#/schedina"; return; } if(/^#\/?bet(\/|$)/.test(location.hash)&&document.querySelector('.tpane[data-key="bet"]')){ segGo("bet",v,true); window.scrollTo(0,0); } else location.hash="#/bet//"+v; }
+function setLeagueChip(id){ if(!id) return; const s=document.querySelector('#leagues select[aria-label="Competizione"]'); if(s&&[...s.options].some(o=>+o.value===+id)&&+s.value!==+id){ s.value=id; const b=s.closest(".hubt,.dsel").querySelector(".hubn span,.secv"); if(b) b.textContent=s.options[s.selectedIndex].textContent; } }
 
 /* ---- menu laterale ---- */
 function dRow(icn,label,o){ o=o||{}; const sub=o.sub?`<small>${esc(o.sub)}</small>`:"";
@@ -162,14 +177,18 @@ function cardCrumb(nav,v,id){
   let team=null, L=null;
   let tid=null;
   if(v==="p"){ const p=D.P[id]; if(!p) return false; tid=p.t; team=TEAMS[p.t]||null; L=LEAGUE_OF[p.t]||null; }
+  else if(v==="m"){ const lm=(typeof MLEAGUE!=="undefined"&&MLEAGUE[id])||0; if(!lm) return false; L=LBY[lm]||D.L.find(l=>l.id===+lm)||(typeof xInfo==="function"?xInfo(lm):null); if(!L) return false; }
   else { team=TEAMS[+id]||null; if(!team) return false; L=LEAGUE_OF[+id]||null; }
-  const lid=L?L.id:0, fb=lid?`#/l/${lid}`:"#/";
+  const lid=L?L.id:0, fb=lid?(v==="m"?`#/r/${lid}`:`#/l/${lid}`):"#/";
   const parts=[];
   if(v==="p"&&team&&tid!=null) parts.push(`<a class="cri" href="#/t/${tid}">${esc(team.n)}</a>`);
   if(L) parts.push(`<a class="cri" href="#/l/${L.id}">${esc(L.n)}</a>`);
   if(!parts.length) parts.push(`<span class="cri" style="color:var(--muted)">Indietro</span>`);
   nav.className="crbar";
-  nav.innerHTML=`<button type="button" class="crback" onclick="crumbBack('${fb}')" aria-label="Indietro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="crpath">${parts.join('<span class="crsep" aria-hidden="true">·</span>')}</div>`;
+  if(v==="m"&&L) parts[0]=`<a class="cri" href="#/r/${L.id}">${esc(L.n)} · Partite</a>`;
+  /* scheda squadra: il selettore «Squadra ▾» a destra passa alle altre squadre dello stesso campionato */
+  let sw=""; if(v==="t"&&L&&Array.isArray(L.t)&&L.t.length>1){ sw=`<div class="dsel crsw"><b class="secv">Squadra</b><span class="secchev">▾</span><select aria-label="Squadra" onchange="location.hash='#/t/'+this.value">${L.t.map(t=>`<option value="${t.id}" ${+t.id===+id?"selected":""}>${esc(t.n)}</option>`).join("")}</select></div>`; }
+  nav.innerHTML=`<button type="button" class="crback" onclick="crumbBack('${fb}')" aria-label="Indietro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="crpath">${parts.join('<span class="crsep" aria-hidden="true">·</span>')}</div>${sw}`;
   return true;
 }
 /* stesso comportamento del tasto Indietro di Android/browser; se non c'è una pagina precedente nell'app, va al campionato */

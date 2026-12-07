@@ -18,14 +18,14 @@ function cpFactor(p,k){ if(!BS.cpAdj||p.g==="P") return 1; const lid=cpLid(p); i
 function cpVal(p,k){ const v=sv(p,k); if(v==null) return null; if(!BS.cpAdj) return v; const f=cpFactor(p,k); return f==null?null:Math.round(v*f*1000)/1000; }
 function cpPct(arr,v,low,inPool){ if(v==null||arr.length<5) return null; let b=0,e=0; for(const a of arr){ if(a===v) e++; else if(low?a>v:a<v) b++; }
   if(inPool) return arr.length<2?null:Math.round((b+0.5*(e-1))/(arr.length-1)*100); return Math.round((b+0.5*e)/arr.length*100); }
-function cpSet(k,v){ BS[k]=v; viewBest(); }
+function cpSet(k,v){ if(k==='view'){ location.hash=v==='cmp'?'#/cp':'#/best'; return; } BS[k]=v; viewBest(); }
 function cpAdd(id){ if(!D.P[id]||BS.cp.includes(id)||BS.cp.length>=4) return; BS.cp.push(id); viewBest(); }
 function cpDel(i){ BS.cp.splice(i,1); viewBest(); }
 function cpSearch(q){ const box=document.getElementById("cppr"); if(!box) return; q=norm(q.trim()); if(q.length<2){ box.innerHTML=""; return; }
   const r=Object.entries(D.P).filter(([id,p])=>p.v&&+id<1e8&&!BS.cp.includes(id)&&norm(p.n).includes(q)).sort((a,b)=>(sv(b[1],"min")||0)-(sv(a[1],"min")||0)).slice(0,12);
   box.innerHTML=r.map(([id,p])=>`<button type="button" class="cpres" onclick="cpAdd('${id}')"><b class="ell">${esc(p.n)}</b><span class="small ell">${esc((TEAMS[p.t]||{}).sn||"")} · ${esc(lgName(cpLid(p)))} · ${esc(GRP[p.g]||"")} · ${fmt(sv(p,"min"),"i")}′</span></button>`).join("")||`<div class="small" style="padding:6px">Nessun giocatore nei campionati caricati: aggiungi un campionato qui sotto.</div>`; }
 function cpLoadL(id){ id=+id; if(!id) return; if(TOP5IDS.has(id)||XL[id]) return viewBest(); xLoading(id); loadPack(id).then(()=>{ setScope(SCOPE); viewBest(); },()=>xFail(id)); }
-function cpModeSel(){ return dsel("Modalità","layers",BS.view==="cmp"?"Confronta profili":"Classifica",`<select aria-label="Modalità di Cerca migliori" onchange="cpSet('view',this.value)"><option value="rank" data-ic="list" data-desc="Classifica pesata su più statistiche" ${BS.view!=="cmp"?"selected":""}>Classifica</option><option value="cmp" data-ic="users" data-desc="2–4 giocatori contro un pool a scelta" ${BS.view==="cmp"?"selected":""}>Confronta profili</option></select>`,"full"); }
+function cpModeSel(){ return ""; } /* fase 2: Classifica / Confronta profili si scelgono dal menu Sezione di Analisi (#/best, #/cp) */
 function viewBestCmp(){
   const C=cat(), CM={}; C.forEach(c=>CM[c.k]=c);
   const m0=BS.mode; BS.mode="filtri"; const pool=bsPool(); BS.mode=m0;

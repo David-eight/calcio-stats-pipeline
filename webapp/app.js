@@ -94,28 +94,31 @@ function radarSvg(vals,labels){
 
 /* ---------- Viste ---------- */
 let SECTION="", SQV="l";
-function route(){ _route(); if(typeof lbAfterRoute==="function") lbAfterRoute(); bnavUpdate(); segCenter(); const a=$("#app"); a.classList.remove("fade"); void a.offsetWidth; a.classList.add("fade"); }
+function route(){ _route(); hubDup(); if(typeof lbAfterRoute==="function") lbAfterRoute(); bnavUpdate(); segCenter(); const a=$("#app"); a.classList.remove("fade"); void a.offsetWidth; a.classList.add("fade"); }
+function hubDup(){ const v=location.hash.replace(/^#\/?/,"").split("/")[0]; if(["t","p","m","info","bet"].includes(v)) return; if(!["comp","analisi","scommesse"].includes(SECTION)) return;
+  const f=$("#app").firstElementChild; if(f&&f.tagName==="H2") f.classList.add("hubdup"); }
 function _route(){
   const h = location.hash.replace(/^#\/?/,"").split("/");
   window.scrollTo(0,0);
   drawer(false);
   if(typeof xRoute==="function"&&xRoute(h)) return;
-  if(h[0]==="l"){ SQV="l"; const L=D.L.find(l=>l.id===+h[1])||D.L[0]; subnav("squadre",L.id); viewLeague(L.id); return setLeagueChip(L.id,"l",true); }
-  if(h[0]==="t"){ SQV="l"; subnav("squadre",(LEAGUE_OF[+h[1]]||D.L[0]).id); return viewTeam(+h[1],h[2]); }
-  if(h[0]==="r"){ SQV="r"; const L=D.L.find(l=>l.id===+h[1])||D.L[0]; subnav("squadre",L.id); viewResults(L.id,h[2]); return setLeagueChip(L.id,"r",true); }
+  if(h[0]==="l"){ SQV="l"; const L=D.L.find(l=>l.id===(+h[1]||CURL))||D.L[0]; subnav("comp",L.id); viewLeague(L.id); return setLeagueChip(L.id,"l",true); }
+  if(h[0]==="t"){ SQV="l"; subnav("comp",(LEAGUE_OF[+h[1]]||D.L[0]).id); return viewTeam(+h[1],h[2]); }
+  if(h[0]==="r"){ SQV="r"; const L=D.L.find(l=>l.id===(+h[1]||CURL))||D.L[0]; subnav("comp",L.id); viewResults(L.id,h[2]); return setLeagueChip(L.id,"r",true); }
   if(h[0]==="tg"||h[0]==="g"||h[0]==="grafici"){ location.replace("#/"); return; }
-  if(h[0]==="tc"){ SQV="l"; subnav("squadre",(LEAGUE_OF[+h[1]]||D.L[0]).id); return viewTeamCompare(h[1]||"",h[2]||""); }
-  if(h[0]==="m"){ subnav(MD.M[h[1]]||!(typeof BD!=="undefined"&&BD&&BD.U[h[1]])?"squadre":"scommesse",MLEAGUE[h[1]]); return viewMatch(h[1],h[2]); }
-  if(h[0]==="bet"){ subnav("scommesse"); if(h[2]) SEGS.bet=h[2]; return viewBets(h[1]||null); }
-  if(h[0]==="p"){ const p=D.P[h[1]]; subnav("giocatori", p&&LEAGUE_OF[p.t]?LEAGUE_OF[p.t].id:0); return viewPlayer(h[1],h[2]); }
+  if(h[0]==="tc"){ SQV="l"; subnav("analisi"); return viewTeamCompare(h[1]||"",h[2]||""); }
+  if(h[0]==="m"){ subnav(MD.M[h[1]]||!(typeof BD!=="undefined"&&BD&&BD.U[h[1]])?"comp":"scommesse",MLEAGUE[h[1]]); return viewMatch(h[1],h[2]); }
+  if(h[0]==="bet"){ if(h[2]) SEGS.bet=h[2]; subnav("scommesse"); return viewBets(h[1]||null); }
+  if(h[0]==="p"){ const p=D.P[h[1]]; subnav("comp", p&&LEAGUE_OF[p.t]?LEAGUE_OF[p.t].id:0); return viewPlayer(h[1],h[2]); }
   if(h[0]==="info"){ subnav(""); return viewInfo(); }
   if(h[0]==="schedina"){ subnav("scommesse"); return typeof viewSlip==="function"?viewSlip():viewBets(); }
-  if(h[0]==="best"){ subnav("giocatori"); return viewBest(); }
-  if(h[0]==="c"){ subnav("giocatori"); return viewCompare(h[1]||"", h[2]||""); }
-  if(h[0]==="gioc"){ subnav("giocatori",+h[1]); return viewPlayersHome(+h[1]); }
+  if(h[0]==="best"||h[0]==="cp"){ if(typeof BS!=="undefined") BS.view=h[0]==="cp"?"cmp":"rank"; subnav("analisi"); return viewBest(); }
+  if(h[0]==="c"){ subnav("analisi"); return viewCompare(h[1]||"", h[2]||""); }
+  if(h[0]==="gioc"){ const L=D.L.find(l=>l.id===+h[1])||LBY[CURL]&&D.L.find(l=>l.id===CURL)||D.L[0]; subnav("comp",L.id); return viewPlayersHome(L.id); }
   if(h[0]==="fanta"){ subnav("fanta"); return viewFanta(h[1]||"prob", h.slice(2)); }
-  subnav("squadre");
-  return viewLeague(D.L[0].id);
+  /* Panoramica = pagina iniziale di Campionati (#/ e #/pan/<lega>); per le competizioni extra va alla classifica */
+  let pl=+h[1]||CURL||+(localStorage.getItem("cs_lastl")||0)||D.L[0].id; if(!D.L.find(l=>l.id===pl&&!l.x)){ if(isTop5(pl)===false&&(LBY[pl]||xInfo(pl))){ location.replace("#/l/"+pl); return; } pl=D.L[0].id; }
+  subnav("comp",pl); return viewPan(pl);
 }
 function standings(L){
   return `<div class="scroll"><table><tr><th>#</th><th style="text-align:left">Squadra</th><th>G</th><th>V</th><th>N</th><th>P</th><th>GF</th><th>GS</th><th>DR</th><th>Pt</th><th>Poss.</th><th>xGA/g</th></tr>
@@ -563,3 +566,29 @@ function viewTeamCompare(a,b){
 }
 initMatches();
 init(D); loadRemote(false);
+/* ===================== Panoramica (fase 2): pagina iniziale di Campionati ===================== */
+function panHead(t,href,more){ return `<div class="pch"><h3>${esc(t)}</h3>${href?`<a class="pmore" href="${href}">${esc(more||"Vedi tutto")} <span aria-hidden="true">›</span></a>`:""}</div>`; }
+function viewPan(lid){
+  const L=D.L.find(l=>l.id===lid)||D.L[0]; lid=L.id; const tzr={timeZone:"Europe/Rome"};
+  const F=(typeof MD!=="undefined"&&MD&&MD.F&&MD.F[lid])||[]; const nx=F.find(r=>r[7]===0); const rnd=nx?nx[1]:null;
+  let ms=rnd!=null?F.filter(r=>r[1]===rnd&&r[7]===0):[];
+  /* giornata quasi finita: aggiungi anche la successiva */
+  if(ms.length&&ms.length<5){ const r2=F.filter(r=>r[1]===rnd+1&&r[7]===0); ms=ms.concat(r2); }
+  const bu=id=>(typeof BD!=="undefined"&&BD&&BD.U)?BD.U[id]:null;
+  const pc0=x=>x==null?"–":Math.round(x*100)+"%";
+  const mrow=r=>{ const d=r[2]?new Date(r[2]):null, u=bu(r[0]); const p=u&&u.x;
+    const side=id=>`<span class="pms">${crest(tName(id),(TEAMS[id]||{}).col,20,true)}<span class="ell">${esc(tName(id))}</span></span>`;
+    return `<a class="pmr" href="#/m/${r[0]}"><span class="pmt">${d?`<span>${esc(d.toLocaleDateString("it-IT",{...tzr,weekday:"short",day:"2-digit"}))}</span><b>${d.toLocaleTimeString("it-IT",{...tzr,hour:"2-digit",minute:"2-digit"})}</b>`:"<span>n.d.</span>"}</span><span class="pmn">${side(r[3])}${side(r[4])}</span>${p?`<span class="pmp" aria-label="Probabilità 1 X 2"><i><small>1</small>${pc0(p[0])}</i><i><small>X</small>${pc0(p[1])}</i><i><small>2</small>${pc0(p[2])}</i></span>`:""}</a>`; };
+  const rset=[...new Set(ms.map(r=>r[1]))]; let lr=null;
+  const ml=ms.map(r=>{ let g=""; if(rset.length>1&&r[1]!==lr){ lr=r[1]; g=`<div class="pcap pgr">${r[1]}ª giornata</div>`; } return g+mrow(r); }).join("");
+  const c1=`<div class="card pcard">${panHead(rset.length>1?"Prossime partite":rnd!=null?`Prossima giornata · ${rnd}ª`:"Prossima giornata",`#/r/${lid}`,"Partite")}${ms.length?`<div class="pml">${ml}</div>${ms.some(r=>bu(r[0]))?`<div class="small pnote">Probabilità 1 X 2 del modello. Tocca una partita per tutti i mercati.</div>`:""}`:emptyBox("cal","Nessuna partita in programma","Il calendario della prossima giornata non è ancora disponibile.")}</div>`;
+  const tb=L.t.slice().sort((a,b)=>(a.rk||99)-(b.rk||99)).slice(0,5);
+  const c2=`<div class="card pcard">${panHead("Classifica",`#/l/${lid}`,"Completa")}<div class="pst"><div class="psh"><span>#</span><span>Squadra</span><span>G</span><span>DR</span><span>Pt</span></div>${tb.map(t=>`<a class="psr" href="#/t/${t.id}"><span class="psk">${t.rk}</span><span class="psn">${crest(t.n,t.col,20,true)}<span class="ell">${esc(t.n)}</span></span><span>${t.pl??0}</span><span>${(t.gf-t.ga)>0?"+":""}${t.gf-t.ga}</span><b>${t.pts}</b></a>`).join("")}</div></div>`;
+  const top=(k,n)=>{ const ps=[]; L.t.forEach(t=>t.p.forEach(id=>{ const p=D.P[id]; const v=p&&p.v?sv(p,k):null; if(v!=null&&v>0) ps.push([id,p,v]); })); return ps.sort((a,b)=>b[2]-a[2]).slice(0,n); };
+  const prow=([id,p,v],i,f)=>`<a class="ppr" href="#/p/${id}"><span class="psk">${i+1}</span><span class="ppn"><b class="ell">${esc(p.n)}</b><small class="ell">${esc((TEAMS[p.t]||{}).n||"")}</small></span><b class="ppv">${fmt(v,f)}</b></a>`;
+  const g=top("g",3), a=top("a",3);
+  const c3=g.length?`<div class="card pcard">${panHead("Migliori giocatori",`#/gioc/${lid}`,"Classifiche")}<div class="pg2"><div><div class="pcap">Gol</div>${g.map((x,i)=>prow(x,i,"i")).join("")}</div>${a.length?`<div><div class="pcap">Assist</div>${a.map((x,i)=>prow(x,i,"i")).join("")}</div>`:""}</div></div>`:"";
+  let c4=""; if(typeof ltsRows==="function"&&typeof ltsHas==="function"&&ltsHas(L,"xg_pm")){ const {out}=ltsRows(L,"xg_pm"); const t3=out.slice(0,3);
+    if(t3.length) c4=`<div class="card pcard">${panHead("Statistiche squadre · xG a partita",`#/ts/${lid}/xg_pm`,"Tutte")}${t3.map((r,i)=>`<a class="ppr" href="#/t/${r.t.id}"><span class="psk">${i+1}</span><span class="ppn psn">${crest(r.t.n,r.t.col,20,true)}<b class="ell">${esc(r.t.n)}</b></span><b class="ppv">${fmt(r.v,"d2")}</b></a>`).join("")}</div>`; }
+  $("#app").innerHTML=`<h2 class="hubdup">${esc(L.n)}</h2>${c1}${c2}${c3}${c4}`;
+}

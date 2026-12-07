@@ -41,7 +41,7 @@ function skelRows(n,label){ let h=""; for(let i=0;i<(n||4);i++) h+=`<div class="
    si apre sempre nel foglio dal basso di sheet.js. Il <select> resta nel DOM (valori e onchange invariati). */
 let DD_Q=false;
 function ddEnhance(root){ DD_Q=false; (root||document).querySelectorAll("select:not([multiple]):not([data-native])").forEach(s=>{
-  if(s.closest(".dsel,.secbar,.dd,[data-native]")) return;
+  if(s.closest(".dsel,.secbar,.dd,.hubt,[data-native]")) return;
   const l=s.parentElement; let box, cap=document.createElement("span"); cap.className="seccap";
   if(l&&l.tagName==="LABEL"&&l.querySelectorAll("select,input,textarea,button").length===1){ box=l; [...l.childNodes].forEach(n=>{ if(n!==s) cap.appendChild(n); }); }
   else { box=document.createElement("span"); s.parentNode.insertBefore(box,s); box.appendChild(s); }

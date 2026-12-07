@@ -66,7 +66,7 @@ function xRoute(h){
 }
 function scopeSel(){ const has=s=>s==="top5"||scopeIds(s).length;
   return `<label class="scsel"><span class="sr">Competizioni</span><select aria-label="Competizioni" onchange="goScope(this.value)">${SCOPES.filter(([s])=>has(s)).map(([s,l])=>`<option value="${s}" ${s===SCOPE?"selected":""}>${esc(l)}</option>`).join("")}</select></label>`; }
-function goScope(s){ const id=scopeIds(s)[0]; if(!id) return; location.hash=SECTION==="giocatori"?`#/gioc/${id}`:`#/l/${id}`; }
+function goScope(s){ const id=scopeIds(s)[0]; if(!id) return; location.hash=NAVV==="gioc"?`#/gioc/${id}`:NAVV==="r"?`#/r/${id}`:NAVV==="ts"?`#/ts/${id}`:`#/l/${id}`; }
 
 /* ---------- vista competizione: classifica / gironi / tabellone ---------- */
 const KO_N={playoff:"Spareggi",final:"Finale"};

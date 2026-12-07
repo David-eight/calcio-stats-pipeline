@@ -29,7 +29,7 @@ function bCells(u){ const od=u.odds||{}; const c=(lab,p,o,ev)=>`<span class="bc$
   } return ""; }
 const q1=x=>x==null?"n.d.":Number(x).toLocaleString("it-IT",{minimumFractionDigits:1,maximumFractionDigits:1});
 function bSet(k,v){ if(k==="lid"&&v!=="all"){ BTS.day=""; BTS.lid=String(v); BTS.rl=null; location.hash="#/bet/"+v; return; } BTS[k]=v; if(k==="lid"){ BTS.day=""; } viewBets(BTS.lid,true); }
-function bCornerLink(){ return `<div class="card small"><a href="https://david-eight.github.io/calcio-stats-data/corner/" style="color:var(--acc)">Appendice · Corner Premier League</a> — stime corner della prossima giornata, modello Laurens &amp; Pålsson (solo probabilità).</div>`; }
+function bCornerLink(){ return `<a class="card cornl" href="https://david-eight.github.io/calcio-stats-data/corner/" target="_blank" rel="noopener"><span class="cornic">${typeof ico==="function"?ico("flag"):""}</span><span class="cornt"><b>Corner Premier League</b><small>Stime corner della prossima giornata · modello Laurens &amp; Pålsson</small></span><span class="cornar" aria-hidden="true">↗</span></a>`; }
 function bNote(){ return `<div class="card rg"><b>18+ · Gioca responsabilmente.</b> Sono probabilità stimate da un modello statistico, non garanzie: anche un pronostico al 70% fallisce 3 volte su 10. Nessuna quota mostrata qui è un invito a scommettere. Aiuto: Telefono Verde Nazionale per le problematiche del gioco d'azzardo 800 558 822 (ISS).</div>`; }
 function bOddsBanner(rows){ if(!BD) return ""; rows=rows||[]; const tot=rows.length;
   const live=rows.filter(u=>u.odds&&u.odds.live&&(u.odds.x||u.odds.ouL&&Object.keys(u.odds.ouL).length)).length;
@@ -59,9 +59,9 @@ function viewBets(lid,keep){
   const so=[["t","Orario"],["ev","Valore (edge) · solo con quote"],["fav","Favorita più netta"],["bal","Partite più equilibrate"],["lam","Più gol attesi"],["o25","Prob. Over 2,5"],["gg","Prob. Goal"],["cor","Più corner attesi"],["card","Più cartellini attesi"]];
   const soSel=`<label>Ordina<select onchange="bSet('sort',this.value)">${so.map(([k,l])=>`<option value="${k}" ${BTS.sort===k?"selected":""}>${l}</option>`).join("")}</select></label>`;
   const dSel=`<label>Giorno<select onchange="bSet('day',this.value)"><option value="">Tutti i giorni</option>${days.map(d=>`<option value="${d}" ${BTS.day===d?"selected":""}>${new Date(d+"T12:00:00").toLocaleDateString("it-IT",{weekday:"short",day:"2-digit",month:"2-digit"})}</option>`).join("")}</select></label>`;
-  const pane1=`${bOddsBanner(rows)}<div class="card"><div class="ctl">${bLeagueSelect(BTS.lid,"bSet('lid',this.value)",true)}${mkSel}${soSel}${dSel}</div>
+  const pane1=`${bOddsBanner(rows)}${bCornerLink()}<div class="card"><div class="ctl">${bLeagueSelect(BTS.lid,"bSet('lid',this.value)",true)}${mkSel}${soSel}${dSel}</div>
     <div class="small" style="margin:-4px 0 8px">Per ogni esito: probabilità del modello e quota equa (eq = 1/probabilità)${anyOdds?"; con «q» la quota media dei bookmaker, bordo verde = valore atteso ≥ +5%":""}. Tocca una partita per tutti i mercati.</div>
-    <div class="mlist">${list||emptyBox("cal","Nessuna partita","Nei prossimi giorni non ci sono partite in programma.")}</div></div>${bCornerLink()}${bNote()}`;
+    <div class="mlist">${list||emptyBox("cal","Nessuna partita","Nei prossimi giorni non ci sono partite in programma.")}</div></div>${bNote()}`;
   if(BTS.lid!=="all"&&scopeOf(BTS.lid)!==SCOPE) BTS.lid="all";
   const rl=BTS.rl&&BD.L[BTS.rl]&&scopeOf(BTS.rl)===SCOPE?BTS.rl:(BTS.lid!=="all"?BTS.lid:String(D.L[0].id));
   $("#app").innerHTML=pageHead({title:"Scommesse",sub:`Pronostici del modello · agg. ${new Date(BD.agg.replace(" ","T")+":00Z").toLocaleString("it-IT",{...tz,day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}`,crest:`<span class="crest round bico" aria-hidden="true">%</span>`})

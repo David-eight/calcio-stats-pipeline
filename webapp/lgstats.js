@@ -48,7 +48,7 @@ function ltsRows(L,k){
 }
 function ltsRender(lid){
   const L=ltsLeague(lid)||D.L[0]; lid=L.id;
-  subnav("squadre",lid);
+  subnav("comp",lid);
   const groups=ltsGroups(L);
   let k=LTS.k; if(!k||!ltsItem(k)||!ltsHas(L,k)){ k=(ltsHas(L,"xg_pm")?"xg_pm":(groups[0]&&groups[0][1][0][0]))||"pts"; }
   LTS.k=k; const it=ltsItem(k)||{k,l:k,f:"d2",g:""};

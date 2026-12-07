@@ -15,9 +15,14 @@ function revealPane(el){ const p=el&&el.closest(".tpane"); if(p&&!p.classList.co
 /* scheletro di caricamento */
 function skeleton(){ return `<div class="skel"><div class="sk sk-h"></div><div class="sk sk-c"></div><div class="sk sk-c"></div><div class="sk sk-c short"></div></div>`; }
 /* barra di navigazione inferiore */
-function bnavUpdate(){ document.documentElement.style.setProperty("--hh",topH()+"px"); const h=location.hash.replace(/^#\/?/,"").split("/")[0]; const s=["best","c","tc","info"].includes(h)?"altro":SECTION;
-  document.querySelectorAll("#bnav a[data-s]").forEach(a=>a.classList.toggle("on",a.dataset.s===s));
+function bnavUpdate(){ const R=document.documentElement.style; R.setProperty("--hh",topH()+"px"); const hs=document.getElementById("hubsec"); R.setProperty("--hs",(hs&&hs.firstElementChild?Math.round(hs.getBoundingClientRect().height):0)+"px");
+  const s=SECTION; document.querySelectorAll("#bnav a[data-s]").forEach(a=>a.classList.toggle("on",a.dataset.s===s));
+  const ia=document.getElementById("hinfo"); if(ia) ia.classList.toggle("on",/^#\/?info/.test(location.hash));
 }
+/* ricerca nell'intestazione: l'icona apre il campo a tutta larghezza; Indietro di Android la chiude (pila OV di ds.js) */
+function srchShut(){ const t=document.querySelector("header.top"); if(!t) return; t.classList.remove("srch"); const q=document.getElementById("q"), b=document.getElementById("qres"); if(b) b.style.display="none"; if(q){ q.blur(); } }
+function srchOpen(){ const t=document.querySelector("header.top"); if(!t||t.classList.contains("srch")) return; t.classList.add("srch"); ovPush("srch",srchShut); const q=document.getElementById("q"); if(q){ q.focus(); if(q.value) q.dispatchEvent(new Event("input")); } }
+function srchClose(){ if(ovIs("srch")) ovClose("srch"); else srchShut(); }
 /* foglio "Altro" della barra inferiore */
 function moreSheet(open){ let m=document.getElementById("msheet");
   if(!open){ if(ovIs("more")&&open!==0){ ovClose("more"); return; } ovForget("more"); if(m) m.classList.remove("open"); const k=document.getElementById("mmask"); if(k) k.classList.remove("open"); return; }
