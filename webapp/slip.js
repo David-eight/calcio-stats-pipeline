@@ -54,9 +54,21 @@ function slipTog(mid,id,lab){ mid=String(mid); const i=SLIP.sel.findIndex(s=>s.m
   if(i>=0) SLIP.sel.splice(i,1); else { const u=BD.U[mid]; if(!u) return; const L=typeof olPre==="function"?olPre(u,id):null; const q=L?L.q:slipPre(u,id); SLIP.sel.push({mid,id,lab,q,qs:L?"oa":q?"fd":"",qb:L?L.b:"",t:u.t,h:u.h,a:u.a}); }
   slipSave(); document.querySelectorAll(`[data-sl="${mid}|${CSS.escape?CSS.escape(id):id}"]`).forEach(e=>e.classList.toggle("on",slipHas(mid,id))); slipToast(i>=0?"Rimossa dalla schedina":"Aggiunta alla schedina"); }
 function slipToast(t){ let e=document.getElementById("sltoast"); if(!e){ e=document.createElement("div"); e.id="sltoast"; e.className="sltoast"; document.body.appendChild(e); } e.textContent=t; e.classList.add("on"); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove("on"),1400); }
+let SLBBAR_KEY=null;
 function slipBadge(){ let b=document.getElementById("slbadge"); if(!b){ b=document.createElement("a"); b.id="slbadge"; b.className="slbadge"; b.href="#/schedina"; b.setAttribute("aria-label","Apri la schedina"); document.body.appendChild(b); }
-  const n=SLIP.sel.length; b.innerHTML=`<span>Schedina</span><b>${n}</b>`; b.style.display=n&&!location.hash.startsWith("#/schedina")?"flex":"none"; }
-window.addEventListener("hashchange",slipBadge); document.addEventListener("DOMContentLoaded",slipBadge); setTimeout(slipBadge,0);
+  /* t171u: barra «Schedina» fissa sopra la navigazione, in tutte le pagine Scommesse tranne la schedina stessa */
+  const show=(typeof SECTION!=="undefined"&&SECTION==="scommesse")&&!/^#\/?schedina(\/|$)/.test(location.hash);
+  b.classList.toggle("on",show); document.body.classList.toggle("slb-on",show);
+  const n=SLIP.sel.length;
+  if(!n){ b.classList.add("empty"); SLBBAR_KEY=null;
+    b.innerHTML=`<span class="slbi">${ico("ticket")}</span><span class="slbn"><b>Schedina vuota</b></span>`; return; }
+  b.classList.remove("empty"); const {P,Q,QM,nf}=slipCalc(); const q=Q||QM;
+  const key=[n,P,q,nf].join("|"); if(key===SLBBAR_KEY&&b.firstChild) return; SLBBAR_KEY=key;
+  const ng=Object.keys(slipGroups()).length;
+  b.innerHTML=`<span class="slbc">${n}</span><span class="slbn"><b>Schedina</b><small>${ng===1?"1 partita":ng+" partite"}</small></span>
+   <span class="slbm"><small>Prob.</small><b>${P==null?"n.d.":bpc(P)}</b></span>${q?`<span class="slbm"><small>Quota${QM&&!Q&&nf?" mista":""}</small><b>${q2(q)}</b></span>`:""}<span class="slbar" aria-hidden="true">›</span>`;
+  b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+document.addEventListener("DOMContentLoaded",()=>setTimeout(slipBadge,0)); setTimeout(slipBadge,300);
 document.addEventListener("click",e=>{ const c=e.target.closest&&e.target.closest("[data-sl]"); if(!c) return; e.preventDefault(); e.stopPropagation(); const [mid,...r]=c.dataset.sl.split("|"); slipTog(mid,r.join("|"),c.dataset.lab||""); },true);
 /* cella prezzo: probabilità + quota equa, tocca per aggiungere */
 function sCell(mid,id,lab,p,short){ const on=slipHas(mid,id); return `<button class="slc${on?" on":""}" data-sl="${mid}|${esc(id)}" data-lab="${esc(lab)}" title="Tocca per aggiungere o togliere dalla schedina"><small>${esc(short||lab)}</small><b>${p==null?"n.d.":bpc(p)}</b><i>${p==null?"":fo(p)}</i></button>`; }

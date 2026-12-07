@@ -94,7 +94,7 @@ function radarSvg(vals,labels){
 
 /* ---------- Viste ---------- */
 let SECTION="", SQV="l";
-function route(){ _route(); hubDup(); if(typeof lbAfterRoute==="function") lbAfterRoute(); bnavUpdate(); segCenter(); const a=$("#app"); a.classList.remove("fade"); void a.offsetWidth; a.classList.add("fade"); }
+function route(){ _route(); if(typeof slipBadge==="function") slipBadge(); hubDup(); if(typeof lbAfterRoute==="function") lbAfterRoute(); bnavUpdate(); segCenter(); const a=$("#app"); a.classList.remove("fade"); void a.offsetWidth; a.classList.add("fade"); }
 function hubDup(){ const v=location.hash.replace(/^#\/?/,"").split("/")[0]; if(["t","p","m","info","bet"].includes(v)) return; if(!["comp","analisi","scommesse"].includes(SECTION)) return;
   const f=$("#app").firstElementChild; if(f&&f.tagName==="H2") f.classList.add("hubdup"); }
 function _route(){

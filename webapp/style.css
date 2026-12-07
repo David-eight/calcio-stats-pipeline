@@ -383,9 +383,9 @@ td.pjv{white-space:nowrap}.pja{display:inline-block;width:12px;margin-left:3px;f
 .slq1{display:inline-flex;align-items:center;justify-content:center;gap:2px;background:none;border:1px solid var(--line);border-radius:var(--r-chip);color:var(--text);font:inherit;cursor:pointer;padding:2px 6px}.slq1 small{color:var(--acc);margin-left:3px;font-weight:700}
 .slq2{cursor:pointer;border:1px solid rgba(162,175,193,.18);border-radius:var(--r-chip);padding:2px 4px}
 .slb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.slb .chip.on{background:var(--acc);color:var(--s0)}
-.slbadge{position:fixed;right:14px;bottom:20px;z-index:35;display:none;align-items:center;gap:8px;background:var(--gold);color:var(--bg);border-radius:999px;padding:9px 14px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.35);font-size:var(--f-bs)}
-.slbadge b{background:var(--bg);color:var(--gold);border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:var(--f-lab)}
-@media (max-width:760px){ .slbadge{bottom:calc(76px + env(safe-area-inset-bottom))} }
+/* (vecchio badge schedina rimosso: vedi barra Schedina in fondo) */
+/* (vecchio badge schedina rimosso: vedi barra Schedina in fondo) */
+/* (vecchio badge schedina rimosso: vedi barra Schedina in fondo) */
 .sltoast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--s0);border:1px solid var(--line);color:var(--text);padding:8px 14px;border-radius:var(--r-row);z-index:70;transition:.2s;pointer-events:none;font-size:var(--f-bs)}.sltoast.on{opacity:1;transform:translateX(-50%)}
 .slm .slmh{margin-bottom:6px;overflow-wrap:anywhere}
 .slr{display:grid;grid-template-columns:minmax(0,1fr) 74px 34px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
@@ -733,3 +733,25 @@ a.card.cornl{display:flex;align-items:center;gap:12px;min-height:var(--row-h);pa
 .pgr{margin:10px 0 0}.pml>.pgr:first-child{margin-top:0}
 .pgr+.pmr{border-top:0}
 @media (min-width:761px){ #leagues.hubtop,#hubsec{padding-left:max(16px,calc((100% - 1240px)/2 + 16px));padding-right:max(16px,calc((100% - 1240px)/2 + 16px))} }
+
+/* ===================== Barra «Schedina» (t171u) ===================== */
+a.slbadge{position:fixed;left:auto;right:12px;bottom:24px;z-index:29;display:none;align-items:center;gap:10px;width:auto;max-width:calc(100vw - 24px);min-height:var(--row-h);padding:5px 14px 5px 6px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);transition:transform .18s ease,width .2s ease}
+a.slbadge.on{display:flex}
+a.slbadge.empty{background:var(--s2);color:var(--t2);border:1px solid var(--line2);box-shadow:0 6px 16px rgba(0,0,0,.35);padding:4px 12px 4px 5px;min-height:40px}
+a.slbadge:active{transform:scale(.98)}
+.slbc{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;border-radius:50%;background:var(--acc-ink);color:var(--acc);font-size:var(--f-t);font-variant-numeric:tabular-nums}
+.slbi{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--s3);color:var(--t2)}
+.slbi svg{width:17px;height:17px}
+.slbn{display:flex;flex-direction:column;min-width:0;line-height:1.2;margin-right:auto}
+.slbn b{font-size:var(--f-b);white-space:nowrap}.slbn small{font-size:var(--f-cap);font-weight:600;opacity:.8;white-space:nowrap}
+a.slbadge:not(.empty){left:12px}
+.slbm{display:flex;flex-direction:column;align-items:flex-end;flex:none;line-height:1.2;font-variant-numeric:tabular-nums}
+.slbm small{font-size:10px;font-weight:600;opacity:.75;text-transform:uppercase;letter-spacing:.04em}.slbm b{font-size:var(--f-t)}
+.slbar{flex:none;font-size:var(--f-h);line-height:1;opacity:.8;margin-left:-2px}
+@keyframes slpop{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+a.slbadge.pop{animation:slpop .35s ease}
+@media (prefers-reduced-motion:reduce){ a.slbadge.pop{animation:none} }
+@media (max-width:760px){ a.slbadge{bottom:calc(74px + env(safe-area-inset-bottom))} }
+@media (min-width:761px){ a.slbadge:not(.empty){left:auto;right:24px;bottom:24px;width:380px} a.slbadge.empty{right:24px} }
+body.slb-on{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+@media (min-width:761px){ body.slb-on{padding-bottom:100px} }
