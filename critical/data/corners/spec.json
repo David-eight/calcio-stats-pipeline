@@ -1,0 +1,63 @@
+{
+  "nb_vars": [
+    "H_avg_cor_for",
+    "H_avg3_cor_ag",
+    "Hh_avg3_sot",
+    "A_avg_cor_ag",
+    "Aa_avg5_ppg",
+    "Aa_avg5_form",
+    "od",
+    "mot_h"
+  ],
+  "logit_vars": {
+    "7.5": [
+      "H_avg_cor_for",
+      "H_avg5_cor_ag",
+      "Aa_avg5_ppg",
+      "Aa_avg5_form",
+      "od"
+    ],
+    "8.5": [
+      "H_avg_cor_for",
+      "H_avg4_cor_ag",
+      "Aa_avg_cor_ag",
+      "Aa_avg5_ppg",
+      "Aa_avg5_form",
+      "od"
+    ],
+    "9.5": [
+      "H_avg_cor_for",
+      "H_avg4_cor_ag",
+      "Aa_avg5_ppg",
+      "Aa_avg5_form",
+      "od"
+    ],
+    "10.5": [
+      "H_avg_cor_for",
+      "Aa_avg5_ppg",
+      "Aa_avg5_form",
+      "od"
+    ],
+    "11.5": [
+      "H_avg_cor_for",
+      "Hh_avg5_sot",
+      "Hh_avg3_fouls",
+      "Hh_avg5_ppg",
+      "Hh_avg5_form",
+      "Aa_avg_htg_for",
+      "Aa_avg5_ppg",
+      "Aa_avg5_form",
+      "od"
+    ],
+    "12.5": [
+      "H_avg_cor_for",
+      "H_avg5_cor_ag",
+      "Hh_avg_ppg",
+      "Hh_avg_form",
+      "A_avg_cor_ag",
+      "Aa_avg5_ppg",
+      "Aa_avg5_form",
+      "oa"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "agg": "2026-12-07T12:05:17Z",
+ "src": "The Odds API (the-odds-api.com) · regione eu · alternate_totals_corners",
+ "round": 15,
+ "cost": 0,
+ "remaining": 486,
+ "ok": 0,
+ "n_matches": 10,
+ "books": [],
+ "n_books": 0,
+ "lines_seen": [],
+ "note": "Nessuna quota corner pubblicata al momento per questo turno.",
+ "force": true,
+ "official": false,
+ "M": {}
+}
