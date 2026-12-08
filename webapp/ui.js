@@ -15,6 +15,7 @@ function topH(){ const t=document.querySelector("header.top"); return t?t.getBou
 function bnavUpdate(){ const R=document.documentElement.style; R.setProperty("--hh",topH()+"px"); const hs=document.getElementById("hubsec"); R.setProperty("--hs",(hs&&hs.firstElementChild?Math.round(hs.getBoundingClientRect().height):0)+"px");
   const s=SECTION; document.querySelectorAll("#bnav a[data-s]").forEach(a=>a.classList.toggle("on",a.dataset.s===s));
   const ia=document.getElementById("hinfo"); if(ia) ia.classList.toggle("on",/^#\/?info/.test(location.hash));
+  const sa=document.getElementById("hset"); if(sa) sa.classList.toggle("on",/^#\/?impostazioni/.test(location.hash));
 }
 /* ricerca nell'intestazione: l'icona apre il campo a tutta larghezza; Indietro di Android la chiude (pila OV di ds.js) */
 function srchShut(){ const t=document.querySelector("header.top"); if(!t) return; t.classList.remove("srch"); const q=document.getElementById("q"), b=document.getElementById("qres"); if(b) b.style.display="none"; if(q){ q.blur(); } }

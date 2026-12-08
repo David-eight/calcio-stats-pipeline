@@ -105,7 +105,7 @@ function slipPaint(){
 }
 window.addEventListener("click", e=>{ if(e.target.id==="slmask") slipOpen(false); });
 
-function nav(p){ document.querySelectorAll(".bn a").forEach(a=>a.classList.toggle("on", a.dataset.p===p)); }
+function nav(p){ document.querySelectorAll(".bn a").forEach(a=>a.classList.toggle("on", a.dataset.p===p)); const g=document.getElementById("hset"); if(g) g.classList.toggle("on", p==="set"); }
 
 function viewHome(){
   nav("cal");
@@ -609,9 +609,28 @@ function viewVerifica(rdArg){
 window.viewVerifica=viewVerifica;
 window.vrSetMode=vrSetMode;
 
+/* ---------- Impostazioni: aggiornamento manuale dei dati (refresh.js) ---------- */
+function viewSettings(){
+  nav("set");
+  $("#app").innerHTML=`<h2>Impostazioni</h2><div class="card rfx" id="rfx"></div>`;
+  if(window.CSR) CSR.mount($("#rfx"),{agg:C.agg||"n.d.",reload:reloadFresh});
+}
+/* «Ricarica dati»: browser = rinfresca la cache dei file e ricarica; APK (file://) = scarica i dati dal sito e ridisegna */
+async function reloadFresh(){
+  if(location.protocol==="file:"){
+    const base="https://david-eight.github.io/calcio-stats-data/corner/data/";
+    const swap=(o,n)=>{ if(!n||typeof n!=="object") return; Object.keys(o).forEach(k=>delete o[k]); Object.assign(o,n); };
+    try{ const [a,b]=await Promise.all([fetch(base+"corners.json",{cache:"no-store"}).then(r=>r.ok?r.json():null),fetch(base+"verify.json",{cache:"no-store"}).then(r=>r.ok?r.json():null)]); swap(C,a); swap(V,b); }catch(e){}
+    route(); return;
+  }
+  const urls=[location.pathname,...[...document.querySelectorAll("script[src],link[rel=stylesheet]")].map(e=>e.getAttribute("src")||e.getAttribute("href")).filter(u=>u&&!/^https?:/.test(u))];
+  try{ await Promise.all(urls.map(u=>fetch(u,{cache:"reload"}).catch(()=>0))); }catch(e){}
+  location.reload();
+}
 function route(){
   const h=location.hash.replace(/^#\/?/,"").split("/");
   if(h[0]==="metodo") return viewMetodo();
+  if(h[0]==="impostazioni") return viewSettings();
   if(h[0]==="ottimizza") return viewOttimizza();
   if(h[0]==="verifica") return viewVerifica(h[1]);
   if(h[0]==="m"&&h[1]) return viewMatch(h[1]);

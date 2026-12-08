@@ -113,6 +113,7 @@ function _route(){
   if(h[0]==="bet"){ if(h[2]) SEGS.bet=h[2]; subnav("scommesse"); return viewBets(h[1]||null); }
   if(h[0]==="p"){ const p=D.P[h[1]]; subnav("comp", p&&LEAGUE_OF[p.t]?LEAGUE_OF[p.t].id:0); return viewPlayer(h[1],h[2]); }
   if(h[0]==="info"){ subnav(""); return viewInfo(); }
+  if(h[0]==="impostazioni"){ subnav(""); return viewSettings(); }
   if(h[0]==="schedina"){ subnav("scommesse"); return typeof viewSlip==="function"?viewSlip():viewBets(); }
   if(h[0]==="best"||h[0]==="cp"){ if(typeof BS!=="undefined") BS.view=h[0]==="cp"?"cmp":"rank"; subnav("analisi"); return viewBest(); }
   if(h[0]==="c"){ subnav("analisi"); return viewCompare(h[1]||"", h[2]||""); }
@@ -270,9 +271,27 @@ function viewInfo(){
   <div class="card"><h3>Copertura dati</h3><div class="scroll"><table><tr><th>Campionato</th><th>Giocatori</th><th>Con minuti</th><th>Stat. avanzate</th><th>Heat map</th><th>Shot map</th><th>Storico</th></tr>${Object.entries(cov).map(([k,c])=>`<tr><td>${esc(k)}</td><td>${c.giocatori_rosa}</td><td>${c.con_minuti}</td><td>${c.con_stat_avanzate}</td><td>${c.con_heatmap}</td><td>${c.con_shotmap}</td><td>${c.con_storico}</td></tr>`).join("")}</table></div></div>
   <div class="card"><h3>Non disponibili (n.d.)</h3>${D.meta.nd.map(x=>`<p class="small" style="margin:0 0 8px">• ${esc(x)}</p>`).join("")}</div>
   <div class="card" style="grid-column:1/-1"><h3>Formule delle metriche calcolate</h3><table>${D.meta.groups.flatMap(g=>g[1]).filter(x=>x[4]).map(x=>`<tr><td>${esc(x[1])}</td><td style="text-align:left;white-space:normal">${esc(x[4])}</td></tr>`).join("")}<tr><td>Per 90′</td><td style="text-align:left;white-space:normal">Valore / Minuti giocati × 90</td></tr><tr><td>Radar</td><td style="text-align:left;white-space:normal">${esc(D.meta.radarNote)}</td></tr></table></div>
-  <div class="card"><h3>Aggiornamento dati</h3><p class="small">Dati inclusi nell'app: ${esc(D.meta.agg)}. Puoi indicare un indirizzo da cui scaricare il file aggiornato <code>app_data.json</code> (es. GitHub Pages).</p>
-  <input id="rurl" style="width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px" placeholder="https://…/app_data.json" value="${esc(localStorage.getItem("remoteUrl")||DEFAULT_URL)}">
-  <div style="margin-top:8px"><button class="chip" onclick="localStorage.setItem('remoteUrl',document.getElementById('rurl').value.trim());loadRemote(true)">Salva e aggiorna</button> <span id="rmsg" class="small"></span></div></div></div>`;
+</div>`;
+}
+/* ---------- Impostazioni: aggiornamento manuale dei dati (refresh.js) ---------- */
+function viewSettings(){
+  $("#app").innerHTML=`<h2>Impostazioni</h2><div class="grid g2"><div class="card rfx" id="rfx"></div>
+  <div class="card"><h3>Indirizzo dati (avanzate)</h3><p class="small" style="margin:0 0 8px">Da qui l'app scarica <code>app_data.json</code> aggiornato. Di solito non serve cambiarlo.</p>
+  <input id="rurl" style="width:100%;min-height:48px;box-sizing:border-box;background:var(--s2);border:1px solid var(--line2);color:var(--t1);border-radius:var(--r-menu);padding:0 14px;font:inherit;font-size:16px" placeholder="https://…/app_data.json" value="${esc(localStorage.getItem("remoteUrl")||DEFAULT_URL)}">
+  <button class="rfx-btn" style="margin-top:8px" onclick="localStorage.setItem('remoteUrl',document.getElementById('rurl').value.trim());loadRemote(true)">Salva e aggiorna</button><p id="rmsg" class="small" style="margin:8px 0 0"></p></div></div>`;
+  if(window.CSR) CSR.mount($("#rfx"),{agg:D.meta.agg,reload:reloadFresh});
+}
+/* «Ricarica dati»: scarica di nuovo app e dati saltando la cache. Nel browser rinfresca la cache HTTP dei file e ricarica la pagina;
+   nell'APK (file://) i dati si scaricano dal sito e la schermata si ridisegna. */
+async function reloadFresh(){
+  const m=document.getElementById("rmsg");
+  if(location.protocol==="file:"){
+    try{ await loadRemote(true); if(typeof loadFantaRemote==="function") await loadFantaRemote(); }catch(e){}
+    route(); return;
+  }
+  const urls=[location.pathname,...[...document.querySelectorAll("script[src],link[rel=stylesheet]")].map(e=>e.getAttribute("src")||e.getAttribute("href")).filter(u=>u&&!/^https?:/.test(u))];
+  try{ await Promise.all(urls.map(u=>fetch(u,{cache:"reload"}).catch(()=>0))); }catch(e){}
+  location.reload();
 }
 
 /* ---------- Ricerca e tooltip ---------- */

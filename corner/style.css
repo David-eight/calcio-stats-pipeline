@@ -146,3 +146,9 @@ body.slon main{padding-bottom:calc(var(--bn) + 120px)}
   .kpi{grid-template-columns:1fr 1fr}
   .kpi .cell b{font-size:16px}
 }
+.hr{display:flex;align-items:center;gap:2px;flex:none}
+.gear{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;color:var(--muted)}
+.gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gear:active,.gear.on{background:var(--panel2);color:var(--text)}
+[hidden]{display:none!important}
+.brand{white-space:nowrap}.brand .muted{overflow:hidden;text-overflow:ellipsis;min-width:0}

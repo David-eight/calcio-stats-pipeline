@@ -22,7 +22,7 @@ sed 's/package it.calciostats.app/package it.calciostats.corner/' $SRC/app/src/m
 # assets = solo l'app corner
 rm -rf $A/app/src/main/assets/www
 mkdir -p $A/app/src/main/assets/www/data $A/app/src/main/assets/www/icons
-cp /workspace/football-app/corner/index.html /workspace/football-app/corner/app.js /workspace/football-app/corner/style.css /workspace/football-app/corner/scatter.js /workspace/football-app/corner/charts.js /workspace/football-app/corner/manifest.webmanifest $A/app/src/main/assets/www/
+cp /workspace/football-app/corner/index.html /workspace/football-app/corner/app.js /workspace/football-app/corner/style.css /workspace/football-app/corner/scatter.js /workspace/football-app/corner/charts.js /workspace/football-app/corner/refresh.js /workspace/football-app/corner/manifest.webmanifest $A/app/src/main/assets/www/
 cp /workspace/football-app/corner/data/corners.js /workspace/football-app/corner/data/verify.js $A/app/src/main/assets/www/data/
 cp -a /workspace/football-app/corner/icons/. $A/app/src/main/assets/www/icons/
 # icona Android (mipmap + adaptive + vector)
