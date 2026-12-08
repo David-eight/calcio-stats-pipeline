@@ -1,7 +1,13 @@
 # Aggiornamento su GitHub Actions
 
-Il workflow `.github/workflows/update.yml` esegue `run_update.sh` sui server di GitHub alle **05:02, 18:02 e 23:02 ora di Roma**
-(due serie di cron UTC: `2 4,17,22` per l'ora solare, `2 3,16,21` per l'ora legale; il job `gate` scarta quella sbagliata).
+Il workflow `.github/workflows/update.yml` esegue `run_update.sh` sui server di GitHub per le fasce **03:17, 18:17 e 23:17 ora di Roma**
+(due serie di cron UTC: `17 2,17,22` per l'ora solare, `17 1,16,21` per l'ora legale; GitHub può far partire i cron con ore di ritardo).
+Il job `gate` (`ci/slot_gate.sh`) non guarda quale cron è partito né l'ora legale: assegna ogni giro programmato alla **fascia più recente**
+rispetto all'ora di Roma in cui parte davvero (ore 03–17 → 03 di oggi, 18–22 → 18 di oggi, 23 → 23 di oggi, 00–02 → 23 del giorno prima)
+e lo salta solo se quella fascia risulta già aggiornata nel marcatore **`slots/last_slot.txt` del branch `state`** (fuori da `critical/`,
+che `ci/state_save.sh` ricrea da zero). Il marcatore lo scrive `ci/slot_mark.sh` alla fine del job update, solo se la pipeline è riuscita
+e non era una prova "Non pubblicare"; non retrocede mai. L'avvio manuale parte sempre. Il gruppo di concorrenza `calcio-stats-update`
+mette in fila i giri, così il secondo legge il marcatore scritto dal primo.
 Avvio manuale: Actions → "Aggiornamento Calcio Stats" → Run workflow (opzione "Non pubblicare" per una prova).
 
 ## Segreti (Settings → Secrets → Actions)

@@ -1,10 +1,15 @@
 name: Aggiornamento Calcio Stats
-# 05:00, 18:00, 23:00 ora di Roma. GitHub usa UTC: due serie di orari (ora solare UTC+1 / ora legale UTC+2),
-# il job "gate" lascia passare solo quella giusta per il periodo dell'anno.
+# Fasce 03:17, 18:17, 23:17 ora di Roma. GitHub usa UTC e può ritardare i cron anche di ore: due serie di orari
+# (ora solare UTC+1 / ora legale UTC+2), così ogni fascia ha un cron "giusto" in entrambi i periodi.
+# Il job "gate" NON guarda più quale cron è partito né l'ora legale: assegna il giro alla fascia più recente
+# rispetto all'ora di Roma in cui parte davvero (ore 03–17 → 03 di oggi, 18–22 → 18, 23 → 23, 00–02 → 23 del giorno prima)
+# e lo salta solo se quella fascia è già stata aggiornata (marcatore slots/last_slot.txt sul branch "state",
+# scritto dal job update quando l'aggiornamento riesce). I doppioni dell'altra serie di cron vengono così saltati.
+# L'avvio manuale (workflow_dispatch) parte sempre.
 on:
   schedule:
-    - cron: "2 4,17,22 * * *"   # ora solare (UTC+1): 05:02, 18:02, 23:02 Roma
-    - cron: "2 3,16,21 * * *"   # ora legale (UTC+2): 05:02, 18:02, 23:02 Roma
+    - cron: "17 2,17,22 * * *"   # ora solare (UTC+1): 03:17, 18:17, 23:17 Roma
+    - cron: "17 1,16,21 * * *"   # ora legale (UTC+2): 03:17, 18:17, 23:17 Roma
   workflow_dispatch:
     inputs:
       skip_publish:
@@ -21,20 +26,17 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       run: ${{ steps.g.outputs.run }}
+      slot: ${{ steps.g.outputs.slot }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
       - id: g
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          OFF=$(TZ=Europe/Rome date +%z)
-          S="${{ github.event.schedule }}"
-          RUN=1
-          if [ "${{ github.event_name }}" = schedule ]; then
-            case "$S" in
-              "2 4,17,22 * * *") [ "$OFF" = "+0100" ] || RUN=0 ;;
-              "2 3,16,21 * * *") [ "$OFF" = "+0200" ] || RUN=0 ;;
-            esac
-          fi
-          echo "Roma $(TZ=Europe/Rome date '+%F %H:%M %z') · schedule '$S' · run=$RUN"
-          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+          git fetch -q origin +refs/heads/state:refs/remotes/origin/state
+          ./ci/slot_gate.sh | tee -a "$GITHUB_OUTPUT"
   update:
     needs: gate
     if: needs.gate.outputs.run == '1'
@@ -111,6 +113,9 @@ jobs:
           gh release view apk >/dev/null 2>&1 || gh release create apk --title "APK Calcio Stats e Corner PL" --notes "APK debug aggiornati a ogni giro. Link fissi: .../releases/download/apk/CalcioStats-debug.apk e CornerPL-debug.apk" --latest
           gh release upload apk apk-release/CalcioStats-debug.apk apk-release/CornerPL-debug.apk --clobber
           gh release edit apk --notes "APK debug aggiornati il $(date '+%F %H:%M') (ora di Roma). Link fissi: https://github.com/${GITHUB_REPOSITORY}/releases/download/apk/CalcioStats-debug.apk · https://github.com/${GITHUB_REPOSITORY}/releases/download/apk/CornerPL-debug.apk"
+      - name: Segna la fascia come aggiornata (slots/last_slot.txt sul branch state)
+        if: steps.pipeline.outcome == 'success' && inputs.skip_publish != true
+        run: ./ci/slot_mark.sh "${{ needs.gate.outputs.slot }}"
       - name: Controllo chiave assente (repo, Pages)
         if: always()
         run: |
