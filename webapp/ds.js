@@ -57,3 +57,19 @@ document.addEventListener("input",e=>{ if(e.target&&e.target.tagName==="SELECT")
 function ddQueue(){ if(DD_Q) return; DD_Q=true; Promise.resolve().then(()=>ddEnhance()); }
 (function(){ const start=()=>{ ddEnhance(); new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes) if(n.nodeType===1&&(n.tagName==="SELECT"||(n.querySelector&&n.querySelector("select")))){ ddQueue(); return; } }).observe(document.body,{childList:true,subtree:true}); };
   if(document.body) start(); else document.addEventListener("DOMContentLoaded",start); })();
+
+/* ===== Fase 5 · foglio generico dal basso (xs*): stesso comportamento di sheet.js/ovPush (indietro lo chiude) ===== */
+function xsOpen(id,title,body,foot){ let m=document.getElementById(id);
+  if(!m){ m=document.createElement("div"); m.id=id; m.className="ssheet xsheet"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.tabIndex=-1;
+    m.innerHTML=`<div class="ssh"><i class="ssgrab"></i><div class="ssht"><b class="xst"></b><button type="button" class="burger" aria-label="Chiudi" onclick="xsClose('${id}')">&#10005;</button></div></div><div class="ssb xsb"></div><div class="xsf"></div>`;
+    document.body.appendChild(m); const k=document.createElement("div"); k.id=id+"-k"; k.className="dmask xsmask"; k.onclick=()=>xsClose(id); document.body.appendChild(k); }
+  m.dataset.on="1"; xsSet(id,title,body,foot); document.body.classList.add("xsopen");
+  requestAnimationFrame(()=>{ m.classList.add("open"); const k=document.getElementById(id+"-k"); if(k) k.classList.add("open"); });
+  ovPush(id,()=>xsShut(id)); }
+function xsSet(id,title,body,foot){ const m=document.getElementById(id); if(!m) return; if(title!=null) m.querySelector(".xst").textContent=title;
+  if(body!=null){ const b=m.querySelector(".xsb"), t=b.scrollTop; b.innerHTML=body; b.scrollTop=t; }
+  if(foot!=null){ const f=m.querySelector(".xsf"); f.innerHTML=foot; f.style.display=foot?"":"none"; } }
+function xsIs(id){ const m=document.getElementById(id); return !!(m&&m.dataset.on); }
+function xsShut(id){ ovForget(id); const m=document.getElementById(id); if(m){ m.classList.remove("open"); delete m.dataset.on; } const k=document.getElementById(id+"-k"); if(k) k.classList.remove("open");
+  if(!document.querySelector(".xsheet[data-on]")) document.body.classList.remove("xsopen"); }
+function xsClose(id,after){ ovDone(id,()=>xsShut(id),after); }

@@ -37,26 +37,17 @@ function viewBestCmp(){
   const arr={}; keys.forEach(k=>{ arr[k]=pool.map(([id,p])=>cpVal(p,k)).filter(x=>x!=null); });
   const P=prof.map(r=>({...r,v:keys.map(k=>cpVal(r.p,k)),pc:keys.map(k=>cpPct(arr[k],cpVal(r.p,k),bsLow(k),r.in))}));
   const short=n=>typeof scShort==="function"?scShort(n):n;
-  /* profili */
-  const notL=XI.leagues.filter(l=>!XL[l.id]&&!UEFA_IDS.has(l.id));
-  const profCard=`<div class="card"><h3>Profili <span class="muted">${prof.length}/4</span></h3>
-   ${prof.map((r,i)=>`<div class="cprow"><i class="cpdot" style="background:${r.c}"></i><a class="cpn" href="#/p/${r.id}"><b class="ell">${esc(r.p.n)}</b><span class="small ell">${esc((TEAMS[r.p.t]||{}).sn||"")} · ${esc(lgName(cpLid(r.p)))} · ${esc(GRP[r.p.g]||"")} · ${fmt(sv(r.p,"min"),"i")}′${r.in?"":` · <span class="cpout">fuori dal pool</span>`}</span></a><button type="button" class="fx" aria-label="Togli ${esc(r.p.n)}" onclick="cpDel(${i})">✕</button></div>`).join("")||`<div class="small">Scegli da 2 a 4 giocatori, anche di campionati diversi.</div>`}
-   ${prof.length<4?`<input class="bsin" style="margin-top:8px" placeholder="Cerca e aggiungi un giocatore…" oninput="cpSearch(this.value)" autocomplete="off" aria-label="Cerca un giocatore da confrontare"><div id="cppr" class="cplist"></div>
-   ${notL.length?`<div class="ctl" style="margin-top:8px">${dsel("Cerca anche in","trophy","Aggiungi un campionato alla ricerca…",`<select aria-label="Aggiungi un campionato alla ricerca" onchange="cpLoadL(this.value)"><option value="">Aggiungi un campionato alla ricerca…</option>${notL.map(l=>`<option value="${l.id}" data-ic="trophy">${esc(l.n)}</option>`).join("")}</select>`,"full")}</div>`:""}`:""}</div>`;
-  /* pool */
-  const nf=BS.filters.length;
-  const poolCard=`<div class="card" style="margin-top:12px"><h3>Pool di riferimento <span class="cppool">${pool.length} giocatori</span></h3>
-   <div class="bsms">${bsLeagueSel()}${bsRoleSel()}</div>${bsRangeUI()}
-   <div class="rgrow"><div class="rgl"><b>Minuti minimi</b></div><div class="rgi"><input type="number" min="0" step="90" inputmode="numeric" aria-label="Minuti minimi" value="${BS.min}" onchange="bsSet('min',+this.value||0)"></div></div>
-   <div class="small" style="margin:8px 0 4px">Soglie statistiche (max 3)</div>
-   ${BS.filters.map((f,i)=>`<div class="cpf">${dsel("Statistica","filter",(CM[f.k]||{}).l||f.k,`<select aria-label="Statistica della soglia" onchange="bsF(${i},'k',this.value)">${statOpts(f.k)}</select>`)}<div class="cpfr"><select class="cpop" aria-label="Condizione" onchange="bsF(${i},'op',this.value)"><option value=">=" ${f.op===">="?"selected":""}>almeno</option><option value="<=" ${f.op==="<="?"selected":""}>al massimo</option></select><input value="${esc(f.v)}" inputmode="decimal" placeholder="valore" aria-label="Valore della soglia" onchange="bsF(${i},'v',this.value)"><button type="button" class="fx" aria-label="Togli soglia" onclick="bsDelF(${i})">✕</button></div></div>`).join("")}
-   ${nf<3?`<button type="button" class="chip" onclick="BS.filters.push({k:'${keys[0]||"npxg90"}',op:'>=',v:''});viewBest()">+ Soglia</button>`:""}
-   <div class="small muted" style="margin-top:8px">Soglie sui valori originali del pool. ${BS.roles.size!==1?"Consiglio: scegli un solo ruolo, così i percentili confrontano pari ruolo.":""}</div></div>`;
+  /* profili: componente condiviso con Confronta giocatori/squadre */
+  CMX.pool=poolIds;
+  const profCard=cmpShell("c",{});
+  /* pool: stesso foglio «Filtri» di Cerca migliori */
+  BS.nPool=pool.length; const nfp=bsfCount();
+  const poolCard=`<section class="card stp"><div class="stph"><i class="stn">${ico("sliders","stni")}</i><div><h3>Pool di riferimento</h3><small>I percentili confrontano i profili con questi ${pool.length} giocatori</small></div></div><div class="stbody"><button type="button" class="bfbtn${nfp?" has":""}" onclick="bsfOpen()" aria-haspopup="dialog">${ico("sliders","bfi")}<span class="bfw"><b>Filtri${nfp?` <i class="bfn">${nfp}</i>`:""}</b><small class="ell">${esc(bsfSummary())}</small></span><span class="secchev">▾</span></button></div></section>`;
   /* correzione */
   const adjNote=BS.cpAdj?`<div class="small cpadj">${prof.map(r=>{ const lid=cpLid(r.p), c=(XI.coef||{})[lid]; const f1=k=>{ const f=cpFactor(r.p,k); return f==null?"n.d.":"×"+f.toLocaleString("it-IT",{minimumFractionDigits:2,maximumFractionDigits:2}); };
      return `<span><i class="cpdot" style="background:${r.c}"></i><b>${esc(short(r.p.n))}</b>: ${esc(lgName(lid))} ${c?`indice ${c.idx.toLocaleString("it-IT")}`:"indice n.d."}${r.p.g==="P"?" · portiere: invariato":` · npxG ${f1("npxg90")} · xA ${f1("xa90")} · dribbling ${f1("dr90")}`}</span>`; }).join("")}
      <span class="muted">Offensive e creative: × e<sup>−k</sup> (coefficiente per statistica della lega, mai oltre la direzione dell'indice: lega più debole → mai aumentate). Difensive (contrasti, intercetti, recuperi, respinte, duelli), percentuali e portieri: invariate, perché il volume difensivo dipende soprattutto dal possesso e i coefficienti stimati sono vicini a zero e rumorosi. Applicata anche a tutto il pool.</span></div>`:"";
-  const adjCard=`<div class="card" style="margin-top:12px"><label class="cptog"><span><b>Correggi per forza campionato</b><small class="muted">Indice forza: Top 5 = 100</small></span><input type="checkbox" role="switch" ${BS.cpAdj?"checked":""} onchange="cpSet('cpAdj',this.checked)" aria-label="Correggi per forza campionato"><i aria-hidden="true"></i></label>${adjNote}</div>`;
+  const adjCard=`<div class="card"><label class="cptog"><span><b>Correggi per forza campionato</b><small class="muted">Indice forza: Top 5 = 100</small></span><input type="checkbox" role="switch" ${BS.cpAdj?"checked":""} onchange="cpSet('cpAdj',this.checked)" aria-label="Correggi per forza campionato"><i aria-hidden="true"></i></label>${adjNote}</div>`;
   let out="";
   if(prof.length<2) out=`<div class="card" style="margin-top:12px"><div class="small">Aggiungi almeno 2 profili per vedere percentili, grafico e tabella.</div></div>`;
   else if(pool.length<5) out=`<div class="card" style="margin-top:12px"><div class="small">Pool troppo piccolo (${pool.length}): servono almeno 5 giocatori. Allarga i filtri.</div></div>`;
@@ -79,5 +70,41 @@ function viewBestCmp(){
      ${keys.map(k=>{ const vs=P.map(r=>cpVal(r.p,k)); const ok=vs.filter(x=>x!=null); const best=ok.length?(bsLow(k)?Math.min(...ok):Math.max(...ok)):null; return `<tr><td class="ell">${esc(CM[k].l)}</td>${vs.map(v=>`<td${v!=null&&v===best&&ok.length>1?' class="cpbest"':""}>${fmt(v,CM[k].f)}</td>`).join("")}</tr>`; }).join("")}
      <tr><td>Mediana pool</td><td colspan="${P.length}" class="muted cpmed ell">${keys.slice(0,3).map(k=>{ const a=arr[k].slice().sort((x,y)=>x-y); return a.length?esc(CM[k].l.split("/")[0])+" "+fmt(a[Math.floor(a.length/2)],CM[k].f):""; }).join(" · ")}</td></tr></tbody></table><div class="small muted" style="margin-top:6px">In evidenza il valore migliore tra i profili.</div></div>`;
     out=pctCard+scCard+tab; }
-  $("#app").innerHTML=`<h2>Cerca migliori <span class="muted">confronta profili</span></h2><div class="ctl cpmode">${cpModeSel()}</div>${profCard}${poolCard}${adjCard}${out}`;
+  $("#app").innerHTML=`${profCard}${poolCard}${adjCard}${out}`;
+  if(typeof bsfSync==="function") bsfSync(); cmpSync();
 }
+
+/* ===================== Fase 5 · Confronta: un solo componente per giocatori (#/c), squadre (#/tc) e profili (#/cp) ===================== */
+const CMX={kind:"",slot:0,q:"",ids:{p:["",""],t:["",""]},pool:null};
+const CMK={
+ p:{n:"giocatore",hint:"Tocca per cercare",title:"Scegli un giocatore",ph:"Cerca giocatore…",max:2,
+  ids:()=>CMX.ids.p, item:id=>{ const p=D.P[id]; if(!p) return null; const t=TEAMS[p.t]||{}; return {name:p.n,sub:[t.sn||t.n,(LEAGUE_OF[p.t]||{}).n,p.pos||GRP[p.g]].filter(Boolean).join(" · "),href:"#/p/"+id}; },
+  go:ids=>{ location.hash=`#/c/${ids[0]||""}/${ids[1]||""}`; },
+  search:q=>{ if(!IDX) IDX=Object.entries(D.P).map(([id,p])=>[id,p,norm(p.n)]); const sc=CPS||SCOPE;
+    return IDX.filter(x=>x[2].includes(q)&&LEAGUE_OF[x[1].t]&&scopeOf(LEAGUE_OF[x[1].t].id)===sc).slice(0,30).map(([id,p])=>({id,l:p.n,s:[(TEAMS[p.t]||{}).sn,(LEAGUE_OF[p.t]||{}).n,GRP[p.g]].filter(Boolean).join(" · ")})); },
+  extra:()=>{ const ids=CMX.ids.p; return `<div class="xpx">${dsel("Cerca in","trophy",scopeName(CPS||SCOPE),`<select aria-label="Cerca giocatori in" onchange="cmScope(this.value,'${ids[0]}','${ids[1]}')">${SCOPES.filter(([x])=>x==="top5"||scopeIds(x).length).map(([x,l])=>`<option value="${x}" data-ic="trophy" ${x===(CPS||SCOPE)?"selected":""}>${esc(l)}</option>`).join("")}</select>`,"full")}</div>`; } },
+ t:{n:"squadra",hint:"Tocca per cercare",title:"Scegli una squadra",ph:"Cerca squadra (tutti i campionati)…",max:2,
+  ids:()=>CMX.ids.t, item:id=>{ const t=TEAMS[id]; if(!t) return null; const L=LEAGUE_OF[t.id]||{}; return {name:t.n,sub:[L.n,t.rk?t.rk+"°":"",t.pts!=null?t.pts+" punti":""].filter(Boolean).join(" · "),href:"#/t/"+id}; },
+  go:ids=>{ location.hash=`#/tc/${ids[0]||""}/${ids[1]||""}`; },
+  search:q=>Object.values(TEAMS).filter(t=>norm(t.n).includes(q)).slice(0,30).map(t=>({id:t.id,l:t.n,s:(LEAGUE_OF[t.id]||{}).n||""})) },
+ c:{n:"profilo",hint:"Da 2 a 4 giocatori, anche di campionati diversi",title:"Aggiungi un profilo",ph:"Cerca giocatore…",max:4,
+  ids:()=>BS.cp.filter(id=>D.P[id]), item:id=>{ const p=D.P[id]; if(!p) return null; const t=TEAMS[p.t]||{}; const out=CMX.pool&&!CMX.pool.has(id);
+    return {name:p.n,sub:[t.sn||t.n,lgName(cpLid(p)),GRP[p.g],fmt(sv(p,"min"),"i")+"′",out?"fuori dal pool":""].filter(Boolean).join(" · "),href:"#/p/"+id}; },
+  search:q=>Object.entries(D.P).filter(([id,p])=>p.v&&+id<1e8&&!BS.cp.includes(id)&&norm(p.n).includes(q)).sort((a,b)=>(sv(b[1],"min")||0)-(sv(a[1],"min")||0)).slice(0,30).map(([id,p])=>({id,l:p.n,s:`${(TEAMS[p.t]||{}).sn||""} · ${lgName(cpLid(p))} · ${GRP[p.g]||""} · ${fmt(sv(p,"min"),"i")}′`})),
+  extra:()=>{ const notL=XI.leagues.filter(l=>!XL[l.id]&&!UEFA_IDS.has(l.id)); return notL.length?`<div class="xpx">${dsel("Cerca anche in","trophy","Aggiungi un campionato…",`<select aria-label="Aggiungi un campionato alla ricerca" onchange="cpLoadL(this.value)"><option value="">Aggiungi un campionato alla ricerca…</option>${notL.map(l=>`<option value="${l.id}" data-ic="trophy">${esc(l.n)}</option>`).join("")}</select>`,"full")}</div>`:""; } }
+};
+/* card «selezione»: righe da 48px con pallino colore, tocca per cambiare, ✕ per togliere */
+function cmpShell(kind,o){ o=o||{}; const K=CMK[kind], ids=K.ids(), L=K.max===2?2:Math.min(K.max,Math.max(2,ids.length+1));
+  const rows=[...Array(L).keys()].map(i=>{ const id=ids[i], it=id?K.item(id):null;
+    return `<div class="cmps${it?"":" empty"}" style="--c:${CPC[i]}"><button type="button" class="cmpb" onclick="cmpOpen('${kind}',${i})" aria-label="${it?"Cambia":"Scegli"} ${K.n} ${i+1}"><i class="cmpd"></i><span class="cmpn"><b class="ell">${it?esc(it.name):`Scegli ${K.n} ${i+1}`}</b><small class="ell">${it?esc(it.sub):esc(K.hint)}</small></span>${it?"":`<span class="cmpplus">${ico("plus")}</span>`}</button>${it?`<a class="cmpgo" href="${it.href}" aria-label="Apri la scheda di ${esc(it.name)}">›</a><button type="button" class="cmpx" aria-label="Togli ${esc(it.name)}" onclick="cmpDel('${kind}',${i})">✕</button>`:""}</div>`; }).join("");
+  return `<section class="card cmpc">${rows}${o.opts?`<div class="cmpo">${o.opts}</div>`:""}</section>`; }
+function cmpDel(kind,i){ const K=CMK[kind]; if(kind==="c") return cpDel(i); const ids=[...K.ids()]; ids[i]=""; K.go(ids); }
+function cmpResHtml(q){ const K=CMK[CMX.kind]; q=norm((q||"").trim()); if(q.length<2) return `<div class="small xhint">Scrivi almeno 2 lettere per cercare.</div>`;
+  const r=K.search(q); return r.map(x=>`<button type="button" class="ssr xpr" onclick="cmpPick('${x.id}')"><span class="xpl"><b class="ell">${esc(x.l)}</b><small class="ell">${esc(x.s)}</small></span></button>`).join("")||`<div class="small xhint">Nessun risultato${CMX.kind==="p"?` in «${esc(scopeName(CPS||SCOPE))}»: cambia l'ambito qui sopra`:CMX.kind==="c"?": aggiungi un campionato alla ricerca":""}.</div>`; }
+function cmpSheetBody(){ const K=CMK[CMX.kind]; return `<div class="xpq"><input id="cmpq" class="bsin" type="search" placeholder="${esc(K.ph)}" aria-label="${esc(K.ph)}" autocomplete="off" oninput="cmpQ(this.value)" value="${esc(CMX.q)}"></div>${K.extra?K.extra():""}<div id="cmpres" class="xpres">${cmpResHtml(CMX.q)}</div>`; }
+function cmpOpen(kind,i){ CMX.kind=kind; CMX.slot=i; CMX.q=""; xsOpen("cmps",CMK[kind].title,cmpSheetBody(),""); setTimeout(()=>{ const e=document.getElementById("cmpq"); if(e&&xsIs("cmps")) e.focus(); },320); }
+function cmpQ(q){ CMX.q=q; const e=document.getElementById("cmpres"); if(e) e.innerHTML=cmpResHtml(q); }
+function cmpSync(){ if(xsIs("cmps")&&CMX.kind) xsSet("cmps",null,cmpSheetBody()); }
+function cmpPick(id){ const kind=CMX.kind, slot=CMX.slot, K=CMK[kind];
+  xsClose("cmps",()=>{ if(kind==="c"){ if(!D.P[id]||BS.cp.includes(id)) return; if(slot<BS.cp.length) BS.cp[slot]=id; else if(BS.cp.length<4) BS.cp.push(id); return viewBest(); }
+    const ids=[...K.ids()]; ids[slot]=id; if(ids[1-slot]===id) return; K.go(ids); }); }

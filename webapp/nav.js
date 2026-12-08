@@ -3,7 +3,7 @@
    - barra in alto: due menu a tendina affiancati [Competizione ▾] [Vista ▾]
    - schede (squadra, giocatore, partita, scommesse…): un unico menu «Sezione ▾» a tutta larghezza, fisso in alto
    - menu laterale: gruppi con intestazioni, icone, righe da 48px, voce attiva evidenziata, nessun doppione */
-const NI={rank:"M3 21h18M5 21v-7h4v7M10 21V5h4v16M15 21v-10h4v10",home:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",bars:"M5 20V10M12 20V4M19 20v-7",chart:"M3 3v18h18M7 15l4-5 3 3 5-7",
+const NI={plus:"M12 5v14M5 12h14",rank:"M3 21h18M5 21v-7h4v7M10 21V5h4v16M15 21v-10h4v10",home:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",bars:"M5 20V10M12 20V4M19 20v-7",chart:"M3 3v18h18M7 15l4-5 3 3 5-7",
  bolt:"M13 2L4 14h7l-1 8 9-12h-7z",arrow:"M5 12h14M13 6l6 6-6 6",flag:"M5 21V4h11l-2 4 2 4H5",dots:"M6 18a2 2 0 1 0 0-.1M12 9a2 2 0 1 0 0-.1M18 14a2 2 0 1 0 0-.1M9 5a2 2 0 1 0 0-.1",
  cal:"M4 6h16v14H4zM4 10h16M9 3v4M15 3v4",users:"M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 20c0-3-2-5-5-5",
  clock:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",info:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.1",list:"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",
@@ -64,21 +64,18 @@ function subnav(sec,lid){
     nav.className="hubtop";
     nav.innerHTML=hubTitle(Lc?Lc.n:"",[Lc&&Lc.c,lgSeason(Lc)].filter(Boolean).join(" · "),`<select aria-label="Competizione" onchange="navComp(+this.value)">${compOpts(cur)}</select>`);
     if(hs) hs.innerHTML=hubBar("",vs,vv,`navView(this.value,${+cur||0})`); }
-  else if(sec==="analisi"){ const vv=NAV_V.analisi.some(x=>x[0]===v)?v:"best"; NAVV=vv; nav.className="hubtop";
-    nav.innerHTML=hubTitle("Analisi","Ricerche e confronti su tutti i campionati");
-    if(hs) hs.innerHTML=hubBar("",NAV_V.analisi,vv,`location.hash='#/'+this.value`); }
+  else if(sec==="analisi"){ const vv=NAV_V.analisi.some(x=>x[0]===v)?v:"best"; NAVV=vv; nav.className="hubtop"; const c=NAV_V.analisi.find(x=>x[0]===vv);
+    nav.innerHTML=hubTitle(c[1],"Analisi · ricerche e confronti",`<select aria-label="Sezione" onchange="location.hash='#/'+this.value">${NAV_V.analisi.map(([k,l,ic,d])=>`<option value="${k}" data-ic="${ic}" data-desc="${esc(d)}" ${k===vv?"selected":""}>${esc(l)}</option>`).join("")}</select>`); }
   else if(sec==="scommesse"){ const cur=v==="schedina"?"slip":(v==="bet"&&hh[2]?hh[2]:(SEGS.bet||"list")), ok=BET_V.some(x=>x[0]===cur)?cur:"list"; nav.className="hubtop";
     nav.innerHTML=typeof bfTitle==="function"?bfTitle(ok):"";
     if(hs) hs.innerHTML=(v==="bet"&&typeof bfBtn==="function")?bfBtn(ok):""; }
   else if(sec==="fanta"){ const cur=({calc:"sq",rosa:"sq"})[hh[1]]||hh[1]||"prob";
     const M=[["prob","Probabili formazioni","users","Titolari, ballottaggi e indisponibili, una partita alla volta"],["stats","Statistiche giocatori Fantacalcio","bars","Fantamedia, bonus, titolarità"],["sq","La mia squadra","user","Rosa, formazione suggerita, panchina e totale atteso"]], A=[["proj","Proiezioni prossima giornata","arrow","Fantavoto atteso per giocatore"],["voti","Voti","list","Voti e fantavoti per giornata e partita"],["cal","Calendario difficoltà","cal","Prossime giornate squadra per squadra"],["extra","Extra","flag","Rigoristi, porta inviolata, cartellini…"],["metodo","Metodo e backtest","flask","Come funzionano le stime e quanto sbagliano"]];
     const lab=([...M,...A].find(x=>x[0]===cur)||M[0])[1]; const o=a=>a.map(([k,l,ic,d])=>`<option value="${k}" data-ic="${ic}" data-desc="${esc(d)}" ${k===cur?"selected":""}>${l}</option>`).join("");
-    const ic=([...M,...A].find(x=>x[0]===cur)||M[0])[2], n=[...M,...A].findIndex(x=>x[0]===cur);
-    nav.className="hubtop"; nav.innerHTML=hubTitle("Fantacalcio","Serie A · "+(lgSeason(LBY[55])||""));
-    if(hs) hs.innerHTML=`<div class="secbar hubbar">${ico(ic,"secic")}<div class="secw"><span class="seccap">Sezione <span class="secn">${Math.max(n,0)+1}/${M.length+A.length}</span></span><b class="secv">${esc(lab)}</b></div><span class="secchev">▾</span><select aria-label="Sezione" onchange="location.hash='#/fanta/'+this.value">${o(M)}<optgroup label="Altro">${o(A)}</optgroup></select></div>`; }
+    nav.className="hubtop"; nav.innerHTML=hubTitle(lab,"Fantacalcio · Serie A"+(typeof FA!=="undefined"&&FA&&FA.meta?" · "+FA.meta.giornata+"ª giornata":""),`<select aria-label="Sezione" onchange="location.hash='#/fanta/'+this.value">${o(M)}<optgroup label="Altro">${o(A)}</optgroup></select>`); }
   else nav.innerHTML="";
 }
-function navComp(id){ const v=NAVV; location.hash=(v==="r"?"#/r/":v==="ts"?"#/ts/":v==="gioc"?"#/gioc/":v==="pan"&&isTop5(id)?"#/pan/":"#/l/")+id; }
+function navComp(id){ const v=NAVV; location.hash=(v==="r"?"#/r/":v==="ts"?"#/ts/":v==="gioc"?"#/gioc/":"#/l/")+id; }
 function navView(v,lid){ location.hash=v==="tc"?"#/tc":v==="c"?"#/c":v==="best"?"#/best":`#/${v}/${lid||""}`; }
 function betSec(v){ if(v==="slip"){ location.hash="#/schedina"; return; } if(/^#\/?bet(\/|$)/.test(location.hash)&&document.querySelector('.tpane[data-key="bet"]')){ segGo("bet",v,true); window.scrollTo(0,0); if(typeof bfSync==="function") bfSync(); } else location.hash="#/bet//"+v; }
 function setLeagueChip(id){ if(!id) return; const s=document.querySelector('#leagues select[aria-label="Competizione"]'); if(s&&[...s.options].some(o=>+o.value===+id)&&+s.value!==+id){ s.value=id; const b=s.closest(".hubt,.dsel").querySelector(".hubn span,.secv"); if(b) b.textContent=s.options[s.selectedIndex].textContent; } }
@@ -187,8 +184,8 @@ function cardCrumb(nav,v,id){
   if(!parts.length) parts.push(`<span class="cri" style="color:var(--muted)">Indietro</span>`);
   nav.className="crbar";
   if(v==="m"&&L) parts[0]=`<a class="cri" href="#/r/${L.id}">${esc(L.n)} · Partite</a>`;
-  /* scheda squadra: il selettore «Squadra ▾» a destra passa alle altre squadre dello stesso campionato */
-  let sw=""; if(v==="t"&&L&&Array.isArray(L.t)&&L.t.length>1){ sw=`<div class="dsel crsw"><b class="secv">Squadra</b><span class="secchev">▾</span><select aria-label="Squadra" onchange="location.hash='#/t/'+this.value">${L.t.map(t=>`<option value="${t.id}" ${+t.id===+id?"selected":""}>${esc(t.n)}</option>`).join("")}</select></div>`; }
+  /* fase 5: il selettore «Squadra ▾» è stato tolto dalla riga indietro (doppione: si cambia squadra dalla classifica del campionato) */
+  const sw="";
   nav.innerHTML=`<button type="button" class="crback" onclick="crumbBack('${fb}')" aria-label="Indietro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="crpath">${parts.join('<span class="crsep" aria-hidden="true">·</span>')}</div>${sw}`;
   return true;
 }

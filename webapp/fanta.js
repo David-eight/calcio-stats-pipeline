@@ -133,7 +133,7 @@ function fSimTeam(){ const xi=fXI(); if(!xi.length) return null; const bench=fBe
 function viewFanta(sub,args){
   if(!FA){ $("#app").innerHTML=`<div class="card"><h2>Fantacalcio</h2><p class="muted">Dati fantacalcio non disponibili.</p></div>`; return; }
   if(!FST.me) fLoad();
-  const hdr=`<div class="small" style="margin:-4px 0 12px">Serie A ${esc(D.meta.stagione||"")} · prossima giornata: <b>${FA.meta.giornata}ª</b> · dati fantacalcio aggiornati al ${esc(fDate(FA.meta.agg))} (ora di Roma)</div>`;
+  const hdr=`<div class="small fstamp">Stagione ${esc(D.meta.stagione||"")} · dati fantacalcio aggiornati al ${esc(fDate(FA.meta.agg))} (ora di Roma)</div>`;
   if(sub==="prob") return fProb(hdr,args&&args[0]);
   if(sub==="proj") return fProj(hdr);
   if(sub==="voti") return fVoti(hdr,args&&args[0],args&&args[1]);
@@ -191,7 +191,7 @@ function fProb(hdr,mid){
      <div class="small" style="margin-bottom:4px">Probabili titolari (${xi.length})</div>${xi.map(row).join("")||'<div class="small">n.d.</div>'}
      <details style="margin-top:6px"><summary class="small">Panchina (${bench.length})</summary>${bench.map(row).join("")}</details>
      ${out.length?`<div class="small" style="margin-top:6px">Indisponibili</div>${out.map(([f,p])=>`<div class="fpr">${fRole(p.r)}<span style="flex:1">${esc(p.n)}</span>${fStatus(p)}</div>`).join("")}`:""}</div>`; };
-  $("#app").innerHTML=`<h2>Probabili formazioni · ${FA.meta.giornata}ª giornata</h2>${hdr}
+  $("#app").innerHTML=`${hdr}
    <div class="small" style="margin-bottom:10px">Fonti: SOS Fanta (${pr.sos?pr.sos.partite+" partite":"non disponibile"}) e Fantacalcio.it (${pr.fc?pr.fc.squadre+" squadre":"non disponibile"}). Per ogni giocatore: % titolare Fantacalcio.it · % SOS Fanta; lo stato usa la media delle due fonti (titolare ≥ 70%, ballottaggio 30–70%). Tocca un'etichetta per i dettagli.</div>
    ${(()=>{ if(!fx.length) return `<div class="card small">Nessuna partita in calendario.</div>`;
      const now=Date.now(); const T=c=>new Date(c.utc).getTime();
@@ -219,15 +219,12 @@ function fProj(hdr,keep){
   const key={fin:p=>p.pj.fin, exp:p=>fExp(p,fRes(p.r)), B:p=>p.pj.B, m:p=>p.pj.m, fmv:p=>p.fmv??-9, pp:p=>p.pp, qa:p=>p.qa??-1, val:p=>p.qa?p.pj.fin/p.qa:-1, pyc:p=>p.pj.pyc??-1}[FPS.sort]||(p=>p.pj.fin);
   rows.sort((a,b)=>key(b[1])-key(a[1]));
   const th=(k,l,t)=>`<th class="click" onclick="fpSet('sort','${k}')" ${t?`data-tip="${esc(t)}"`:""} style="${FPS.sort===k?"color:var(--acc)":""}">${l}</th>`;
-  $("#app").innerHTML=`<h2>Proiezioni fantamedia · ${FA.meta.giornata}ª giornata</h2>${hdr}
-  <div class="card"><div class="ctl"><label>Ruolo<select onchange="fpSet('role',this.value)"><option value="">Tutti</option>${"pdca".split("").map(r=>`<option value="${r}" ${FPS.role===r?"selected":""}>${FRN[r]}</option>`).join("")}</select></label>
-   <label>Squadra<select onchange="fpSet('team',this.value)"><option value="">Tutte</option>${Object.entries(FA.T).sort((a,b)=>a[1].n.localeCompare(b[1].n)).map(([id,t])=>`<option value="${id}" ${FPS.team===id?"selected":""}>${esc(t.n)}</option>`).join("")}</select></label>
-   <label>Giocatori<select onchange="fpSet('st',this.value)"><option value="prob" ${FPS.st==="prob"?"selected":""}>Probabili titolari e ballottaggi</option><option value="all" ${FPS.st==="all"?"selected":""}>Tutti</option></select></label>
-   <label>Cerca<input type="search" value="${esc(FPS.q)}" onchange="fpSet('q',this.value)" style="background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 8px"></label></div>
-  <div class="scroll"><table><tr><th>Giocatore</th><th>Partita</th><th>Stato</th>${th("pp","Gioca","Probabilità di giocare (titolare o subentro)")}${th("B","Base","Stima base: fantamedia reale ridotta verso la media di ruolo, combinata con i bonus attesi da xG/xA/rigori")}${th("m","×Molt.","Moltiplicatore partita: qualità × avversario, casa/trasferta, forma; limitato a 0,8–1,2")}${th("fin","Stima","Stima finale = base × moltiplicatore (se gioca)")}${th("exp","Attesa","Stima × prob. di giocare + riserva × prob. di non giocare")}${th("fmv","FM reale","Fantamedia reale Fantacalcio.it (presenze con voto)")}<th>Pv</th>${th("qa","Quot.","Quotazione attuale Classic (Fantacalcio.it)")}${th("val","Stima/cr.","Stima finale per credito di quotazione")}${th("pyc","Giallo","Probabilità di ammonizione (gialli/90 FotMob × minuti attesi × fattore arbitro se designato)")}</tr>
+  $("#app").innerHTML=`${hdr}
+  <div class="card"><div class="fctl">${fFiltBtn("proj")}${fSortRow("proj")}</div>
+  <div class="scroll"><table class="fstat"><tr><th>Giocatore</th><th>Partita</th><th>Stato</th>${th("pp","Gioca","Probabilità di giocare (titolare o subentro)")}${th("B","Base","Stima base: fantamedia reale ridotta verso la media di ruolo, combinata con i bonus attesi da xG/xA/rigori")}${th("m","×Molt.","Moltiplicatore partita: qualità × avversario, casa/trasferta, forma; limitato a 0,8–1,2")}${th("fin","Stima","Stima finale = base × moltiplicatore (se gioca)")}${th("exp","Attesa","Stima × prob. di giocare + riserva × prob. di non giocare")}${th("fmv","FM reale","Fantamedia reale Fantacalcio.it (presenze con voto)")}<th>Pv</th>${th("qa","Quot.","Quotazione attuale Classic (Fantacalcio.it)")}${th("val","Stima/cr.","Stima finale per credito di quotazione")}${th("pyc","Giallo","Probabilità di ammonizione (gialli/90 FotMob × minuti attesi × fattore arbitro se designato)")}</tr>
    ${rows.slice(0,300).map(([f,p])=>`<tr><td>${fRole(p.r)} ${fLink(f,p)} ${fBadges(p)} <span class="small">${esc(fT(p.t))}</span></td><td class="small">${fOpp(p)}</td><td>${fStatus(p)}</td><td>${pc(p.pp)}</td><td>${f1(p.pj.B,2)}</td><td data-tip="${esc(fMultTip(p))}">${f1(p.pj.m,3)}</td><td><b class="facc">${f1(p.pj.fin,2)}</b></td><td>${f1(fExp(p,fRes(p.r)),2)}</td><td>${f1(p.fmv,2)}</td><td>${p.pv}</td><td>${p.qa??"n.d."}</td><td>${p.qa?f1(p.pj.fin/p.qa,2):"n.d."}</td><td>${p.pj.pyc!=null?pc(p.pj.pyc):"n.d."}</td></tr>`).join("")}</table></div>
   <div class="small" style="margin-top:6px">${rows.length} giocatori${rows.length>300?" (mostrati i primi 300)":""} · tocca l'intestazione per ordinare · R = rigorista, CP = calci piazzati (Fantacalcio.it).</div></div>`;
-  if(keep) window.scrollTo(0,y0);
+  fFiltSync(); if(keep) window.scrollTo(0,y0);
 }
 
 /* Statistiche giocatori Fantacalcio */
@@ -267,17 +264,12 @@ function fStats(hdr,keep){
   const fmt=(c,p)=>{ const v=c[2](p); return v==null?"n.d.":c[3](v,p); };
   const th=c=>`<th class="click" onclick="fsSet('sort','${c[0]}')" data-tip="${esc(c[4])}" style="${FSS.sort===c[0]?"color:var(--acc)":""}">${c[1]}${FSS.sort===c[0]?(FSS.dir<0?" ↓":" ↑"):""}</th>`;
   const sel=(k,opts,cur)=>`<select onchange="fsSet('${k}',this.value)">${opts.map(([v,l])=>`<option value="${v}" ${String(cur)===String(v)?"selected":""}>${esc(l)}</option>`).join("")}</select>`;
-  $("#app").innerHTML=`<h2>Statistiche giocatori Fantacalcio</h2>${hdr}
-  <div class="card"><div class="ctl">
-   <label>Ruolo Classic${sel("role",[["","Tutti"],...["p","d","c","a"].map(r=>[r,FRN[r]])],FSS.role)}</label>
-   <label>Ruolo Mantra${sel("mr",[["","Tutti"],...Object.entries(MR)],FSS.mr)}</label>
-   <label>Squadra${sel("team",[["","Tutte"],...Object.entries(FA.T).sort((a,b)=>a[1].n.localeCompare(b[1].n)).map(([id,t])=>[id,t.n])],FSS.team)}</label>
-   <label>Min. presenze${sel("minp",[0,1,3,5,8,10].map(n=>[n,n]),FSS.minp)}</label>
-   <label>Cerca<input type="search" value="${esc(FSS.q)}" onchange="fsSet('q',this.value)" style="background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 8px;width:140px"></label></div>
+  $("#app").innerHTML=`${hdr}
+  <div class="card"><div class="fctl">${fFiltBtn("stats")}${fSortRow("stats",C)}</div>
   <div class="scroll"><table class="fstat"><tr><th>Giocatore</th>${C.map(th).join("")}<th data-tip="Fantavoti delle ultime 5 partite con voto">Ultime 5</th></tr>
    ${rows.slice(0,400).map(([f,p])=>{ const ok=p.fm&&D.P[p.fm]; return `<tr${ok?' class="rowlink"':""}><td>${fRole(p.r)}${fMantraBadge(p)} ${ok?`<a href="#/p/${p.fm}"><b>${esc(p.n)}</b></a>`:`<b>${esc(p.n)}</b>`} ${fBadges(p)} <span class="small">${esc(fT(p.t))}</span></td>${C.map(c=>{ const lk=ok&&FLBK[c[0]]&&c[2](p)!=null; return `<td${lk?` class="lbcell" data-lb="p|${p.fm}|${FLBK[c[0]]}"`:""}${c[0]===FSS.sort?' style="color:var(--acc)"':""}>${fmt(c,p)}</td>`; }).join("")}<td>${fSpark(p)}</td></tr>`; }).join("")}</table></div>
   <div class="small" style="margin-top:6px">${rows.length} giocatori${rows.length>400?" (mostrati i primi 400)":""} · tocca un'intestazione per ordinare (di nuovo per invertire) · tocca un nome per la scheda giocatore, un valore per la top 30 in quella statistica · fonti: voti, quotazioni, ruoli Mantra Fantacalcio.it; xG/xA e minuti FotMob · R = rigorista, CP = calci piazzati.</div></div>`;
-  if(keep) window.scrollTo(0,y0);
+  fFiltSync(); if(keep) window.scrollTo(0,y0);
 }
 
 /* Voti */
@@ -314,9 +306,9 @@ function fVoti(hdr,g,hm){
   // classifica fantamedia
   const fmTop=Object.entries(FA.PJ).filter(([f,p])=>p.pv>=Math.max(3,Math.floor(gs.length/2))).sort((a,b)=>b[1].fmv-a[1].fmv);
   const top=r=>fmTop.filter(([f,p])=>p.r===r).slice(0,8).map(([f,p])=>`<tr><td>${fLink(f,p)} <span class="small">${esc(fT(p.t))}</span></td><td>${p.pv}</td><td>${f1(p.mv,2)}</td><td><b>${f1(p.fmv,2)}</b></td></tr>`).join("");
-  $("#app").innerHTML=`<h2>Voti · ${g}ª giornata</h2>${hdr}
+  $("#app").innerHTML=`${hdr}
    <div style="margin-bottom:12px">${dsel("Giornata","cal",g+"ª giornata"+(gs.includes(g)?"":" (FotMob)"),`<select aria-label="Giornata" onchange="location.hash='#/fanta/voti/'+this.value">${all.map(x=>`<option value="${x}" ${x===g?"selected":""}>${x}ª giornata${gs.includes(x)?"":" (FotMob)"}</option>`).join("")}</select>`,"full")}</div>${body}
-   <h2 style="margin-top:20px">Migliori fantamedie <span class="muted" style="font-size:13px">minimo ${Math.max(3,Math.floor(gs.length/2))} voti</span></h2>
+   <h3 class="fsh">Migliori fantamedie <span class="muted">minimo ${Math.max(3,Math.floor(gs.length/2))} voti</span></h3>
    <div class="grid g2">${"pdca".split("").map(r=>`<div class="card"><h3>${FRN[r]}</h3><table><tr><th>Giocatore</th><th>Pv</th><th>MV</th><th>FM</th></tr>${top(r)}</table></div>`).join("")}</div>`;
 }
 
@@ -325,7 +317,7 @@ function fCal(hdr,mode){
   mode=mode||"tot"; const idx={att:6,dif:7,tot:8}[mode]; const COLS=["","#2f7a52","#5b9a6b","#56637a","#a0603a","#8a3b3b"];
   const rounds=[...new Set(Object.values(FA.CAL).flat().map(c=>c[0]))].sort((a,b)=>a-b);
   const teams=Object.keys(FA.CAL).map(t=>[t,FA.CAL[t]]).sort((a,b)=>a[1].reduce((s,c)=>s+c[idx],0)-b[1].reduce((s,c)=>s+c[idx],0));
-  $("#app").innerHTML=`<h2>Calendario difficoltà · prossime ${rounds.length} giornate</h2>${hdr}
+  $("#app").innerHTML=`<div class="fsub">Difficoltà · prossime ${rounds.length} giornate</div>${hdr}
    ${(()=>{ const O=[["tot","Complessiva"],["att","Per gli attaccanti"],["dif","Per difesa e portiere"]]; return `<div style="margin-bottom:12px">${dsel("Difficoltà","target",(O.find(o=>o[0]===mode)||O[0])[1],`<select aria-label="Difficoltà" onchange="location.hash='#/fanta/cal/'+this.value">${O.map(([k,l])=>`<option value="${k}" ${k===mode?"selected":""}>${l}</option>`).join("")}</select>`,"full")}</div>`; })()}
    <div class="card scroll"><table><tr><th>Squadra</th>${rounds.map(r=>`<th style="text-align:center">${r}ª</th>`).join("")}<th>Media</th></tr>
    ${teams.map(([t,cs])=>`<tr><td><a href="#/t/${t}" style="color:var(--text)">${esc(fT(t))}</a></td>${rounds.map(r=>{ const c=cs.find(x=>x[0]===r); if(!c) return "<td></td>"; return `<td style="text-align:center"><span class="fcal" style="background:${COLS[c[idx]]}" data-tip="${esc(`${c[2]?"In casa":"In trasferta"} vs ${fT(c[1])} · ${dIt(c[5],true)} · attacco: xGA avversario ×${f1(1/c[3],2)} della media · difesa: xG avversario ×${f1(c[4],2)} della media`)}">${esc((fT(c[1])||"").slice(0,3).toUpperCase())} ${c[2]?"C":"T"}</span></td>`; }).join("")}<td>${f1(cs.reduce((s,c)=>s+c[idx],0)/cs.length,1)}</td></tr>`).join("")}</table>
@@ -358,7 +350,7 @@ function fExtra(hdr){
   const med=FA.meta.fvm_med||{};
   const dif=P.filter(([f,p])=>p.pj&&p.st&&p.st.ps>=0.7&&p.fvm!=null&&p.fvm<=(med[p.r]||0)).sort((a,b)=>(b[1].pj.fin-FA.meta.ruoli[b[1].r].fm)-(a[1].pj.fin-FA.meta.ruoli[a[1].r].fm)).slice(0,12);
   const val=r=>P.filter(([f,p])=>p.r===r&&p.pj&&p.qa&&p.pv>=3&&p.st&&p.st.ps>=0.6).map(([f,p])=>[f,p,(p.pj.B-FA.meta.ruoli[r].fm)/p.qa]).sort((a,b)=>b[2]-a[2]).slice(0,6);
-  $("#app").innerHTML=`<h2>Extra fantacalcio</h2>${hdr}<div class="grid g2">
+  $("#app").innerHTML=`${hdr}<div class="grid g2">
    <div class="card"><h3>Porta inviolata · ${FA.meta.giornata}ª giornata</h3><table><tr><th>Squadra</th><th>Avversario</th><th>Gol attesi subiti</th><th>P(inviolata)</th></tr>${cs.map(([t,c])=>`<tr><td>${esc(fT(t))}</td><td class="small">${c.home?"vs":"@"} ${esc(fT(c.opp))}</td><td>${f1(c.lam,2)}</td><td><b>${pc(c.cs)}</b></td></tr>`).join("")}</table><div class="small" style="margin-top:6px">P = e^(−gol attesi), Poisson. Calibrazione nel <a href="#/fanta/metodo">backtest</a>.</div></div>
    <div class="card"><h3>Rischio cartellino <span class="muted">probabili titolari</span></h3>${tr(cards,[nm,([f,p])=>`<span class="small">${fOpp(p)}</span>`,([f,p])=>`<b>${pc(p.pj.pyc)}</b>`,([f,p])=>`<span class="small">${p.pj.reff!=null?"arbitro ×"+f1(p.pj.reff,2):"arbitro n.d."}</span>`])}
     <div class="small" style="margin-top:6px">Gialli/90 FotMob (prior 0,2/90 su 450′) × minuti attesi; fattore arbitro = media gialli dell'arbitro in Serie A / media lega (${f1(FA.meta.lgy,2)} a partita) quando è designato.</div>
@@ -378,7 +370,7 @@ function fMetodo(hdr){
   const bt=FA.BT, a=bt.all, o=bt.oos, c=FA.CSB, m=FA.meta, st=(m.fonti||{}).stato||{}, pr=(m.fonti||{}).probabili||{};
   const row=(l,s)=>s?`<tr><td>${l}</td><td>${s.n}</td><td>${f1(s.rmse_final,3)}</td><td>${f1(s.rmse_base,3)}</td><td>${f1(s.rmse_6,3)}</td><td>${f1(s.mae_final,3)}</td><td>${f1(s.mae_6,3)}</td><td>${f1(s.r_final,3)}</td><td>${f1(s.r_base,3)}</td><td>${s.pair!=null?pc(s.pair,1):"n.d."}</td><td>${s.pair_base!=null?pc(s.pair_base,1):"n.d."}</td></tr>`:"";
   const ok=v=>v?'<b style="color:#6fd49a">funziona</b>':'<b style="color:#e08a8a">non disponibile</b>';
-  $("#app").innerHTML=`<h2>Metodo e backtest</h2>${hdr}<div class="grid g2">
+  $("#app").innerHTML=`${hdr}<div class="grid g2">
   <div class="card"><h3>Fonti (ultimo aggiornamento)</h3><table>
    <tr><td>SOS Fanta · probabili formazioni</td><td>${ok(st.sos)}</td></tr><tr><td>Fantacalcio.it · probabili formazioni</td><td>${ok(st.fc_prob)}</td></tr>
    <tr><td>Fantacalcio.it · voti e fantavoti</td><td>${st.voti_last?`<b style="color:#6fd49a">giornate 1–${st.voti_last}</b>`:ok(false)}</td></tr><tr><td>Fantacalcio.it · quotazioni e FVM</td><td>${ok(st.fc_quot)}</td></tr>
@@ -525,7 +517,7 @@ function fShRosa(){ fShOpen(()=>{ const ps=fRosa().map(f=>[f,FA.PJ[f]]).filter(x
 function fRow(fid,p,lab,i){ const mod=fModOf(FST.me), w=lab&&lab[1]!=null?fSlotWarn(p,mod.s[lab[1]],mod):"";
   return `<button type="button" class="fxr" onclick="fShP('${fid}')">${lab?`<span class="fslab">${esc(lab[0])}</span>`:i!=null?`<span class="fxi">${i}</span>`:""}${fRole(p.r)}<span class="fxn"><b>${esc(p.n)}</b><small>${esc(fT(p.t))} · ${fOpp(p)}${w?' · <span class="fwarnt">fuori ruolo</span>':""}</small></span><span class="fxv">${p.pj?f1(p.pj.fin,1):"–"}</span>${fRiskIc(p)}</button>`; }
 function fSquadra(hdr){ const ids=fRosa().filter(f=>FA.PJ[f]);
-  if(!ids.length){ $("#app").innerHTML=`<h2>La mia squadra</h2>${hdr}<div class="card fhero"><h3>Crea la tua rosa</h3><p class="small">Aggiungi i giocatori della tua rosa (anche 25-30). Da lì la pagina sceglie modulo, titolari e panchina e calcola il totale atteso della giornata.</p><div class="fbts"><button class="fbt pri" onclick="fShThen(()=>fPick('rosa','x'))">+ Aggiungi giocatori</button><button class="fbt" onclick="FST.rimp=true;fShRosa()">Importa elenco</button></div></div>`; return; }
+  if(!ids.length){ $("#app").innerHTML=`${hdr}<div class="card fhero"><h3>Crea la tua rosa</h3><p class="small">Aggiungi i giocatori della tua rosa (anche 25-30). Da lì la pagina sceglie modulo, titolari e panchina e calcola il totale atteso della giornata.</p><div class="fbts"><button class="fbt pri" onclick="fShThen(()=>fPick('rosa','x'))">+ Aggiungi giocatori</button><button class="fbt" onclick="FST.rimp=true;fShRosa()">Importa elenco</button></div></div>`; return; }
   fEnsure(); const mod=fModOf(FST.me), fam=mod.t, sim=fSimTeam(), xi=mod.s.map((sl,i)=>[i,sl,FST.me.slots["s"+i]]), nb=FST.opts.nb||12;
   const famSel=dsel("Modo","layers",fam,`<select aria-label="Modo" onchange="fSetFam(this.value)">${["Mantra","Classic"].map(t=>`<option value="${t}" data-desc="${t==="Mantra"?"ruoli e moduli ufficiali Mantra":"P, D, C, A"}" ${t===fam?"selected":""}>${t}</option>`).join("")}</select>`);
   const modSel=dsel("Modulo","grid",(FST.me.auto?"Auto · ":"")+mod.n,`<select aria-label="Modulo" onchange="fSetMod(this.value)"><option value="auto" data-desc="il modulo che rende di più con la tua rosa" ${FST.me.auto?"selected":""}>Migliore per la rosa</option><optgroup label="Moduli ${fam}">${Object.entries(MODULI).filter(([k,m])=>m.t===fam).map(([k,m])=>`<option value="${k}" ${!FST.me.auto&&k===FST.me.mod?"selected":""}>${m.n}</option>`).join("")}</optgroup></select>`);
@@ -545,6 +537,28 @@ function fSquadra(hdr){ const ids=fRosa().filter(f=>FA.PJ[f]);
   const tH=`<div class="card"><div class="fhead"><h3 style="margin:0">Resto della rosa <span class="muted">${ids.length} in rosa · ${tri.length} in tribuna</span></h3><button class="fbt" onclick="FST.rmsg=null;FST.rimp=false;fShRosa()">Modifica rosa</button></div>
     ${roles.length>1?`<div class="small" style="margin:6px 0">Reparto più forte: <b>${FRP[roles[0].r]}</b> · più debole: <b>${FRP[roles[roles.length-1].r]}</b> (fantamedia vs media di ruolo).</div>`:""}
     ${tri.map(f=>fRow(f,FA.PJ[f])).join("")||'<div class="small">Tutta la rosa è tra titolari e panchina.</div>'}</div>`;
-  $("#app").innerHTML=`<h2>La mia squadra</h2>${hdr}${top}${hero}${xiH}${bH}${tH}
+  $("#app").innerHTML=`${hdr}${top}${hero}${xiH}${bH}${tH}
    <div class="small" style="margin-top:8px">Numero = fantavoto atteso se gioca (tocca un giocatore per range, titolarità, forma e prossimi avversari). Totale da ${sim?sim.N.toLocaleString("it-IT"):"6.000"} simulazioni: chi non gioca è sostituito ${FST.opts.res==="panchina"?"dal primo panchinaro dello stesso ruolo (P/D/C/A) che gioca":FST.opts.res==="ruolo"?"da una riserva con la media di ruolo":FST.opts.res==="6"?"da un 6 d'ufficio":"da nessuno (0)"}. Metodo in <a href="#/fanta/metodo">Metodo e backtest</a>.</div>`;
   if(!FSH.open) FST.msg=null; }
+
+
+/* ===================== Fase 5 · Fanta: filtri e ordinamento nei componenti nuovi (un foglio «Filtri», «Ordina per») ===================== */
+const FXH={id:""};
+const FPSORT=[["fin","Stima fantavoto"],["exp","Attesa"],["pp","Probabilità di giocare"],["B","Base"],["m","Moltiplicatore partita"],["fmv","Fantamedia reale"],["qa","Quotazione"],["val","Stima per credito"],["pyc","Probabilità di ammonizione"]];
+function fTeamOpts(){ return [["","Tutte"],...Object.entries(FA.T).sort((a,b)=>a[1].n.localeCompare(b[1].n)).map(([id,t])=>[id,t.n])]; }
+const FSF={
+ proj:{title:"Filtri · Proiezioni",S:()=>FPS,set:"fpSet",def:{role:"",team:"",st:"prob",q:""},re:()=>fProj(null,true),
+   fields:()=>[["role","Ruolo","users",[["","Tutti"],...["p","d","c","a"].map(r=>[r,FRN[r]])]],["team","Squadra","shield",fTeamOpts()],["st","Giocatori","user",[["prob","Probabili titolari e ballottaggi"],["all","Tutti"]]],["q","Cerca"]]},
+ stats:{title:"Filtri · Statistiche",S:()=>FSS,set:"fsSet",def:{role:"",mr:"",team:"",minp:3,q:""},re:()=>fStats(null,true),
+   fields:()=>[["role","Ruolo Classic","users",[["","Tutti"],...["p","d","c","a"].map(r=>[r,FRN[r]])]],["mr","Ruolo Mantra","users",[["","Tutti"],...Object.entries(MR)]],["team","Squadra","shield",fTeamOpts()],["minp","Presenze minime","hash",[0,1,3,5,8,10].map(n=>[n,n+(n===1?" presenza":" presenze")])],["q","Cerca"]]}};
+function fFiltN(id){ const F=FSF[id], S=F.S(); return F.fields().filter(f=>String(S[f[0]]||"")!==String(F.def[f[0]]??"")).length; }
+function fFiltSum(id){ const F=FSF[id], S=F.S(); const a=F.fields().filter(f=>String(S[f[0]]||"")!==String(F.def[f[0]]??"")).map(f=>f[0]==="q"?`«${S.q}»`:(f[3].find(o=>String(o[0])===String(S[f[0]]))||[0,S[f[0]]])[1]); return a.length?a.join(" · "):(id==="proj"?"Probabili titolari e ballottaggi":"Nessun filtro"); }
+function fFiltBtn(id){ const n=fFiltN(id); return `<button type="button" class="bfbtn${n?" has":""}" onclick="fFiltOpen('${id}')" aria-haspopup="dialog">${ico("sliders","bfi")}<span class="bfw"><b>Filtri${n?` <i class="bfn">${n}</i>`:""}</b><small class="ell">${esc(fFiltSum(id))}</small></span><span class="secchev">▾</span></button>`; }
+function fSortRow(id,C){ if(id==="proj"){ const lab=(FPSORT.find(x=>x[0]===FPS.sort)||FPSORT[0])[1]; return `<div class="fsort">${dsel("Ordina per","sort",lab,`<select aria-label="Ordina per" onchange="fpSet('sort',this.value)">${FPSORT.map(([k,l])=>`<option value="${k}" data-ic="sort" ${FPS.sort===k?"selected":""}>${esc(l)}</option>`).join("")}</select>`)}</div>`; }
+  const col=C.find(c=>c[0]===FSS.sort)||C[0]; return `<div class="fsort">${dsel("Ordina per","sort",col[1],`<select aria-label="Ordina per" onchange="fsSet('sort',this.value)">${C.map(c=>`<option value="${c[0]}" data-ic="sort" data-desc="${esc(c[4])}" ${FSS.sort===c[0]?"selected":""}>${esc(c[1])}</option>`).join("")}</select>`)}<button type="button" class="rdir" onclick="FSS.dir=-FSS.dir;fStats(null,true)" aria-label="Inverti ordine">${FSS.dir<0?"↓":"↑"}</button></div>`; }
+function fFiltBody(){ const F=FSF[FXH.id], S=F.S(); return F.fields().map(f=>f[0]==="q"?`<div class="xpq"><input type="search" placeholder="Cerca giocatore…" aria-label="Cerca giocatore" value="${esc(S.q)}" onchange="${F.set}('q',this.value)"></div>`
+    :dsel(f[1],f[2],(f[3].find(o=>String(o[0])===String(S[f[0]]))||f[3][0])[1],`<select aria-label="${esc(f[1])}" onchange="${F.set}('${f[0]}',this.value)">${f[3].map(([v,l])=>`<option value="${esc(String(v))}" data-ic="${f[2]}" ${String(S[f[0]])===String(v)?"selected":""}>${esc(l)}</option>`).join("")}</select>`,"full")).join(""); }
+function fFiltFoot(){ const n=fFiltN(FXH.id); return `<div class="bff"><button type="button" class="bfr" onclick="fFiltReset()" ${n?"":"disabled"}>${n?`Azzera filtri (${n})`:"Nessun filtro"}</button><button type="button" class="bfd" onclick="xsClose('fsh')">Fatto</button></div>`; }
+function fFiltOpen(id){ FXH.id=id; xsOpen("fsh",FSF[id].title,fFiltBody(),fFiltFoot()); }
+function fFiltSync(){ if(xsIs("fsh")&&FXH.id) xsSet("fsh",null,fFiltBody(),fFiltFoot()); }
+function fFiltReset(){ const F=FSF[FXH.id], S=F.S(); Object.assign(S,F.def); F.re(); }

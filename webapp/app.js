@@ -118,6 +118,8 @@ function _route(){
   if(h[0]==="fanta"){ subnav("fanta"); return viewFanta(h[1]||"prob", h.slice(2)); }
   /* Panoramica = pagina iniziale di Campionati (#/ e #/pan/<lega>); per le competizioni extra va alla classifica */
   let pl=+h[1]||CURL||+(localStorage.getItem("cs_lastl")||0)||D.L[0].id; if(!D.L.find(l=>l.id===pl&&!l.x)){ if(isTop5(pl)===false&&(LBY[pl]||xInfo(pl))){ location.replace("#/l/"+pl); return; } pl=D.L[0].id; }
+  /* fase 5: la schermata d'ingresso di ogni campionato è la Classifica (se c'è una tabella); #/pan/<lega> esplicito resta la Panoramica */
+  if(h[0]!=="pan"){ const L0=D.L.find(l=>l.id===pl); if(L0&&Array.isArray(L0.t)&&L0.t.some(t=>t.rk)){ location.replace("#/l/"+pl); return; } }
   subnav("comp",pl); return viewPan(pl);
 }
 function standings(L){
@@ -222,9 +224,9 @@ function viewPlayer(id,tab){
   const head=`<div class="c3hd"><div class="c3hd-top"><span class="pav">${avatar(+id,p)}</span><div class="c3hd-t"><div class="c3hd-n" title="${esc(p.n)}">${esc(p.n)}</div><div class="c3hd-s">${sub}</div></div>${rt!=null?`<div class="c3hd-rt" title="Voto medio">${rtBadge(rt,true)}</div>`:""}${cmpIcon(`#/c/${id}/`,"Confronta con un altro giocatore")}</div>
    <div class="ckpis k3">${[[fmt(sv(p,"mp"),"i"),"Presenze"],[fmt(mn,"i"),"Minuti"],[ga,""]].map((k,i)=>i<2?`<div class="ckpi"><b>${k[0]}</b><span>${k[1]}</span></div>`:`<div class="ckpi"><b>${sv(p,"g")??ND}</b><span>Gol · <b class="inl">${sv(p,"a")??ND}</b> assist</span></div>`).join("")}${``}</div>`;
   /* Panoramica: impatto (riassunto) + percentili del radar in righe + giocatori simili (anteprima) + anagrafica */
-  const pan=impMini(id,p)+pPctList(id,p,L)+simPreview(id,p)
-   +`<div class="card"><h3>Anagrafica</h3><div class="facts">${facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]==null?ND:esc(f[1])}</b></div>`).join("")}</div>
-    <div class="kpis">${[["xg","xG","d2"],["xa","xA","d2"],["st","Da titolare","i"]].map(k=>`<div class="kpi"><b>${fmt(sv(p,k[0]),k[2])}</b><span>${k[1]}</span></div>`).join("")}</div></div>`;
+  /* fase 5: l'Anagrafica è sempre la prima card della Panoramica */
+  const pan=`<div class="card"><h3>Anagrafica</h3><div class="facts">${facts.map(f=>`<div><span>${f[0]}</span><b>${f[1]==null?ND:esc(f[1])}</b></div>`).join("")}</div>
+    <div class="kpis">${[["xg","xG","d2"],["xa","xA","d2"],["st","Da titolare","i"]].map(k=>`<div class="kpi"><b>${fmt(sv(p,k[0]),k[2])}</b><span>${k[1]}</span></div>`).join("")}</div></div>`+impMini(id,p)+pPctList(id,p,L)+simPreview(id,p);
   const maps=(p.pp&&p.pp.length?`<div class="card"><h3>Posizioni più giocate${info("Ruoli occupati e numero di partite in ciascuno (FotMob, ultime stagioni). Attacco verso destra.")}</h3>${posSvg(p.pp)}<div class="legend">${p.pp.slice().sort((a,b)=>b[2]-a[2]).map(x=>`<span>${esc(x[1])}: ${x[2]}</span>`).join("")}</div></div>`:"")
    +(p.hm?`<div class="card"><h3>Heat map ${esc(lgSeason(L))}${info("Densità dei tocchi in campionato, attacco verso destra.")}</h3>${heatSvg(p.hm)}</div>`:`<div class="card"><h3>Heat map</h3><div class="small">Non disponibile per questo giocatore.</div></div>`)
    +(p.sm&&p.sm.length?`<div class="card"><h3>Shot map <span class="muted">${p.sm.length} tiri</span></h3>${shotSvg(p.sm)}</div>`:"")
@@ -438,11 +440,13 @@ function viewCompare(a,b){
         return `<tr class="lbrow" data-lb="p|${a},${b}|${k}|${PJ||""}"><td>${esc(l)}${info(tip)}</td>${cell(A,va,pa,wa)}${cell(B,vb,pb,wb)}</tr>`;}).join("");
       return rows?`<div class="card"><h3>${esc(title)}</h3><table><tr><th>Statistica</th><th style="color:${CA}">${esc(A.n)}</th><th style="color:${CB}">${esc(B.n)}</th></tr>${rows}</table></div>`:"";
     }).join("");
-    body = `${PJ?pjNote(PJ):""}<div class="grid g2" style="margin-top:14px">${miniCard(a,A,CA)}${miniCard(b,B,CB)}</div><div style="margin-top:14px;max-width:640px">${radar}</div>
-      <p class="small" style="margin:14px 0 8px">In evidenza il valore migliore (per 90′ quando disponibile; per falli, palle perse, cartellini e gol subiti vince il valore più basso; minuti e presenze non sono evidenziati).</p>
-      <div class="grid g2">${tables}</div>`;
-  } else body = `<div class="card" style="margin-top:14px">${emptyBox("swap","Scegli due giocatori","Vedrai schede, radar sovrapposti e statistiche a confronto.")}</div>`;
-  $("#app").innerHTML = `<h2>Confronta giocatori <a class="chip" style="font-size:12px;vertical-align:middle" href="#/best">Cerca migliori per più statistiche →</a></h2><div class="ctl"><label style="flex:1;min-width:220px">Trova giocatori simili a un profilo<select onchange="if(this.value){location.hash='#/best';setTimeout(()=>bsPreset(this.value),0);}"><option value="">Preset Cerca migliori…</option>${[...new Set(BPRESETS.map(p=>p[1]))].map(c=>`<optgroup label="${esc(c)}">${BPRESETS.filter(p=>p[1]===c).map(p=>`<option value="${p[0]}">${esc(p[2])}</option>`).join("")}</optgroup>`).join("")}</select></label>${pjSelect(CMPJ,`cmPj(this.value,'${a}','${b}')`)}<label>Cerca giocatori in<select onchange="cmScope(this.value,'${a}','${b}')">${SCOPES.filter(([x])=>x==="top5"||scopeIds(x).length).map(([x,l])=>`<option value="${x}" ${x===(CPS||SCOPE)?"selected":""}>${esc(l)}</option>`).join("")}</select></label></div><h2 style="display:none"></h2><div class="grid g2"><div><div class="small" style="margin-bottom:4px;color:#5aa9ff">Giocatore 1</div>${picker(a,0,b)}</div><div><div class="small" style="margin-bottom:4px;color:#f2c46d">Giocatore 2</div>${picker(b,1,a)}</div></div>${body}`;
+    body = `${PJ?pjNote(PJ):""}<div class="cmpcards">${miniCard(a,A,CA)}${miniCard(b,B,CB)}</div><div class="cmpr">${radar}</div>
+      <p class="small cmpnote">In evidenza il valore migliore (per 90′ quando disponibile; per falli, palle perse, cartellini e gol subiti vince il valore più basso; minuti e presenze non sono evidenziati).</p>
+      <div class="grid g2 cmpt">${tables}</div>`;
+  } else body = `<div class="card">${emptyBox("swap","Scegli due giocatori","Vedrai schede, radar sovrapposti e statistiche a confronto.")}</div>`;
+  CMX.ids.p=[a||"",b||""];
+  $("#app").innerHTML = cmpShell("p",{opts:pjSelect(CMPJ,`cmPj(this.value,'${a}','${b}')`)})+`<a class="xlink" href="#/best">Trova giocatori simili o cerca per più statistiche ${ico("arrow")}</a>`+body;
+  if(typeof cmpSync==="function") cmpSync();
 }
 
 /* Grafici: ora solo dentro le schede (charts.js). Le vecchie pagine #/g e #/tg sono state rimosse. */
@@ -614,12 +618,14 @@ function viewTeamCompare(a,b){
   setLeagueChip(null,"tc"); const A=TEAMS[a], B=TEAMS[b], CA="#5aa9ff", CB="#f2c46d"; let body="";
   if(A&&B&&D.TS[a]&&D.TS[b]){
     const card=(t,c)=>{ const L=LEAGUE_OF[t.id]; return `<div class="card" style="border-top:3px solid ${c}"><a href="#/t/${t.id}" class="pname" style="font-size:20px;display:block"><span class="tm"><span class="sw" style="background:${t.col||"#888"}"></span>${esc(t.n)}</span></a><p class="psub">${esc(L.n)} · ${t.rk}° · ${t.pts} punti</p><div>${formChips(D.TS[t.id].f5)}</div></div>`; };
-    body=`<div class="grid g2" style="margin-top:14px">${card(A,CA)}${card(B,CB)}</div>
-     <div style="margin-top:14px;max-width:640px"><div class="card"><h3>Radar percentili sovrapposti${info("Ogni squadra è confrontata con le squadre del proprio campionato.")}</h3>${radarOverlay([{c:CA,v:D.TS[a].r},{c:CB,v:D.TS[b].r}],D.meta.tradar)}<div class="legend"><span><i style="background:${CA}"></i>${esc(A.n)}</span><span><i style="background:${CB}"></i>${esc(B.n)}</span></div></div></div>
-     <p class="small" style="margin:14px 0 8px">In evidenza il valore migliore (per gol e xG subiti, PPDA, falli e cartellini vince il più basso).</p>
-     ${stgTools("team-compare")}<div class="grid g2">${teamStatTables([a,b],[`<span style="color:${CA}">${esc(A.sn||A.n)}</span>`,`<span style="color:${CB}">${esc(B.sn||B.n)}</span>`],null,"team-compare")}</div>`;
-  } else body=`<div class="card" style="margin-top:14px">${emptyBox("swap","Scegli due squadre","Anche di campionati diversi.")}</div>`;
-  $("#app").innerHTML=`<h2>Confronta squadre</h2><div class="grid g2"><div><div class="small" style="margin-bottom:4px;color:${CA}">Squadra 1</div>${teamPicker(a,0,b)}</div><div><div class="small" style="margin-bottom:4px;color:${CB}">Squadra 2</div>${teamPicker(b,1,a)}</div></div>${body}`;
+    body=`<div class="cmpcards">${card(A,CA)}${card(B,CB)}</div>
+     <div class="cmpr"><div class="card"><h3>Radar percentili sovrapposti${info("Ogni squadra è confrontata con le squadre del proprio campionato.")}</h3>${radarOverlay([{c:CA,v:D.TS[a].r},{c:CB,v:D.TS[b].r}],D.meta.tradar)}<div class="legend"><span><i style="background:${CA}"></i>${esc(A.n)}</span><span><i style="background:${CB}"></i>${esc(B.n)}</span></div></div></div>
+     <p class="small cmpnote">In evidenza il valore migliore (per gol e xG subiti, PPDA, falli e cartellini vince il più basso).</p>
+     ${stgTools("team-compare")}<div class="grid g2 cmpt">${teamStatTables([a,b],[`<span style="color:${CA}">${esc(A.sn||A.n)}</span>`,`<span style="color:${CB}">${esc(B.sn||B.n)}</span>`],null,"team-compare")}</div>`;
+  } else body=`<div class="card">${emptyBox("swap","Scegli due squadre","Anche di campionati diversi.")}</div>`;
+  CMX.ids.t=[a||"",b||""];
+  $("#app").innerHTML=cmpShell("t",{})+body;
+  if(typeof cmpSync==="function") cmpSync();
 }
 initMatches();
 init(D); loadRemote(false);
