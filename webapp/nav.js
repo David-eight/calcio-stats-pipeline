@@ -25,7 +25,6 @@ function segTabs(key,tabs,active){ tabs=tabs.filter(t=>t&&t[2]); if(!tabs.length
   return `<div class="secbar" data-key="${key}">${ico(secIc(c[0],c[1]),"secic")}<div class="secw"><span class="seccap">Sezione <span class="secn">${i+1}/${tabs.length}</span></span><b class="secv">${esc(c[1])}</b></div><span class="secchev">▾</span>
    <select aria-label="Sezione" onchange="segGo('${key}',this.value)">${tabs.map(([id,l])=>`<option value="${id}" data-ic="${secIc(id,l)}" ${id===cur?"selected":""}>${esc(l)}</option>`).join("")}</select></div>
    ${tabs.map(([id,l,h])=>`<section class="tpane${id===cur?" on":""}" data-key="${key}" data-tab="${id}">${h}</section>`).join("")}`; }
-function segLabel(key,id){ const o=document.querySelector(`.secbar[data-key="${key}"] option[value="${id}"]`); return o?o.textContent:id; }
 function segGo(key,id,noScroll){ SEGS[key]=id;
   document.querySelectorAll(`.secbar[data-key="${key}"]`).forEach(b=>{ const s=b.querySelector("select"); if(!s) return; s.value=id; const ix=s.selectedIndex; if(ix<0) return; const o=s.options[ix];
     b.querySelector(".secv").textContent=o.textContent; b.querySelector(".secn").textContent=`${ix+1}/${s.options.length}`; b.querySelector(".secic path").setAttribute("d",NI[o.dataset.ic]||NI.dot); });
@@ -50,6 +49,7 @@ function hubBar(key,list,cur,onch,cap){ const i=Math.max(0,list.findIndex(x=>x[0
   return `<div class="secbar hubbar"${key?` data-key="${key}"`:""}>${ico(c[2],"secic")}<div class="secw"><span class="seccap">${cap||"Sezione"} <span class="secn">${i+1}/${list.length}</span></span><b class="secv">${esc(c[1])}</b></div><span class="secchev">▾</span>
    <select aria-label="${cap||"Sezione"}" onchange="${onch}">${list.map(([k,l,ic,d])=>`<option value="${k}" data-ic="${ic}"${d?` data-desc="${esc(d)}"`:""} ${k===c[0]?"selected":""}>${esc(l)}</option>`).join("")}</select></div>`; }
 function hubTitle(t,sub,sel){ return `<div class="hubt${sel?" sw":""}"><div class="hubw"><b class="hubn"><span>${esc(t)}</span>${sel?`<span class="hubc" aria-hidden="true">▾</span>`:""}</b>${sub?`<small>${esc(sub)}</small>`:""}</div>${sel||""}</div>`; }
+function panOk(id){ const L=LBY[id]; return !!(L&&Array.isArray(L.t)&&L.t.length); }
 function isTop5(id){ return typeof TOP5IDS!=="undefined"?TOP5IDS.has(+id):!!(D.L.find(l=>l.id===+id)&&!D.L.find(l=>l.id===+id).x); }
 function subnav(sec,lid){
   SECTION=sec; setTimeout(bnavUpdate,0); document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.s===sec));
@@ -60,7 +60,7 @@ function subnav(sec,lid){
   /* schede giocatore/squadra/partita: riga compatta «‹ squadra · campionato» */
   if((v==="p"||v==="t"||v==="m")&&cardCrumb(nav,v,hh[1])) return;
   if(sec==="comp"){ const cur=lid||CURL||(D.L[0]&&D.L[0].id); const Lc=LBY[cur]||xInfo(cur)||D.L[0];
-    const vs=NAV_V.comp.filter(x=>x[0]!=="pan"||isTop5(cur)); const vv=vs.some(x=>x[0]===v)?v:vs[0][0]; NAVV=vv;
+    const vs=NAV_V.comp.filter(x=>x[0]!=="pan"||isTop5(cur)||panOk(cur)); const vv=vs.some(x=>x[0]===v)?v:vs[0][0]; NAVV=vv;
     nav.className="hubtop";
     nav.innerHTML=hubTitle(Lc?Lc.n:"",[Lc&&Lc.c,lgSeason(Lc)].filter(Boolean).join(" · "),`<select aria-label="Competizione" onchange="navComp(+this.value)">${compOpts(cur)}</select>`);
     if(hs) hs.innerHTML=hubBar("",vs,vv,`navView(this.value,${+cur||0})`); }
@@ -79,68 +79,6 @@ function navComp(id){ const v=NAVV; location.hash=(v==="r"?"#/r/":v==="ts"?"#/ts
 function navView(v,lid){ location.hash=v==="tc"?"#/tc":v==="c"?"#/c":v==="best"?"#/best":`#/${v}/${lid||""}`; }
 function betSec(v){ if(v==="slip"){ location.hash="#/schedina"; return; } if(/^#\/?bet(\/|$)/.test(location.hash)&&document.querySelector('.tpane[data-key="bet"]')){ segGo("bet",v,true); window.scrollTo(0,0); if(typeof bfSync==="function") bfSync(); } else location.hash="#/bet//"+v; }
 function setLeagueChip(id){ if(!id) return; const s=document.querySelector('#leagues select[aria-label="Competizione"]'); if(s&&[...s.options].some(o=>+o.value===+id)&&+s.value!==+id){ s.value=id; const b=s.closest(".hubt,.dsel").querySelector(".hubn span,.secv"); if(b) b.textContent=s.options[s.selectedIndex].textContent; } }
-
-/* ---- menu laterale ---- */
-function dRow(icn,label,o){ o=o||{}; const sub=o.sub?`<small>${esc(o.sub)}</small>`:"";
-  return `<a class="drow${o.on?" on":""}" href="${o.href||"javascript:void 0"}"${o.click?` onclick="${o.click}"`:o.href?` onclick="drawer(false)"`:""}>${ico(icn)}<span class="drl">${esc(label)}${sub}</span>${o.badge?`<em>${esc(o.badge)}</em>`:""}</a>`; }
-function dGroup(t,rows){ rows=rows.filter(Boolean); return rows.length?`<section class="dgrp"><div class="dsec">${esc(t)}</div>${rows.join("")}</section>`:""; }
-function dCtx(hh,lid){ const el=$("#dctx"); if(!el) return; let cap="", name="", sub="", icn="home";
-  const h2=document.querySelector("#app h2"); const ht=h2?hText(h2):"";
-  if(hh[0]==="p"&&D.P[hh[1]]){ const p=D.P[hh[1]], L=LEAGUE_OF[p.t]; cap="Scheda giocatore"; name=p.n; sub=[(TEAMS[p.t]||{}).n,L&&L.n].filter(Boolean).join(" · "); icn="user"; }
-  else if(hh[0]==="t"&&TEAMS[+hh[1]]){ const L=LEAGUE_OF[+hh[1]]; cap="Scheda squadra"; name=TEAMS[+hh[1]].n; sub=L?L.n:""; icn="shield"; }
-  else if(hh[0]==="m"){ cap="Partita"; name=ht; icn="ball"; }
-  else if(SECTION==="squadre"||SECTION==="giocatori"){ const v=(NAV_V[SECTION].find(x=>x[0]===NAVV)||[])[1]||ht; cap=SECTION==="squadre"?"Squadre":"Giocatori"; name=v; sub=lid?lgName(lid):""; icn=SECTION==="squadre"?"shield":"user"; }
-  else if(SECTION==="scommesse"){ cap="Scommesse"; name=ht||"Partite"; icn="ticket"; }
-  else if(SECTION==="fanta"){ cap="Fantacalcio"; name=ht; icn="ball"; }
-  else { cap="Calcio Stats"; name=ht||"Menu"; }
-  el.innerHTML=`${ico(icn,"dci")}<div><span class="seccap">${esc(cap)}</span><b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:""}</div>`; }
-function buildCtx(){ const box=$("#dtree"); if(!box) return;
-  const hh=location.hash.replace(/^#\/?/,"").split("/"); const cur=location.hash;
-  const lid=(SECTION==="squadre"||SECTION==="giocatori")?(+hh[1]&&(LBY[+hh[1]]||D.L.find(l=>l.id===+hh[1]))?+hh[1]:(hh[0]==="t"&&LEAGUE_OF[+hh[1]]?LEAGUE_OF[+hh[1]].id:hh[0]==="p"&&D.P[hh[1]]&&LEAGUE_OF[D.P[hh[1]].t]?LEAGUE_OF[D.P[hh[1]].t].id:D.L[0].id)):0;
-  dCtx(hh,lid); const G=[]; const seen=new Set(); const uniq=l=>{ const k=l.toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; };
-  // le sezioni sono già nel menu «Sezione»: qui solo i titoli della sezione aperta
-  const bars=[...document.querySelectorAll("#app .secbar")]; const main=bars[0];
-  if(main) [...main.querySelector("select").options].forEach(o=>uniq(o.textContent));
-  // 2. titoli dentro la sezione aperta (o la pagina)
-  const scope=main?document.querySelector(`#app .tpane.on[data-key="${main.dataset.key}"]`):document.getElementById("app"); let k=0;
-  if(scope){ const hs=[...scope.querySelectorAll("h2, .card > h3, .card > .fhead > h3")].filter((h,i)=>!(h.tagName==="H2"&&!main&&i===0)&&!h.classList.contains("ph2"));
-    const rows=[]; hs.forEach(h=>{ const t=hText(h); if(!t||t.length>60||!uniq(t)) return; if(!h.id) h.id="sez"+(k++); rows.push(dRow("hash",t,{click:`dGo('${h.id}')`})); });
-    if(SECTION==="fanta"&&(hh[1]||"prob")==="prob"){ rows.length=0; document.querySelectorAll("#app .card").forEach((c,i)=>{ const h=c.querySelectorAll("h3"); if(h.length>=2){ if(!c.id) c.id="fm"+i; rows.push(dRow("ball",hText(h[0])+" – "+hText(h[1]),{click:`dGo('${c.id}')`})); } }); }
-    G.push(dGroup(main?"In questa sezione":"In questa pagina",rows.slice(0,14))); }
-  // 3. strumenti della sezione
-  const T=(h,l,i,sub)=>uniq(l)?dRow(i,l,{href:h,on:h===cur,sub}):"";
-  if(SECTION==="scommesse"){ cap="Scommesse"; name=ht||"Partite"; icn="ticket"; }
-  else if(SECTION==="fanta"){ cap="Fantacalcio"; name=ht; icn="ball"; }
-  else { cap="Calcio Stats"; name=ht||"Menu"; }
-  el.innerHTML=`${ico(icn,"dci")}<div><span class="seccap">${esc(cap)}</span><b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:""}</div>`; }
-function buildCtx(){ const box=$("#dtree"); if(!box) return;
-  const hh=location.hash.replace(/^#\/?/,"").split("/"); const cur=location.hash;
-  const lid=(SECTION==="squadre"||SECTION==="giocatori")?(+hh[1]&&(LBY[+hh[1]]||D.L.find(l=>l.id===+hh[1]))?+hh[1]:(hh[0]==="t"&&LEAGUE_OF[+hh[1]]?LEAGUE_OF[+hh[1]].id:hh[0]==="p"&&D.P[hh[1]]&&LEAGUE_OF[D.P[hh[1]].t]?LEAGUE_OF[D.P[hh[1]].t].id:D.L[0].id)):0;
-  dCtx(hh,lid); const G=[]; const seen=new Set(); const uniq=l=>{ const k=l.toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; };
-  // le sezioni sono già nel menu «Sezione»: qui solo i titoli della sezione aperta
-  const bars=[...document.querySelectorAll("#app .secbar")]; const main=bars[0];
-  if(main) [...main.querySelector("select").options].forEach(o=>uniq(o.textContent));
-  // 2. titoli dentro la sezione aperta (o la pagina)
-  const scope=main?document.querySelector(`#app .tpane.on[data-key="${main.dataset.key}"]`):document.getElementById("app"); let k=0;
-  if(scope){ const hs=[...scope.querySelectorAll("h2, .card > h3, .card > .fhead > h3")].filter((h,i)=>!(h.tagName==="H2"&&!main&&i===0)&&!h.classList.contains("ph2"));
-    const rows=[]; hs.forEach(h=>{ const t=hText(h); if(!t||t.length>60||!uniq(t)) return; if(!h.id) h.id="sez"+(k++); rows.push(dRow("hash",t,{click:`dGo('${h.id}')`})); });
-    if(SECTION==="fanta"&&(hh[1]||"prob")==="prob"){ rows.length=0; document.querySelectorAll("#app .card").forEach((c,i)=>{ const h=c.querySelectorAll("h3"); if(h.length>=2){ if(!c.id) c.id="fm"+i; rows.push(dRow("ball",hText(h[0])+" – "+hText(h[1]),{click:`dGo('${c.id}')`})); } }); }
-    G.push(dGroup(main?"In questa sezione":"In questa pagina",rows.slice(0,14))); }
-  // 3. strumenti della sezione
-  const T=(h,l,i,sub)=>uniq(l)?dRow(i,l,{href:h,on:h===cur,sub}):"";
-  if(SECTION==="scommesse"){ G.push(dGroup("Scommesse",[T("#/schedina","Schedina","ticket",typeof SLIP!=="undefined"&&SLIP.sel.length?SLIP.sel.length+" selezioni":""),T("#/bet","Tutte le partite","list"),...Object.keys((typeof BD!=="undefined"&&BD&&BD.L)||{}).map(l=>T("#/bet/"+l,"Partite "+bLname(l),"ball"))]));
-    if(typeof BMK!=="undefined") G.push(dGroup("Mercato mostrato",BMK.map(([k,l])=>dRow("ticket",l,{on:BTS.mk===k,click:`drawer(false);BTS.mk='${k}';if(location.hash.startsWith('#/bet'))viewBets(BTS.lid);else location.hash='#/bet'`})))); }
-  else if(SECTION==="fanta"){
-    if(hh[1]==="stats"){ G.push(dGroup("Filtri rapidi",[["","Tutti i ruoli"],["p","Portieri"],["d","Difensori"],["c","Centrocampisti"],["a","Attaccanti"]].map(([r,l])=>dRow("filter",l,{click:`drawer(false);fsSet('role','${r}')`}))));
-      G.push(dGroup("Ordina per",[["fmv","Fantamedia"],["fin","Stima prossima giornata"],["bon","Bonus/malus"],["tr","Trend ultime 5"],["xg90","xG/90"],["pp","% titolarità"]].map(([kk,l])=>dRow("sort",l,{click:`drawer(false);FSS.dir=1;FSS.sort='${kk}';fsSet('sort','${kk}')`})))); } }
-  // 4. contesto: giornate, squadre della lega
-  if((hh[0]==="r"||hh[0]==="l")&&typeof MD!=="undefined"){ const rows=MD.F[lid]||[]; const rounds=[...new Set(rows.map(r=>r[1]))]; const lastP=[...rows].reverse().find(r=>r[7]===1), nxt=rows.find(r=>r[7]===0);
-    if(rounds.length) G.push(`<section class="dgrp"><div class="dsec">Giornate</div>${lastP?dRow("clock",`Ultima giocata (${lastP[1]}ª)`,{href:`#/r/${lid}/${lastP[1]}`}):""}${nxt?dRow("cal",`Prossima (${nxt[1]}ª)`,{href:`#/r/${lid}/${nxt[1]}`}):""}</section>`); }
-  if(hh[0]==="t"&&TEAMS[+hh[1]]){ const L=LEAGUE_OF[+hh[1]]; if(L) G.push(`<section class="dgrp"><div class="dsec">Squadre · ${esc(L.n)}</div><div class="dgrid wide">${L.t.map(t=>`<a href="#/t/${t.id}" class="${t.id===+hh[1]?"on":""}"><span class="sw" style="background:${t.col||"#888"}"></span>${esc(t.sn||t.n)}</a>`).join("")}</div></section>`); }
-  if(SECTION!=="scommesse"&&typeof SLIP!=="undefined"&&SLIP.sel.length) G.push(dGroup("Scommesse",[T("#/schedina","Schedina","ticket",SLIP.sel.length+" selezioni")]));
-  G.push(dGroup("Altro",[T("#/info","Info e fonti dei dati","info")]));
-  box.innerHTML=G.join("");
-}
 
 /* ---- menu a scelta multipla (foglio dal basso): per gli strumenti di confronto ---- */
 const MSX={};

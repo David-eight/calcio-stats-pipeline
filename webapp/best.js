@@ -70,9 +70,9 @@ function bsPool(){
 }
 function bsPct(arr,v,low){ if(v==null||arr.length<2) return null; let b=0,e=0; for(const a of arr){ if(a===v) e++; else if(low?a>v:a<v) b++; } return Math.round((b+0.5*(e-1))/(arr.length-1)*100); }
 function viewBest(){
-  if(BS.view==="cmp"&&typeof viewBestCmp==="function"){ const CL0=(typeof CURL!=="undefined"&&CURL&&LBY[CURL])?CURL:D.L[0].id; if(BS.cl!==CL0){ BS.cl=CL0; BS.leagues=new Set([CL0]); BS.teams=new Set(); BS.min=UEFA_IDS.has(CL0)?180:TOP5IDS.has(CL0)?900:450; } return viewBestCmp(); }
+  if(BS.view==="cmp"&&typeof viewBestCmp==="function"){ const CL0=(typeof CURL!=="undefined"&&CURL&&LBY[CURL])?CURL:D.L[0].id; if(BS.cl==null){ BS.cl=CL0; BS.leagues=new Set([CL0]); BS.teams=new Set(); BS.min=UEFA_IDS.has(CL0)?180:TOP5IDS.has(CL0)?900:450; } return viewBestCmp(); }
   const CL=(typeof CURL!=="undefined"&&CURL&&LBY[CURL])?CURL:D.L[0].id;
-  if(BS.cl!==CL){ BS.cl=CL; BS.leagues=new Set([CL]); BS.teams=new Set(); BS.min=UEFA_IDS.has(CL)?180:TOP5IDS.has(CL)?900:450; }
+  if(BS.cl==null){ BS.cl=CL; BS.leagues=new Set([CL]); BS.teams=new Set(); BS.min=UEFA_IDS.has(CL)?180:TOP5IDS.has(CL)?900:450; }
   const C=cat(), CM={}; C.forEach(c=>CM[c.k]=c);
   BS.stats=BS.stats.filter(s=>CM[s.k]);
   const groups=[...new Set(C.map(c=>c.g))];
@@ -118,7 +118,7 @@ function viewBest(){
   const lim=BS.lim||50;
   const rowH=(r,i)=>{ const sc=r.score==null?null:Math.round(r.score), on=BS.sel.has(r.id), t=TEAMS[r.p.t]||{};
     return `<div class="rrow${on?" on":""}"><button type="button" class="rsel" role="checkbox" aria-checked="${on}" aria-label="Seleziona ${esc(r.p.n)} per confrontare" onclick="bsSel('${r.id}')"><i></i></button><a class="rmain" href="#/p/${r.id}"><span class="rk">${i+1}</span><span class="rm"><b class="ell">${esc(r.p.n)}</b><small class="ell">${esc(t.sn||t.n||"")} · ${esc(GRP[r.p.g]||"")} · ${fmt(sv(r.p,"min"),"i")}′</small></span><span class="rsc"${sc==null?"":` style="--pc:var(--p${pctBand(sc)})"`}>${sc==null?"n.d.":sc}${r.cov<BS.stats.length?`<small>${r.cov}/${BS.stats.length}</small>`:""}</span></a>
-     <div class="rst">${BS.stats.map((s,j)=>{ const pc=r.pct[j]; return `<span class="rcell${BS.sort===s.k?" srt":""}" style="--pc:${pc==null?"var(--line2)":`var(--p${pctBand(pc)})`}" title="${esc(CM[s.k].l)}${pc==null?"":" · percentile "+pc}"><small class="ell">${esc(CM[s.k].l)}${s.w!==1?` ×${String(s.w).replace(".",",")}`:""}</small><b>${fmt(r.vals[j],CM[s.k].f)}</b><i style="width:${pc==null?0:Math.max(4,pc)}%"></i></span>`; }).join("")}</div></div>`; };
+     <div class="rst">${BS.stats.map((s,j)=>{ const pc=r.pct[j]; return `<span class="rcell${BS.sort===s.k?" srt":""}" style="--pc:${pc==null?"var(--line2)":`var(--p${pctBand(pc)})`}" title="${esc(CM[s.k].l)}${pc==null?"":" · percentile "+pc}"><small>${esc(CM[s.k].l.replace(/\s*\([^)]*\)/g,""))}${s.w!==1?` ×${String(s.w).replace(".",",")}`:""}</small><b>${fmt(r.vals[j],CM[s.k].f)}</b><i style="width:${pc==null?0:Math.max(4,pc)}%"></i></span>`; }).join("")}</div></div>`; };
   const step3=`<section class="card stp"><div class="stph"><i class="stn">3</i><div><h3>Classifica</h3><small>${rows.length} giocatori${PJ?` · valori proiettati in ${esc(lgName(PJ))}`:""}</small></div></div>
    <div class="stbody">${BS.stats.length?`<div class="rsort">${dsel("Ordina per","sort",sortLab,`<select aria-label="Ordina per" onchange="BS.sort=this.value;BS.dir=-1;BS.lim=50;viewBest()">${sortOpts.map(([k,l])=>`<option value="${esc(k)}" data-ic="sort" ${BS.sort===k?"selected":""}>${esc(l)}</option>`).join("")}</select>`)}<button type="button" class="rdir" onclick="BS.dir=-BS.dir;viewBest()" aria-label="Inverti ordine">${BS.dir<0?"↓":"↑"}</button></div>
     ${sel.length?`<div class="rbar"><span><b>${sel.length}</b> selezionat${sel.length===1?"o":"i"}</span>${sel.length===2?`<a class="xbtn pri" href="#/c/${sel[0]}/${sel[1]}">Confronta</a>`:""}${sel.length>=2?`<button type="button" class="xbtn" onclick="bsToCp()">Profili</button>`:""}<button type="button" class="xbtn" onclick="BS.sel.clear();viewBest()">Deseleziona</button></div>`:`<div class="small" style="margin:2px 0 6px">Tocca il cerchio a sinistra per selezionare 2 o più giocatori da confrontare.</div>`}
@@ -131,8 +131,6 @@ function viewBest(){
   BS.msg=null;
 }
 
-function bsAddL(id){ id=+id; if(!id) return; const go=()=>{ BS.leagues=BS.leagues||new Set(); BS.leagues.add(id); viewBest(); };
-  if(TOP5IDS.has(id)||XL[id]) return go(); xLoading(id); loadPack(id).then(()=>{ setScope(SCOPE); go(); },()=>xFail(id)); }
 function bsPj(v){ BS.pj=v?+v:null; if(!v) return viewBest(); xLoading(+v); pjEnsure(v).then(viewBest,()=>xFail(+v)); }
 
 /* Cerca migliori: campionati, ruoli e squadre con un menu a scelta multipla (predefinito: la competizione scelta in alto) */
@@ -191,4 +189,4 @@ function bsfBody(){ const cmp=BS.view==="cmp"; let h="";
 function bsfFoot(){ const n=bsfCount(); return `<div class="bff"><button type="button" class="bfr" onclick="bsfReset()" ${n?"":"disabled"}>${n?`Azzera filtri (${n})`:"Nessun filtro"}</button><button type="button" class="bfd" onclick="xsClose('bsf')">${BS.nPool==null?"Fatto":"Mostra "+BS.nPool}</button></div>`; }
 function bsfOpen(){ xsOpen("bsf",BS.view==="cmp"?"Pool di riferimento":"Filtri · Cerca migliori",bsfBody(),bsfFoot()); }
 function bsfSync(){ if(xsIs("bsf")) xsSet("bsf",null,bsfBody(),bsfFoot()); }
-function bsfReset(){ BS.leagues=new Set([BS.cl]); BS.teams=new Set(); BS.mr=""; BS.min=bsMinDef(); BS.rg={age:[null,null],h:[null,null],mv:[null,null]}; BS.filters=[]; BS.base="pool"; BS.pj=null; BS.mode="filtri"; if(BS.view==="cmp") BS.roles=new Set(); BS.lim=50; viewBest(); }
+function bsfReset(){ BS.cl=(typeof CURL!=="undefined"&&CURL&&LBY[CURL])?CURL:D.L[0].id; BS.leagues=new Set([BS.cl]); BS.teams=new Set(); BS.mr=""; BS.min=bsMinDef(); BS.rg={age:[null,null],h:[null,null],mv:[null,null]}; BS.filters=[]; BS.base="pool"; BS.pj=null; BS.mode="filtri"; if(BS.view==="cmp") BS.roles=new Set(); BS.lim=50; viewBest(); }

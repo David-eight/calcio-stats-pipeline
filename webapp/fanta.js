@@ -171,10 +171,6 @@ function fHung(C){ const n=C.length, m=C[0].length, INF=1e18, u=new Array(n+1).f
       for(let j=0;j<=m;j++){ if(used[j]){ u[p[j]]+=d; v[j]-=d; } else minv[j]-=d; } j0=j1; } while(p[j0]!==0);
     do{ const j1=way[j0]; p[j0]=p[j1]; j0=j1; } while(j0); }
   const a=new Array(n).fill(-1); for(let j=1;j<=m;j++) if(p[j]) a[p[j]-1]=j-1; return a; }
-function fSugReason(p){ const r=[], s=p.st||{}, j=p.pj;
-  if(s.lab==="infortunato"||s.lab==="squalificato") r.push(s.lab); else if(s.ps!=null) r.push(`${s.lab==="ballottaggio"?"ballottaggio":"titolare"} ${Math.round((s.ps||0)*100)}%`);
-  if(j){ if(j.O>=1.06) r.push("avversario debole"); else if(j.O<=0.94) r.push("avversario forte"); if(j.h>0) r.push("in casa"); if(j.f>=0.1) r.push("in forma"); else if(j.f<=-0.1) r.push("forma in calo"); }
-  if(p.rig) r.push(`rigorista${p.rig>1?" ("+p.rig+"°)":""}`); if(p.st&&p.st.diff) r.push("diffidato"); return r.join(", "); }
 /* Probabili formazioni */
 function fProb(hdr,mid){
   const by={}; Object.entries(FA.PJ).forEach(([fid,p])=>{ (by[p.t]=by[p.t]||[]).push([fid,p]); });
@@ -262,13 +258,15 @@ function fStats(hdr,keep){
   const col=C.find(c=>c[0]===FSS.sort)||C[0];
   rows.sort((a,b)=>{ const x=col[2](a[1]), y=col[2](b[1]); if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1; return FSS.dir*(x-y); });
   const fmt=(c,p)=>{ const v=c[2](p); return v==null?"n.d.":c[3](v,p); };
-  const th=c=>`<th class="click" onclick="fsSet('sort','${c[0]}')" data-tip="${esc(c[4])}" style="${FSS.sort===c[0]?"color:var(--acc)":""}">${c[1]}${FSS.sort===c[0]?(FSS.dir<0?" ↓":" ↑"):""}</th>`;
-  const sel=(k,opts,cur)=>`<select onchange="fsSet('${k}',this.value)">${opts.map(([v,l])=>`<option value="${v}" ${String(cur)===String(v)?"selected":""}>${esc(l)}</option>`).join("")}</select>`;
+  const prim=["fmv","pres","gol","ass"].filter(k=>k!==col[0]).slice(0,3); const short=c=>c[1].replace("Bonus/malus","Bon.");
+  const row=([f,p],i)=>{ const ok=p.fm&&D.P[p.fm]; const sv_=fmt(col,p);
+    const cells=C.map(c=>{ const lk=ok&&FLBK[c[0]]&&c[2](p)!=null; return `<span class="rcell${c[0]===col[0]?" srt":""}${lk?" lbcell":""}"${lk?` role="button" tabindex="0" data-lb="p|${p.fm}|${FLBK[c[0]]}"`:""} data-tip="${esc(c[4])}"><small class="ell">${esc(c[1])}</small><b>${fmt(c,p)}</b></span>`; }).join("");
+    return `<details class="rrow fsr"><summary class="rmain"><span class="rk">${i+1}</span><span class="rm"><b class="ell">${fRole(p.r)}${fMantraBadge(p)} ${esc(p.n)} ${fBadges(p)}</b><small class="ell">${esc(fT(p.t))} · ${prim.map(k=>{ const c=C.find(x=>x[0]===k); return short(c)+" "+fmt(c,p); }).join(" · ")}</small></span><span class="rsc"><small>${esc(short(col))}</small>${sv_}</span></summary>
+     <div class="rst">${cells}<span class="rcell wide"><small>Ultime 5 (fantavoto)</small><b>${fSpark(p)}</b></span>${ok?`<a class="xbtn fsl" href="#/p/${p.fm}">Scheda giocatore ›</a>`:""}</div></details>`; };
   $("#app").innerHTML=`${hdr}
   <div class="card"><div class="fctl">${fFiltBtn("stats")}${fSortRow("stats",C)}</div>
-  <div class="scroll"><table class="fstat"><tr><th>Giocatore</th>${C.map(th).join("")}<th data-tip="Fantavoti delle ultime 5 partite con voto">Ultime 5</th></tr>
-   ${rows.slice(0,400).map(([f,p])=>{ const ok=p.fm&&D.P[p.fm]; return `<tr${ok?' class="rowlink"':""}><td>${fRole(p.r)}${fMantraBadge(p)} ${ok?`<a href="#/p/${p.fm}"><b>${esc(p.n)}</b></a>`:`<b>${esc(p.n)}</b>`} ${fBadges(p)} <span class="small">${esc(fT(p.t))}</span></td>${C.map(c=>{ const lk=ok&&FLBK[c[0]]&&c[2](p)!=null; return `<td${lk?` class="lbcell" data-lb="p|${p.fm}|${FLBK[c[0]]}"`:""}${c[0]===FSS.sort?' style="color:var(--acc)"':""}>${fmt(c,p)}</td>`; }).join("")}<td>${fSpark(p)}</td></tr>`; }).join("")}</table></div>
-  <div class="small" style="margin-top:6px">${rows.length} giocatori${rows.length>400?" (mostrati i primi 400)":""} · tocca un'intestazione per ordinare (di nuovo per invertire) · tocca un nome per la scheda giocatore, un valore per la top 30 in quella statistica · fonti: voti, quotazioni, ruoli Mantra Fantacalcio.it; xG/xA e minuti FotMob · R = rigorista, CP = calci piazzati.</div></div>`;
+  <div class="rlist">${rows.slice(0,400).map(row).join("")||`<div class="small" style="padding:10px 2px">Nessun giocatore con questi filtri.</div>`}</div>
+  <div class="small" style="margin-top:6px">${rows.length} giocatori${rows.length>400?" (mostrati i primi 400)":""} · tocca un giocatore per tutte le statistiche, un valore per la top 30 in quella statistica · fonti: voti, quotazioni, ruoli Mantra Fantacalcio.it; xG/xA e minuti FotMob · R = rigorista, CP = calci piazzati.</div></div>`;
   fFiltSync(); if(keep) window.scrollTo(0,y0);
 }
 
@@ -420,7 +418,6 @@ function fRisk(p){ const s=p.st||{}, r=[];
   if(!p.st) r.push(["non nelle probabili formazioni",1]); if(!p.pj) r.push(["la sua squadra non gioca",3]); return r; }
 function fRiskLv(p){ return fRisk(p).reduce((a,x)=>Math.max(a,x[1]),0); }
 function fRiskIc(p){ const r=fRisk(p), lv=fRiskLv(p); return lv?`<span class="frk r${lv}" aria-label="${esc(r.map(x=>x[0]).join(", "))}">${lv>=3?"✕":"!"}</span>`:`<span class="frk r0"></span>`; }
-function fNext3(p){ const cs=(FA.CAL&&FA.CAL[p.t])||[], ix=p.r==="p"||p.r==="d"?7:6; return cs.slice(0,3).map(c=>[c,c[ix]]); }
 /* assegnazione dei titolari da rosa per un modulo (ungherese) */
 function fAssign(k,ids){ const mod=MODULI[k], BIG=1e6; if(!mod||ids.length<mod.s.length) return null;
   for(const strict of [true,false]){ const C=mod.s.map(slot=>ids.map(f=>{ const p=FA.PJ[f], e=fElig(p,slot,mod), v=fVal(p);

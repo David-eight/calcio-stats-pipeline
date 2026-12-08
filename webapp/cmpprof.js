@@ -19,13 +19,9 @@ function cpVal(p,k){ const v=sv(p,k); if(v==null) return null; if(!BS.cpAdj) ret
 function cpPct(arr,v,low,inPool){ if(v==null||arr.length<5) return null; let b=0,e=0; for(const a of arr){ if(a===v) e++; else if(low?a>v:a<v) b++; }
   if(inPool) return arr.length<2?null:Math.round((b+0.5*(e-1))/(arr.length-1)*100); return Math.round((b+0.5*e)/arr.length*100); }
 function cpSet(k,v){ if(k==='view'){ location.hash=v==='cmp'?'#/cp':'#/best'; return; } BS[k]=v; viewBest(); }
-function cpAdd(id){ if(!D.P[id]||BS.cp.includes(id)||BS.cp.length>=4) return; BS.cp.push(id); viewBest(); }
 function cpDel(i){ BS.cp.splice(i,1); viewBest(); }
-function cpSearch(q){ const box=document.getElementById("cppr"); if(!box) return; q=norm(q.trim()); if(q.length<2){ box.innerHTML=""; return; }
-  const r=Object.entries(D.P).filter(([id,p])=>p.v&&+id<1e8&&!BS.cp.includes(id)&&norm(p.n).includes(q)).sort((a,b)=>(sv(b[1],"min")||0)-(sv(a[1],"min")||0)).slice(0,12);
-  box.innerHTML=r.map(([id,p])=>`<button type="button" class="cpres" onclick="cpAdd('${id}')"><b class="ell">${esc(p.n)}</b><span class="small ell">${esc((TEAMS[p.t]||{}).sn||"")} · ${esc(lgName(cpLid(p)))} · ${esc(GRP[p.g]||"")} · ${fmt(sv(p,"min"),"i")}′</span></button>`).join("")||`<div class="small" style="padding:6px">Nessun giocatore nei campionati caricati: aggiungi un campionato qui sotto.</div>`; }
 function cpLoadL(id){ id=+id; if(!id) return; if(TOP5IDS.has(id)||XL[id]) return viewBest(); xLoading(id); loadPack(id).then(()=>{ setScope(SCOPE); viewBest(); },()=>xFail(id)); }
-function cpModeSel(){ return ""; } /* fase 2: Classifica / Confronta profili si scelgono dal menu Sezione di Analisi (#/best, #/cp) */
+ /* fase 2: Classifica / Confronta profili si scelgono dal menu Sezione di Analisi (#/best, #/cp) */
 function viewBestCmp(){
   const C=cat(), CM={}; C.forEach(c=>CM[c.k]=c);
   const m0=BS.mode; BS.mode="filtri"; const pool=bsPool(); BS.mode=m0;
@@ -56,7 +52,7 @@ function viewBestCmp(){
     const leg=`<div class="legend">${P.map(r=>`<span><i style="background:${r.c}"></i>${esc(short(r.p.n))}${r.in?"":" *"}</span>`).join("")}</div>`;
     const bars=keys.map((k,j)=>`<div class="cpstat"><div class="cpsl">${esc(CM[k].l)}${bsLow(k)?' <span class="muted small">(più basso è meglio)</span>':""}</div>${P.map(r=>{ const pc=r.pc[j]; return `<div class="cpbar"><span class="cpbn ell" style="color:${r.c}">${esc(short(r.p.n))}${r.in?"":" *"}</span><span class="cpbt"><i style="width:${pc==null?0:Math.max(2,pc)}%;background:${r.c}"></i></span><b>${pc==null?"n.d.":pc}</b></div>`; }).join("")}</div>`).join("");
     const out1=P.some(r=>!r.in)?`<div class="small" style="margin-top:6px"><b>*</b> fuori dal pool (non passa i filtri): percentile calcolato confrontando il suo valore con tutti i ${pool.length} giocatori del pool.</div>`:"";
-    const pctCard=`<div class="card" style="margin-top:12px"><h3>Percentili nel pool</h3><div class="ctl">${rsel}</div>${leg}${bars}${out1}<div class="small muted" style="margin-top:6px">0 = peggiore del pool, 100 = migliore${BS.cpAdj?" · valori corretti per forza campionato":""}. n.d. = dato mancante.</div></div>`;
+    const pctCard=`<div class="card" style="margin-top:12px"><h3>Percentili nel pool</h3><div class="cmpo">${rsel}</div>${leg}${bars}${out1}<div class="small muted" style="margin-top:6px">0 = peggiore del pool, 100 = migliore${BS.cpAdj?" · valori corretti per forza campionato":""}. n.d. = dato mancante.</div></div>`;
     /* scatter */
     const X=CM[BS.cpX]?BS.cpX:keys[0], Y=CM[BS.cpY]?BS.cpY:(keys[1]||keys[0]);
     const pts=pool.filter(([id])=>!BS.cp.includes(id)).map(([id,p])=>{ const x=cpVal(p,X), y=cpVal(p,Y); return x==null||y==null?null:{x,y,c:"#8b9ab0",o:.35,l:"",h:`#/p/${id}`,tip:`${p.n} (${(TEAMS[p.t]||{}).sn||""} · ${lgName(cpLid(p))}) · ${CM[X].l}: ${fmtT(x)} · ${CM[Y].l}: ${fmtT(y)}`}; }).filter(Boolean);

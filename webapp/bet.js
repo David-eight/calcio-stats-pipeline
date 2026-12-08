@@ -14,7 +14,6 @@ function bLeagueOpts(cur,withAll){ const has=id=>(BD&&BD.L[id])||(typeof xInfo==
   bGroups().forEach(([g,ids])=>{ const xs=ids.filter(has); xs.forEach(i=>used.add(i)); if(xs.length) h+=`<optgroup label="${esc(g)}">${xs.map(i=>`<option value="${i}" ${String(cur)===String(i)?"selected":""}>${esc(bLname(i))}</option>`).join("")}</optgroup>`; });
   const rest=Object.keys((BD&&BD.L)||{}).map(Number).filter(i=>!used.has(i)); if(rest.length) h+=`<optgroup label="Altre">${rest.map(i=>`<option value="${i}" ${String(cur)===String(i)?"selected":""}>${esc(bLname(i))}</option>`).join("")}</optgroup>`;
   return h; }
-function bLeagueSelect(cur,onch,withAll){ return `<label>Campionato<select onchange="${onch}">${bLeagueOpts(cur,withAll)}</select></label>`; }
 const BMK=[["x","1X2"],["dc","Doppia chance"],["ou25","Over/Under 2,5"],["gg","Goal / No goal"],["cs","Risultato esatto più probabile"],["cor","Corner totali (O/U 9,5)"],["card","Cartellini totali (O/U 4,5)"],["sp","Gol da palla inattiva"]];
 function bCells(u){ const od=u.odds||{}; const c=(lab,p,o,ev)=>`<span class="bc${ev!=null&&ev>=0.05?" val":""}"><small>${lab}</small><b>${bpc(p)}</b><i>${o!=null?"q "+q2(o):"eq "+fo(p)}</i></span>`;
   const ou=p=>(u.ou.find(x=>x[0]===2.5)||[0,null])[1];
@@ -29,7 +28,6 @@ function bCells(u){ const od=u.odds||{}; const c=(lab,p,o,ev)=>`<span class="bc$
    case "sp": return u.sp?c("casa",u.sp.p[0])+c("osp.",u.sp.p[1])+c("almeno 1",u.sp.p[2]):`<span class="nd">n.d.</span>`;
   } return ""; }
 const q1=x=>x==null?"n.d.":Number(x).toLocaleString("it-IT",{minimumFractionDigits:1,maximumFractionDigits:1});
-function bSet(k,v){ if(k==="lid"&&v!=="all"){ BTS.day=""; BTS.lid=String(v); BTS.rl=null; location.hash="#/bet/"+v; return; } BTS[k]=v; if(k==="lid"){ BTS.day=""; } viewBets(BTS.lid,true); }
 function bCornerLink(){ return `<a class="card cornl" href="https://david-eight.github.io/calcio-stats-data/corner/" target="_blank" rel="noopener"><span class="cornic">${typeof ico==="function"?ico("flag"):""}</span><span class="cornt"><b>Corner Premier League</b><small>Stime corner della prossima giornata · modello Laurens &amp; Pålsson</small></span><span class="cornar" aria-hidden="true">↗</span></a>`; }
 function bNote(){ return `<div class="card rg"><b>18+ · Gioca responsabilmente.</b> Sono probabilità stimate da un modello statistico, non garanzie: anche un pronostico al 70% fallisce 3 volte su 10. Nessuna quota mostrata qui è un invito a scommettere. Aiuto: Telefono Verde Nazionale per le problematiche del gioco d'azzardo 800 558 822 (ISS).</div>`; }
 function bOddsBanner(rows){ if(!BD) return ""; rows=rows||[]; const tot=rows.length;
@@ -41,7 +39,7 @@ function bOddsBanner(rows){ if(!BD) return ""; rows=rows||[]; const tot=rows.len
   return `<div class="card bwarn">Quote bookmaker <b>non disponibili</b> per queste partite. <b>The Odds API</b> viene interrogata ogni giorno solo per le competizioni con partite entro circa 36 ore (tetto di crediti giornaliero), quindi i turni più lontani arrivano a ridosso delle partite; la fonte gratuita <a href="https://www.football-data.co.uk/fixtures.csv" target="_blank" rel="noopener">football-data.co.uk</a> al momento copre ${s.fx_range?`solo le partite dal ${dateIt(s.fx_range[0])} al ${dateIt(s.fx_range[1])}`:"solo partite già giocate"}. Intanto mostriamo <b>solo le quote eque del modello</b> (1/probabilità). Nessuna quota è inventata.</div>`; }
 function viewBets(lid,keep){
   if(!BD){ $("#app").innerHTML=`<div class="card">Dati scommesse non disponibili (esegui pipeline/betting.py).</div>`; return; }
-  if(typeof CURL!=="undefined"&&CURL&&BTS.cl!==CURL){ BTS.cl=CURL; if(BD.L&&BD.L[CURL]) BTS.lid=String(CURL); } /* segue la competizione scelta in alto */
+  if(typeof CURL!=="undefined"&&CURL&&BTS.cl==null){ BTS.cl=CURL; if(BD.L&&BD.L[CURL]) BTS.lid=String(CURL); } /* all'ingresso parte dalla competizione scelta; poi il filtro cambia solo se lo modifica l'utente */
   if(lid!=null&&lid!=="") BTS.lid=String(lid);
   const U=Object.entries(BD.U).map(([id,u])=>({id,...u})).filter(u=>BTS.lid==="all"?scopeIds(SCOPE).includes(+u.lid):String(u.lid)===BTS.lid);
   const days=[...new Set(U.map(u=>new Date(u.t).toLocaleDateString("sv-SE",tz)))].sort();
@@ -265,16 +263,9 @@ function bfSync(){ const sec=bSecNow(); const nav=document.getElementById("leagu
   const t=nav.querySelector(".hubn span"); const c=BET_V.find(x=>x[0]===sec)||BET_V[0]; if(t) t.textContent=c[1];
   const s=nav.querySelector("select"); if(s) s.value=sec;
   hs.innerHTML=bfBtn(sec); if(typeof bnavUpdate==="function") bnavUpdate(); }
-function bfBody(){ const m=document.getElementById("bfsheet"); if(!m||!m.classList.contains("open")&&!m.dataset.keep) return; const sec=bSecNow(); const defs=bfDefs(sec); const n=bfActive(sec).length;
-  const c=BET_V.find(x=>x[0]===sec)||BET_V[0];
-  m.querySelector(".bfb").innerHTML=defs.map(d=>dsel(d[1],d[2],d[6],`<select aria-label="${esc(d[1])}" onchange="bfSet('${d[0]}',this.value)">${d[5]}</select>`,"full")).join("")+(sec==="met"?`<div class="small bfnote">Il backtest mostra un campionato alla volta; «Tutti» è la somma del gruppo.</div>`:"");
-  m.querySelector(".bfr").disabled=!n; m.querySelector(".bfr").textContent=n?`Azzera filtri (${n})`:"Nessun filtro attivo"; m.querySelector(".bft").textContent="Filtri · "+c[1]; }
-function bfOpen(){ if(!BD||!bfDefs(bSecNow()).length) return; let m=document.getElementById("bfsheet");
-  if(!m){ m=document.createElement("div"); m.id="bfsheet"; m.className="ssheet bfsheet"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.setAttribute("aria-label","Filtri"); m.tabIndex=-1;
-    m.innerHTML=`<div class="ssh"><i class="ssgrab"></i><div class="ssht"><b class="bft">Filtri</b><button type="button" class="burger" onclick="bfClose()" aria-label="Chiudi">&#10005;</button></div></div><div class="ssb bfb"></div><div class="bff"><button type="button" class="bfr" onclick="bfReset()">Azzera filtri</button><button type="button" class="bfd" onclick="bfClose()">Fatto</button></div>`;
-    document.body.appendChild(m); const k=document.createElement("div"); k.id="bfmask"; k.className="dmask bfmask"; k.onclick=()=>bfClose(); document.body.appendChild(k); }
-  m.dataset.keep="1"; bfBody(); document.body.classList.add("bfopen");
-  requestAnimationFrame(()=>{ m.classList.add("open"); document.getElementById("bfmask").classList.add("open"); });
-  ovPush("bf",()=>bfShut()); }
-function bfShut(){ ovForget("bf"); const m=document.getElementById("bfsheet"); if(m){ m.classList.remove("open"); delete m.dataset.keep; } const k=document.getElementById("bfmask"); if(k) k.classList.remove("open"); document.body.classList.remove("bfopen"); }
-function bfClose(){ if(ovIs("bf")) ovClose("bf"); else bfShut(); }
+function bfTitleTxt(){ const c=BET_V.find(x=>x[0]===bSecNow())||BET_V[0]; return "Filtri · "+c[1]; }
+function bfBodyHtml(){ const sec=bSecNow(); return bfDefs(sec).map(d=>dsel(d[1],d[2],d[6],`<select aria-label="${esc(d[1])}" onchange="bfSet('${d[0]}',this.value)">${d[5]}</select>`,"full")).join("")+(sec==="met"?`<div class="small bfnote">Il backtest mostra un campionato alla volta; «Tutti» è la somma del gruppo.</div>`:""); }
+function bfFootHtml(){ const n=bfActive(bSecNow()).length; return `<div class="bff"><button type="button" class="bfr" onclick="bfReset()" ${n?"":"disabled"}>${n?`Azzera filtri (${n})`:"Nessun filtro attivo"}</button><button type="button" class="bfd" onclick="bfClose()">Fatto</button></div>`; }
+function bfBody(){ if(xsIs("bf")) xsSet("bf",bfTitleTxt(),bfBodyHtml(),bfFootHtml()); }
+function bfOpen(){ if(!BD||!bfDefs(bSecNow()).length) return; xsOpen("bf",bfTitleTxt(),bfBodyHtml(),bfFootHtml()); }
+function bfClose(){ xsClose("bf"); }

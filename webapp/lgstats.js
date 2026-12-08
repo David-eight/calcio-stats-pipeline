@@ -80,7 +80,7 @@ function ltsRender(lid){
       if(typeof xRoute==="function"&&xRoute(h)) return;
       const lid=+h[1]||(CURL||D.L[0].id);
       if(h[2]){ const kk=decodeURIComponent(h[2]); if(kk!==LTS.k){ LTS.k=kk; LTS.dir=null; } }
-      window.scrollTo(0,0); drawer(false);
+      window.scrollTo(0,0);
       return ltsRender(lid);
     }
     return orig.apply(this,arguments);

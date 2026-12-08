@@ -12,7 +12,6 @@ function xInfo(id){ return XI.leagues.find(l=>l.id===+id)||null; }
 function scopeOf(id){ id=+id; if(TOP5IDS.has(id)) return "top5"; const x=xInfo(id); return x?x.grp:null; }
 function scopeIds(s){ return s==="top5"?(TOPL||D.L).map(L=>L.id):XI.leagues.filter(l=>l.grp===s).map(l=>l.id); }
 function scopeName(s){ return (SCOPES.find(x=>x[0]===s)||[0,""])[1]; }
-function scopeLeagues(){ return scopeIds(SCOPE).map(id=>LBY[id]||xInfo(id)).filter(Boolean); }
 function lgName(id){ const L=LBY[id]||xInfo(id); return L?L.n:"Lega "+id; }
 function lgSeason(L){ return (L&&L.season)||D.meta.stagione; }
 /* chiamata da init(): i Top 5 sono la base, i pacchetti già caricati vengono reinseriti (es. dopo l'aggiornamento remoto dei dati) */
@@ -25,9 +24,6 @@ let XPM=null, XMM=null;
 function xIdxMaps(){ if(XPM) return; XPM={}; XMM={}; for(const l in (XI.pl||{})) XI.pl[l].forEach(i=>XPM[i]=+l); for(const l in (XI.ml||{})) XI.ml[l].forEach(i=>XMM[i]=+l); }
 function xPlg(pid){ const n=+pid; if(n>=1e8){ const l=Math.floor(n/1e7); if(UEFA_IDS.has(l)) return l; } xIdxMaps(); if(XPM[n]) return XPM[n]; const m=xMap(); return (m.p&&m.p[pid])||null; }
 function xMlg(mid){ xIdxMaps(); if(XMM[+mid]) return XMM[+mid]; const m=xMap(); return (m.m&&m.m[mid])||null; }
-function xSaveMap(id,pk){ if(UEFA_IDS.has(id)) return; try{ const m=xMap(); m.p=m.p||{}; m.m=m.m||{};
-  Object.keys(m.p).forEach(k=>{ if(m.p[k]===id) delete m.p[k]; }); Object.keys(pk.P).forEach(k=>m.p[k]=id); pk.F.forEach(r=>m.m[r[0]]=id);
-  localStorage.setItem("cs_xmap",JSON.stringify(m)); }catch(e){} }
 function loadPack(id){ id=+id; if(XL[id]) return Promise.resolve(XL[id]); if(XWAIT[id]) return XWAIT[id].p;
   let res,rej; const p=new Promise((a,b)=>{res=a;rej=b;}); XWAIT[id]={p,res,rej};
   const v=String(XI.agg||"").replace(/\D/g,"");
@@ -51,7 +47,7 @@ function xFail(id){ const x=xInfo(id); $("#app").innerHTML=`<div class="card bwa
 function xRoute(h){
   const v=h[0], a=h[1]; let lid=null;
   const tl=x=>LEAGUE_OF[x]?LEAGUE_OF[x].id:(XI.tl[x]||null);
-  if(["l","r","gioc","bet","ts"].includes(v)&&+a) lid=+a;
+  if(["l","r","gioc","bet","ts","pan"].includes(v)&&+a) lid=+a;
   else if(v==="t"&&+a) lid=tl(+a);
   else if(v==="tc"){ const ids=[+a,+h[2]].filter(Boolean); const need=ids.map(tl).filter(l=>l&&!TOP5IDS.has(l)&&!XL[l]);
     if(need.length){ xLoading(need[0]); Promise.all(need.map(loadPack)).then(route,()=>xFail(need[0])); return true; } if(ids.length) lid=tl(ids[0]); }
@@ -64,9 +60,6 @@ function xRoute(h){
   if(!TOP5IDS.has(lid)&&!XL[lid]){ if(!xInfo(lid)) return false; xLoading(lid); loadPack(lid).then(()=>route(),()=>xFail(lid)); return true; }
   setScope(scopeOf(lid)); return false;
 }
-function scopeSel(){ const has=s=>s==="top5"||scopeIds(s).length;
-  return `<label class="scsel"><span class="sr">Competizioni</span><select aria-label="Competizioni" onchange="goScope(this.value)">${SCOPES.filter(([s])=>has(s)).map(([s,l])=>`<option value="${s}" ${s===SCOPE?"selected":""}>${esc(l)}</option>`).join("")}</select></label>`; }
-function goScope(s){ const id=scopeIds(s)[0]; if(!id) return; location.hash=NAVV==="gioc"?`#/gioc/${id}`:NAVV==="r"?`#/r/${id}`:NAVV==="ts"?`#/ts/${id}`:`#/l/${id}`; }
 
 /* ---------- vista competizione: classifica / gironi / tabellone ---------- */
 const KO_N={playoff:"Spareggi",final:"Finale"};
@@ -93,7 +86,8 @@ function xLeagueTabs(L){
   if(L.tg&&L.tg.length) tabs.push(["gir","Gironi",groupTables(L)]);
   if(L.ko&&L.ko.length) tabs.push(["ko","Tabellone",koBracket(L)]);
   tabs.push(["cov","Copertura",xCoverage(L)]);
-  return segTabs("lg"+L.id,tabs,null); }
+  /* un solo menu «Sezione» (quello in alto): classifica, gironi, tabellone e copertura sono impilati */
+  return tabs.map(t=>t[2]).join(""); }
 function xCoverage(L){ const c=L.cov||{}; const x=xInfo(L.id)||{}; const cf=(XI.coef||{})[L.id];
   return `<div class="card"><h3>Dati disponibili</h3><div class="facts">${[["Squadre",c.squadre],["Giocatori",c.giocatori],["Con minuti",c.con_minuti],["Con scheda giocatore",c.con_scheda],["Partite giocate",c.partite_giocate],["Con statistiche partita",c.con_dettaglio],["Quote bookmaker",x.odds?"sì (football-data.co.uk)":"no · solo modello"],["Aggiornato",L.agg]].map(f=>`<div><span>${f[0]}</span><b>${f[1]==null?ND:esc(f[1])}</b></div>`).join("")}</div>
    <div class="small" style="margin-top:8px">Statistiche di squadra e dei giocatori aggregate dalle singole partite FotMob (minuti, xG, passaggi, duelli…); dati anagrafici e storico dalle schede giocatore, aggiornate a rotazione circa una volta a settimana. Dove FotMob non fornisce un dato si mostra n.d.</div>
@@ -128,7 +122,6 @@ function pjFactor(k,from,to){ const kk=pjKey(k); if(!kk||!(XI.coef||{})[from]||!
 function pjTargets(){ return [...(TOPL||[]).map(L=>[L.id,L.n]),...XI.leagues.filter(l=>!UEFA_IDS.has(l.id)).map(l=>[l.id,l.n])].filter(([id])=>(XI.coef||{})[id]); }
 function pjSelect(cur,onch){ return `<label>Proietta in<select onchange="${onch}"><option value="">Nessuna proiezione</option><optgroup label="Top 5">${pjTargets().filter(x=>TOP5IDS.has(x[0])).map(([id,n])=>`<option value="${id}" ${+cur===id?"selected":""}>${esc(n)}</option>`).join("")}</optgroup><optgroup label="Altre leghe">${pjTargets().filter(x=>!TOP5IDS.has(x[0])).map(([id,n])=>`<option value="${id}" ${+cur===id?"selected":""}>${esc(n)}</option>`).join("")}</optgroup></select></label>`; }
 const PJMEAN={};
-function pjMean(to,g,k){ const key=to+g+k; if(key in PJMEAN) return PJMEAN[key]; if(!LBY[to]) return PJMEAN[key]=null; const a=pool(to,g).map(q=>sv(q,k)).filter(x=>x!=null); return PJMEAN[key]=a.length>=5?a.reduce((s,x)=>s+x,0)/a.length:null; }
 function impL(lid){ return (XI.imp||{})[lid]||((D.meta.imp||{}).L||{})[lid]||null; }
 /* WAR proiettato: valore offensivo × fattore (npxG, xA), difensivo × fattore (contrasti+intercetti; portieri invariato),
    meno il rimpiazzo del ruolo nel campionato di destinazione, × punti per gol del campionato di destinazione */
