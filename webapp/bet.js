@@ -9,11 +9,12 @@ const fo=p=>p==null||p<0.005?"—":(1/p).toLocaleString("it-IT",{minimumFraction
 const q2=x=>x==null?"—":Number(x).toLocaleString("it-IT",{minimumFractionDigits:2,maximumFractionDigits:2});
 const evc=e=>e==null?"":`<span class="evc ${e>=0.05?"v":e>=0?"z":"n"}" title="Valore atteso con la quota media: probabilità modello × quota − 1">${e>=0?"+":""}${(e*100).toLocaleString("it-IT",{maximumFractionDigits:1})}%</span>`;
 function bLname(lid){ const L=(typeof LBY!=="undefined"&&LBY[+lid])||D.L.find(l=>l.id===+lid)||(typeof xInfo==="function"&&xInfo(lid)); return L?L.n:(BD&&BD.L[lid]&&BD.L[lid].nm)||("Lega "+lid); }
-function bLeagueSelect(cur,onch,withAll){ const has=id=>(BD&&BD.L[id])||(typeof xInfo==="function"&&xInfo(id)); const used=new Set();
+function bLeagueOpts(cur,withAll){ const has=id=>(BD&&BD.L[id])||(typeof xInfo==="function"&&xInfo(id)); const used=new Set();
   let h=withAll?`<option value="all" ${cur==="all"?"selected":""}>Tutti · ${esc(scopeName(SCOPE))}</option>`:"";
   bGroups().forEach(([g,ids])=>{ const xs=ids.filter(has); xs.forEach(i=>used.add(i)); if(xs.length) h+=`<optgroup label="${esc(g)}">${xs.map(i=>`<option value="${i}" ${String(cur)===String(i)?"selected":""}>${esc(bLname(i))}</option>`).join("")}</optgroup>`; });
   const rest=Object.keys((BD&&BD.L)||{}).map(Number).filter(i=>!used.has(i)); if(rest.length) h+=`<optgroup label="Altre">${rest.map(i=>`<option value="${i}" ${String(cur)===String(i)?"selected":""}>${esc(bLname(i))}</option>`).join("")}</optgroup>`;
-  return `<label>Campionato<select onchange="${onch}">${h}</select></label>`; }
+  return h; }
+function bLeagueSelect(cur,onch,withAll){ return `<label>Campionato<select onchange="${onch}">${bLeagueOpts(cur,withAll)}</select></label>`; }
 const BMK=[["x","1X2"],["dc","Doppia chance"],["ou25","Over/Under 2,5"],["gg","Goal / No goal"],["cs","Risultato esatto più probabile"],["cor","Corner totali (O/U 9,5)"],["card","Cartellini totali (O/U 4,5)"],["sp","Gol da palla inattiva"]];
 function bCells(u){ const od=u.odds||{}; const c=(lab,p,o,ev)=>`<span class="bc${ev!=null&&ev>=0.05?" val":""}"><small>${lab}</small><b>${bpc(p)}</b><i>${o!=null?"q "+q2(o):"eq "+fo(p)}</i></span>`;
   const ou=p=>(u.ou.find(x=>x[0]===2.5)||[0,null])[1];
@@ -55,17 +56,14 @@ function viewBets(lid,keep){
     if(grouped&&dk!==lastD){ list+=`<div class="bday">${esc(dk)}</div>`; lastD=dk; }
     const side=id=>`<div class="mr-s">${crest(tName(id),(TEAMS[id]||{}).col,20,true)}<span class="ell">${esc(tName(id))}</span></div>`;
     list+=`<a class="mrow brow" href="#/m/${u.id}/pron"><div class="mr-t"><span>${d.toLocaleDateString("it-IT",{...tz,day:"2-digit",month:"2-digit"})}</span><span>${d.toLocaleTimeString("it-IT",{...tz,hour:"2-digit",minute:"2-digit"})}</span>${BTS.lid==="all"?`<span class="muted ell">${esc(bLname(u.lid).split(" ")[0])}</span>`:""}</div><div class="mr-teams">${side(u.h)}${side(u.a)}</div><div class="bcs">${bCells(u)}</div><span class="chev">›</span></a>`; });
-  const mkSel=`<label>Mercato<select onchange="bSet('mk',this.value)">${BMK.map(([k,l])=>`<option value="${k}" ${BTS.mk===k?"selected":""}>${l}</option>`).join("")}</select></label>`;
-  const so=[["t","Orario"],["ev","Valore (edge) · solo con quote"],["fav","Favorita più netta"],["bal","Partite più equilibrate"],["lam","Più gol attesi"],["o25","Prob. Over 2,5"],["gg","Prob. Goal"],["cor","Più corner attesi"],["card","Più cartellini attesi"]];
-  const soSel=`<label>Ordina<select onchange="bSet('sort',this.value)">${so.map(([k,l])=>`<option value="${k}" ${BTS.sort===k?"selected":""}>${l}</option>`).join("")}</select></label>`;
-  const dSel=`<label>Giorno<select onchange="bSet('day',this.value)"><option value="">Tutti i giorni</option>${days.map(d=>`<option value="${d}" ${BTS.day===d?"selected":""}>${new Date(d+"T12:00:00").toLocaleDateString("it-IT",{weekday:"short",day:"2-digit",month:"2-digit"})}</option>`).join("")}</select></label>`;
-  const pane1=`${bOddsBanner(rows)}${bCornerLink()}<div class="card"><div class="ctl">${bLeagueSelect(BTS.lid,"bSet('lid',this.value)",true)}${mkSel}${soSel}${dSel}</div>
-    <div class="small" style="margin:-4px 0 8px">Per ogni esito: probabilità del modello e quota equa (eq = 1/probabilità)${anyOdds?"; con «q» la quota media dei bookmaker, bordo verde = valore atteso ≥ +5%":""}. Tocca una partita per tutti i mercati.</div>
+  const pane1=`${bOddsBanner(rows)}${bCornerLink()}<div class="card">
+    <div class="small" style="margin:0 0 8px">Per ogni esito: probabilità del modello e quota equa (eq = 1/probabilità)${anyOdds?"; con «q» la quota media dei bookmaker, bordo verde = valore atteso ≥ +5%":""}. Tocca una partita per tutti i mercati.</div>
     <div class="mlist">${list||emptyBox("cal","Nessuna partita","Nei prossimi giorni non ci sono partite in programma.")}</div></div>${bNote()}`;
   if(BTS.lid!=="all"&&scopeOf(BTS.lid)!==SCOPE) BTS.lid="all";
   const rl=BTS.rl&&BD.L[BTS.rl]&&scopeOf(BTS.rl)===SCOPE?BTS.rl:(BTS.lid!=="all"?BTS.lid:String(D.L[0].id));
-  $("#app").innerHTML=pageHead({title:"Scommesse",sub:`Pronostici del modello · agg. ${new Date(BD.agg.replace(" ","T")+":00Z").toLocaleString("it-IT",{...tz,day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}`,crest:`<span class="crest round bico" aria-hidden="true">%</span>`})
-   +(typeof olStamp==="function"?`<div class="small olst">${olStamp()}</div>`:"")+segTabs("bet",[["list","Partite",pane1],["str","Forza squadre",bStrength(rl)],["met","Metodo e backtest",BTS.lid!=="all"&&BD.BTX&&BD.BTX[BTS.lid]?bMethod(BD.BTX[BTS.lid],BTS.lid):(SCOPE==="top5"?bMethod():bMethodX())+(typeof sCalCard==="function"?sCalCard():"")],["top","Top 50 probabili",bTop()]],SEGS.bet);
+  $("#app").innerHTML=(typeof olStamp==="function"?`<div class="small olst">${olStamp()}</div>`:"")+segTabs("bet",[["list","Partite",pane1],["str","Forza squadre",bStrength(rl)],["met","Metodo e backtest",BTS.lid!=="all"&&BD.BTX&&BD.BTX[BTS.lid]?bMethod(BD.BTX[BTS.lid],BTS.lid):(SCOPE==="top5"?bMethod():bMethodX())+(typeof sCalCard==="function"?sCalCard():"")],["top","Top 50 probabili",bTop()]],SEGS.bet);
+  const sb=document.querySelector('.secbar[data-key="bet"]'); if(sb) sb.remove();   /* fase 4: il menu Sezione è il titolo della pagina */
+  if(typeof bfSync==="function") bfSync();
   if(keep) window.scrollTo(0,0);
 }
 function bRat(lid){ const L=BD.L[lid]; return L?L.rat.map(r=>({t:r[0],att:r[1],def:r[2],net:r[1]!=null&&r[2]!=null?r[1]-r[2]:null,cor:r[3],cora:r[4],card:r[5],carda:r[6],sh:r[7],sha:r[8],fo:r[9],foa:r[10],sp:r[11],spa:r[12],n:r[13]})):[]; }
@@ -74,8 +72,7 @@ function bStrength(lid){ const R=bRat(lid); if(!R.length) return `<div class="ca
   const rank=(k,v)=>{ const a=R.map(r=>r[k]).filter(x=>x!=null).sort((x,y)=>x-y); if(v==null||a.length<3) return null; let p=a.filter(x=>x<v).length/(a.length-1); return low.has(k)?1-p:p; };
   const col=p=>p==null?"transparent":`color-mix(in srgb, var(--p${pctBand(Math.round(p*100))}) 52%, var(--s1))`;
   const s=BTS.rs; R.sort((a,b)=>(low.has(s)?1:-1)*((a[s]??99)-(b[s]??99)));
-  return `<div class="card"><div class="ctl">${bLeagueSelect(lid,"BTS.rl=this.value;viewBets(BTS.lid);segGo('bet','str',true)",false)}
-   <label>Ordina per<select onchange="BTS.rs=this.value;viewBets(BTS.lid);segGo('bet','str',true)">${keys.map(([k,l])=>`<option value="${k}" ${s===k?"selected":""}>${l}</option>`).join("")}</select></label></div>
+  return `<div class="card">
    <div class="small" style="margin:-4px 0 8px">Forze stimate congiuntamente (ogni partita pesa in base alla forza dell'avversario), campo neutro, contro una squadra media del campionato; le partite recenti pesano di più (emivita ${BD.par.half} giorni). Colore: verde = meglio della media, rosso = peggio.</div>
    <div class="scroll"><table class="btab"><tr><th>#</th><th>Squadra</th>${keys.map(([k,l,t])=>`<th title="${esc(t||l)}" class="${k===s?"on":""}">${l}</th>`).join("")}<th title="Partite usate">PG</th></tr>
    ${R.map((r,i)=>`<tr><td>${i+1}</td><td class="tn"><a href="#/t/${r.t}">${crest(tName(r.t),(TEAMS[r.t]||{}).col,18,true)}<span class="ell">${esc(tName(r.t))}</span></a></td>${keys.map(([k])=>`<td><span class="rk" style="background:${col(rank(k,r[k]))}">${q2(r[k])}</span></td>`).join("")}<td>${r.n}</td></tr>`).join("")}</table></div></div>`; }
@@ -214,9 +211,70 @@ function bTopNote(){ const C=bTopCalc(); const nLive=Object.values(C.cov).reduce
   const rq=k==="all"||k==="esito"||k==="over"||k==="under";
   return `Mercati: ${mk}. Esclusi gli esiti quasi scontati: probabilità oltre il ${Math.round(BT_PMAX*100)}% o quota reale sotto ${q2(BT_QMIN)}. ${per} <b>reale</b> = migliore quota bookmaker (The Odds API: solo 1X2 e Over/Under gol totali), con EV = probabilità × quota − 1; <b>equa</b> = quota equa del modello (1/probabilità), mostrata dove la quota reale manca${rq?"":" (per questo mercato non ci sono quote reali)"}. ${k==="cor"?"Corner: modello binomiale negativo sulle medie corner per squadra (FotMob); nel backtest batte la baseline ingenua. ":""}Cartellini e falli non sono inclusi: nel backtest il modello cartellini non batte la baseline ingenua. Quote reali oggi: ${nLive} partite su ${C.M.length}${lgLive.length?` (${lgLive.map(bLname).join(", ")})`:""}.`; }
 function bTop(){ if(!BD) return ""; const C=bTopCalc("all"); const lids=BT5.filter(l=>C.cov[l]);
-  const ksel=`<label class="t5sel">Tipo di giocata<select aria-label="Tipo di giocata" onchange="bTopK(this.value)">${BTK.map(([v,l,d])=>`<option value="${v}" data-ic="ticket" data-desc="${esc(d)}" ${BTOP.k===v?"selected":""}>${esc(l)}</option>`).join("")}</select></label>`;
-  const sel=`<label class="t5sel">Campionato<select aria-label="Campionato" onchange="bTopSet(this.value)"><option value="all" data-ic="trophy" ${BTOP.l==="all"?"selected":""}>Tutti i top 5</option>${lids.map(l=>`<option value="${l}" data-ic="trophy" data-desc="${C.cov[l].n} partite · quote reali ${C.cov[l].live}" ${BTOP.l===String(l)?"selected":""}>${esc(bLname(l))}</option>`).join("")}</select></label>`;
   return `<div class="card"><h3>Le 50 giocate più probabili</h3><div class="small" style="margin:2px 0 10px">Giocate singole ordinate per <b>probabilità di vincita</b> del modello, partite della prossima giornata di ogni campionato (escluse quelle già iniziate). Tocca <b>+</b> per aggiungere la giocata alla schedina (diventa ✓; tocca di nuovo per toglierla), la riga per aprire la partita.</div>
-   <div class="ctl">${ksel}${sel}</div><div class="small t5rd" id="btoprd">${bTopRdTxt()}</div><div class="t5l" id="btopl">${bTopList()}</div>
+   <div class="small t5rd" id="btoprd">${bTopRdTxt()}</div><div class="t5l" id="btopl">${bTopList()}</div>
    <div class="small bsrc" id="btopn" style="margin-top:10px">${bTopNote()}</div></div>
    <div class="card rg"><b>Stime del modello, non certezze.</b> Le probabilità vengono dal modello Poisson/Dixon-Coles (corner: binomiale negativa) e possono sbagliare: una giocata all'85% perde in media 3 volte su 20, e più giocate in multipla si moltiplicano. 18+ · Gioca responsabilmente · Telefono Verde 800 558 822.</div>`; }
+
+/* ===================== Fase 4 · Scommesse: titolo-selettore + un solo foglio «Filtri» ===================== */
+const BSO=[["t","Orario"],["ev","Valore (edge) · solo con quote"],["fav","Favorita più netta"],["bal","Partite più equilibrate"],["lam","Più gol attesi"],["o25","Prob. Over 2,5"],["gg","Prob. Goal"],["cor","Più corner attesi"],["card","Più cartellini attesi"]];
+const BSTR=[["net","Netto"],["att","Attacco"],["def","Difesa (meno è meglio)"],["cor","Corner a favore"],["cora","Corner concessi"],["card","Cartellini"],["sp","Piazzati"]];
+function bAggTxt(){ try{ return "agg. "+new Date(BD.agg.replace(" ","T")+":00Z").toLocaleString("it-IT",{...tz,day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } }
+function bDays(){ const U=Object.entries(BD.U).map(([id,u])=>u).filter(u=>BTS.lid==="all"?scopeIds(SCOPE).includes(+u.lid):String(u.lid)===BTS.lid);
+  return [...new Set(U.map(u=>new Date(u.t).toLocaleDateString("sv-SE",tz)))].sort(); }
+function bSecNow(){ const h=location.hash.replace(/^#\/?/,"").split("/"); if(h[0]==="schedina") return "slip"; const c=SEGS.bet||"list"; return BET_V.some(x=>x[0]===c)?c:"list"; }
+function bStrDef(){ return BTS.lid!=="all"&&BD.L[BTS.lid]?BTS.lid:String(D.L[0].id); }
+function bTopLids(){ const C=bTopCalc("all"); return {C,lids:BT5.filter(l=>C.cov[l])}; }
+/* definizioni dei filtri per sezione: [chiave, titolo, icona, valore, valore-predefinito, opzioni html, etichetta] */
+function bfDefs(sec){
+  const opt=(arr,cur)=>arr.map(([v,l,d])=>`<option value="${esc(v)}"${d?` data-desc="${esc(d)}"`:""} ${String(cur)===String(v)?"selected":""}>${esc(l)}</option>`).join("");
+  const lab=(arr,cur)=>(arr.find(x=>String(x[0])===String(cur))||arr[0])[1];
+  const lgLab=v=>v==="all"?`Tutti · ${scopeName(SCOPE)}`:bLname(v);
+  if(sec==="list"){ const days=bDays().map(d=>[d,new Date(d+"T12:00:00").toLocaleDateString("it-IT",{weekday:"short",day:"2-digit",month:"2-digit"})]), D0=[["","Tutti i giorni"],...days];
+    return [["lid","Campionato","trophy",BTS.lid,"all",bLeagueOpts(BTS.lid,true),lgLab(BTS.lid)],
+      ["mk","Mercato","ticket",BTS.mk,"x",opt(BMK,BTS.mk),lab(BMK,BTS.mk)],
+      ["day","Giorno","cal",BTS.day,"",opt(D0,BTS.day),lab(D0,BTS.day)],
+      ["sort","Ordina per","sort",BTS.sort,"t",opt(BSO,BTS.sort),lab(BSO,BTS.sort)]]; }
+  if(sec==="top"){ const {C,lids}=bTopLids(); const L0=[["all","Tutti i top 5"],...lids.map(l=>[String(l),bLname(l),`${C.cov[l].n} partite · quote reali ${C.cov[l].live}`])];
+    return [["tk","Tipo di giocata","ticket",BTOP.k,"all",opt(BTK,BTOP.k),lab(BTK,BTOP.k)],
+      ["tl","Campionato","trophy",BTOP.l,"all",opt(L0,BTOP.l),lab(L0,BTOP.l)]]; }
+  if(sec==="str"){ const rl=BTS.rl&&BD.L[BTS.rl]&&scopeOf(BTS.rl)===SCOPE?BTS.rl:bStrDef();
+    return [["rl","Campionato","trophy",rl,bStrDef(),bLeagueOpts(rl,false),bLname(rl)],["rs","Ordina per","sort",BTS.rs,"net",opt(BSTR,BTS.rs),lab(BSTR,BTS.rs)]]; }
+  if(sec==="met") return [["lid","Campionato","trophy",BTS.lid,"all",bLeagueOpts(BTS.lid,true),lgLab(BTS.lid)]];
+  return []; }
+function bfActive(sec){ return bfDefs(sec).filter(d=>String(d[3])!==String(d[4])); }
+function bfHash(){ const t=SEGS.bet||"list"; return "#/bet/"+(BTS.lid==="all"?"":BTS.lid)+"/"+t; }
+function bfSet(k,v){
+  if(k==="lid"){ BTS.lid=String(v); BTS.day=""; BTS.rl=null; try{ history.replaceState(history.state,"",bfHash()); }catch(e){} viewBets(null); }
+  else if(k==="mk"||k==="sort"||k==="day"){ BTS[k]=v; viewBets(null); }
+  else if(k==="rl"||k==="rs"){ BTS[k]=v; viewBets(null); }
+  else if(k==="tk"){ bTopK(v); }
+  else if(k==="tl"){ bTopSet(v); }
+  bfSync(); bfBody(); }
+function bfReset(){ const sec=bSecNow(); bfDefs(sec).forEach(d=>{ const k=d[0], v=d[4]; if(String(d[3])===String(v)) return;
+    if(k==="lid"){ BTS.lid="all"; BTS.day=""; BTS.rl=null; } else if(k==="mk"||k==="sort"||k==="day"||k==="rs") BTS[k]=v; else if(k==="rl") BTS.rl=null; else if(k==="tk") BTOP.k=v; else if(k==="tl") BTOP.l=v; });
+  try{ history.replaceState(history.state,"",bfHash()); }catch(e){}
+  if(sec==="top") bTopRe(); else viewBets(null);
+  bfSync(); bfBody(); }
+/* testata: titolo = sezione ▾ (apre il foglio Sezione) + pulsante unico «Filtri» */
+function bfTitle(cur){ const c=BET_V.find(x=>x[0]===cur)||BET_V[0]; return hubTitle(c[1],"Scommesse · "+(BD?bAggTxt():"pronostici del modello"),`<select aria-label="Sezione" onchange="betSec(this.value)">${BET_V.map(([k,l,ic,d])=>`<option value="${k}" data-ic="${ic}" data-desc="${esc(d||"")}" ${k===cur?"selected":""}>${esc(l)}</option>`).join("")}</select>`); }
+function bfBtn(sec){ const defs=BD?bfDefs(sec):[]; if(!defs.length) return "";
+  const act=defs.filter(d=>String(d[3])!==String(d[4])); const sum=act.length?act.map(d=>d[6]).join(" · "):"Nessun filtro";
+  return `<button type="button" class="bfbtn${act.length?" has":""}" onclick="bfOpen()" aria-haspopup="dialog">${ico("sliders","bfi")}<span class="bfw"><b>Filtri${act.length?` <i class="bfn">${act.length}</i>`:""}</b><small class="ell">${esc(sum)}</small></span><span class="secchev">▾</span></button>`; }
+function bfSync(){ const sec=bSecNow(); const nav=document.getElementById("leagues"), hs=document.getElementById("hubsec"); if(!nav||!hs||SECTION!=="scommesse"||!/^#\/?(bet|schedina)(\/|$)/.test(location.hash)) return;
+  const t=nav.querySelector(".hubn span"); const c=BET_V.find(x=>x[0]===sec)||BET_V[0]; if(t) t.textContent=c[1];
+  const s=nav.querySelector("select"); if(s) s.value=sec;
+  hs.innerHTML=bfBtn(sec); if(typeof bnavUpdate==="function") bnavUpdate(); }
+function bfBody(){ const m=document.getElementById("bfsheet"); if(!m||!m.classList.contains("open")&&!m.dataset.keep) return; const sec=bSecNow(); const defs=bfDefs(sec); const n=bfActive(sec).length;
+  const c=BET_V.find(x=>x[0]===sec)||BET_V[0];
+  m.querySelector(".bfb").innerHTML=defs.map(d=>dsel(d[1],d[2],d[6],`<select aria-label="${esc(d[1])}" onchange="bfSet('${d[0]}',this.value)">${d[5]}</select>`,"full")).join("")+(sec==="met"?`<div class="small bfnote">Il backtest mostra un campionato alla volta; «Tutti» è la somma del gruppo.</div>`:"");
+  m.querySelector(".bfr").disabled=!n; m.querySelector(".bfr").textContent=n?`Azzera filtri (${n})`:"Nessun filtro attivo"; m.querySelector(".bft").textContent="Filtri · "+c[1]; }
+function bfOpen(){ if(!BD||!bfDefs(bSecNow()).length) return; let m=document.getElementById("bfsheet");
+  if(!m){ m=document.createElement("div"); m.id="bfsheet"; m.className="ssheet bfsheet"; m.setAttribute("role","dialog"); m.setAttribute("aria-modal","true"); m.setAttribute("aria-label","Filtri"); m.tabIndex=-1;
+    m.innerHTML=`<div class="ssh"><i class="ssgrab"></i><div class="ssht"><b class="bft">Filtri</b><button type="button" class="burger" onclick="bfClose()" aria-label="Chiudi">&#10005;</button></div></div><div class="ssb bfb"></div><div class="bff"><button type="button" class="bfr" onclick="bfReset()">Azzera filtri</button><button type="button" class="bfd" onclick="bfClose()">Fatto</button></div>`;
+    document.body.appendChild(m); const k=document.createElement("div"); k.id="bfmask"; k.className="dmask bfmask"; k.onclick=()=>bfClose(); document.body.appendChild(k); }
+  m.dataset.keep="1"; bfBody(); document.body.classList.add("bfopen");
+  requestAnimationFrame(()=>{ m.classList.add("open"); document.getElementById("bfmask").classList.add("open"); });
+  ovPush("bf",()=>bfShut()); }
+function bfShut(){ ovForget("bf"); const m=document.getElementById("bfsheet"); if(m){ m.classList.remove("open"); delete m.dataset.keep; } const k=document.getElementById("bfmask"); if(k) k.classList.remove("open"); document.body.classList.remove("bfopen"); }
+function bfClose(){ if(ovIs("bf")) ovClose("bf"); else bfShut(); }

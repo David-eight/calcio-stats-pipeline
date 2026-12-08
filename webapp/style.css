@@ -690,7 +690,6 @@ header.top{min-height:52px}
 @media (max-width:760px){ #leagues.hubtop{padding:10px 12px 6px} #hubsec{padding:0 12px 8px} }
 #app>h2.hubdup{display:none}
 /* Scommesse: il menu Sezione della pagina è quello in alto */
-#app .secbar[data-key="bet"]{display:none}
 /* scheda squadra: selettore «Squadra ▾» nella riga di ritorno */
 #leagues.crbar .crsw{flex:none;min-height:36px;padding:4px 26px 4px 10px;margin-left:6px;background:var(--s2)}
 #leagues.crbar .crsw .secv{font-size:var(--f-bs);white-space:nowrap}
@@ -793,3 +792,23 @@ body.slb-on{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .c3hd-top{flex-wrap:wrap}
 .c3hd-f{display:flex;align-items:center;gap:6px;margin-top:8px}.c3hd-f .small{margin-right:2px}.c3hd-f .fpill span{display:inline}
 .c3hd-f:empty{display:none}
+
+/* ===== Fase 4 · Scommesse: pulsante «Filtri» + foglio unico ===== */
+.bfbtn{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:var(--row-h);padding:6px 30px 6px 12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-menu);color:var(--t1);font:inherit;text-align:left;cursor:pointer;min-width:0}
+.bfbtn .bfi{color:var(--acc);flex:none}
+.bfbtn .bfw{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.bfbtn .bfw b{font-size:var(--f-b);line-height:18px;font-weight:600;display:flex;align-items:center;gap:6px}
+.bfbtn .bfw small{font-size:var(--f-cap);line-height:14px;color:var(--t3);display:block}
+.bfbtn .secchev{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--t3)}
+.bfbtn.has{border-color:rgba(90,169,255,.55)}.bfbtn.has .bfw small{color:var(--t2)}
+.bfbtn:focus-visible{outline:none;border-color:var(--acc);box-shadow:0 0 0 2px rgba(90,169,255,.35)}
+.bfn{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-family:inherit;font-weight:600;font-size:var(--f-cap);line-height:20px;font-style:normal}
+.bfmask{z-index:65}.bfsheet{z-index:66}body.bfopen{overflow:hidden}
+.bfb{display:flex;flex-direction:column;gap:8px;padding:10px 12px 8px}
+.bfb .dsel{min-height:var(--row-h)}
+.bfnote{padding:2px 4px;color:var(--t3)}
+.bff{display:flex;gap:8px;padding:8px 12px 12px;border-top:1px solid var(--line)}
+.bff button{min-height:var(--row-h);border-radius:var(--r-menu);font-family:inherit;font-weight:600;font-size:var(--f-b);cursor:pointer;border:1px solid var(--line2);background:var(--s2);color:var(--t1)}
+.bff .bfr{flex:1 1 0;min-width:0;padding:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bff .bfr:disabled{opacity:.5;cursor:default}
+.bff .bfd{flex:0 0 38%;background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.bff button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
