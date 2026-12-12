@@ -184,3 +184,32 @@
 {"t": "2026-12-11T08:25:21+00:00", "path": "/sports/soccer_argentina_primera_division/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "440", "x-requests-used": "60", "x-requests-last": "0"}
 {"t": "2026-12-11T08:25:21+00:00", "path": "/sports/soccer_usa_mls/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "440", "x-requests-used": "60", "x-requests-last": "0"}
 {"t": "2026-12-11T08:31:52+00:00", "path": "/sports/soccer_epl/events", "status": 200, "cost_expected": 0, "markets": null, "regions": null, "x-requests-remaining": "440", "x-requests-used": "60", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_italy_serie_a/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "440", "x-requests-used": "60", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_italy_serie_a/odds", "status": 200, "cost_expected": 2, "x-requests-remaining": "438", "x-requests-used": "62", "x-requests-last": "2"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_epl/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "438", "x-requests-used": "62", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_epl/odds", "status": 200, "cost_expected": 2, "x-requests-remaining": "436", "x-requests-used": "64", "x-requests-last": "2"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_spain_la_liga/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "436", "x-requests-used": "64", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_spain_la_liga/odds", "status": 200, "cost_expected": 2, "x-requests-remaining": "434", "x-requests-used": "66", "x-requests-last": "2"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_germany_bundesliga/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "434", "x-requests-used": "66", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_germany_bundesliga/odds", "status": 200, "cost_expected": 2, "x-requests-remaining": "432", "x-requests-used": "68", "x-requests-last": "2"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_france_ligue_one/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "432", "x-requests-used": "68", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_france_ligue_one/odds", "status": 200, "cost_expected": 2, "x-requests-remaining": "430", "x-requests-used": "70", "x-requests-last": "2"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_uefa_champs_league/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "430", "x-requests-used": "70", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_uefa_europa_league/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "430", "x-requests-used": "70", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_uefa_europa_conference_league/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "430", "x-requests-used": "70", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_italy_serie_b/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "430", "x-requests-used": "70", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_italy_serie_b/odds", "status": 200, "cost_expected": 2, "x-requests-remaining": "428", "x-requests-used": "72", "x-requests-last": "2"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_portugal_primeira_liga/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "428", "x-requests-used": "72", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_portugal_primeira_liga/odds", "status": 200, "cost_expected": 2, "x-requests-remaining": "426", "x-requests-used": "74", "x-requests-last": "2"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_netherlands_eredivisie/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "426", "x-requests-used": "74", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_netherlands_eredivisie/odds", "status": 200, "cost_expected": 2, "x-requests-remaining": "424", "x-requests-used": "76", "x-requests-last": "2"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_turkey_super_league/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "424", "x-requests-used": "76", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_turkey_super_league/odds", "status": 200, "cost_expected": 2, "x-requests-remaining": "422", "x-requests-used": "78", "x-requests-last": "2"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_efl_champ/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "422", "x-requests-used": "78", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_efl_champ/odds", "status": 200, "cost_expected": 2, "x-requests-remaining": "420", "x-requests-used": "80", "x-requests-last": "2"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_spain_segunda_division/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "420", "x-requests-used": "80", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_germany_bundesliga2/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "420", "x-requests-used": "80", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_brazil_campeonato/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "420", "x-requests-used": "80", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_argentina_primera_division/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "420", "x-requests-used": "80", "x-requests-last": "0"}
+{"t": "2026-12-12T08:34:02+00:00", "path": "/sports/soccer_usa_mls/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "420", "x-requests-used": "80", "x-requests-last": "0"}
+{"t": "2026-12-12T08:39:53+00:00", "path": "/sports/soccer_epl/events", "status": 200, "cost_expected": 0, "markets": null, "regions": null, "x-requests-remaining": "420", "x-requests-used": "80", "x-requests-last": "0"}
