@@ -31,6 +31,7 @@ sed -i 's/android:icon="@drawable\/ic_launcher"/android:icon="@mipmap\/ic_launch
 # niente JSON se esiste anche .js (leggero)
 KF=/workspace/football-app/secrets/odds_api_key
 OKEY="${ODDS_API_KEY:-$([ -s $KF ] && cat $KF || true)}"; if [ -n "$OKEY" ] && grep -rqF -- "$OKEY" $A/app/src/main/assets; then echo "APK_FAILED: chiave Odds API negli asset"; exit 1; fi
+PKF=/workspace/football-app/secrets/oddspapi_api_key; PKEY="${ODDSPAPI_API_KEY:-$([ -s $PKF ] && tr -d '\r\n' < $PKF || true)}"; if [ -n "$PKEY" ] && grep -rqF -- "$PKEY" $A/app/src/main/assets; then echo "APK_FAILED: chiave OddsPapi negli asset"; exit 1; fi
 echo "sdk.dir=$ANDROID_HOME" > $A/local.properties
 cd $A && /workspace/gradle-8.9/bin/gradle --no-daemon -q assembleDebug
 mkdir -p /workspace/football-app/apk-release

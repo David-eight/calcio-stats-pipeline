@@ -46,6 +46,7 @@ jobs:
       TZ: Europe/Rome
       GH_TOKEN: ${{ github.token }}
       ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
       FA_PUSH_URL: git@github.com:David-eight/calcio-stats-data.git
       APK_CERT: f68a2344200ed1f882242433a2166fcff43baab4ad0580d33eaadaa4e1a50410   # SHA-256 del certificato debug del box (pubblico)
     steps:
@@ -119,6 +120,13 @@ jobs:
       - name: Controllo chiave assente (repo, Pages)
         if: always()
         run: |
+          if [ -n "$ODDSPAPI_API_KEY" ]; then
+            if grep -rqF -- "$ODDSPAPI_API_KEY" pipeline tools webapp corner android run_update.sh ci .github; then echo "::error::chiave OddsPapi nel sorgente"; exit 1; fi
+            for u in app_data.json bets.json odds_live.json corner/data/corners.js corner/data/corners.json corner/data/verify.js; do
+              if curl -s "https://david-eight.github.io/calcio-stats-data/$u?t=$(date +%s)" | grep -qF -- "$ODDSPAPI_API_KEY"; then echo "::error::chiave OddsPapi su Pages ($u)"; exit 1; fi
+            done
+            echo "chiave OddsPapi assente da sorgente e Pages"
+          fi
           [ -n "$ODDS_API_KEY" ] || exit 0
           if grep -rqF -- "$ODDS_API_KEY" pipeline tools webapp corner android run_update.sh ci .github; then echo "::error::chiave nel sorgente"; exit 1; fi
           for u in app_data.json bets.json odds_live.json data/odds_live.js corner/data/corners.js corner/data/verify.js; do

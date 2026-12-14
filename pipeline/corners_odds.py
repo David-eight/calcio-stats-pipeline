@@ -419,5 +419,19 @@ def main():
         print(note)
 
 
+def _oddspapi():
+    """Quote dei bookmaker italiani (OddsPapi): fetch con budget proprio, poi merge nel payload."""
+    try:
+        import corners_oddspapi as cop
+        cop.after_odds_api(force="--force" in sys.argv[1:])
+    except SystemExit:
+        raise
+    except Exception as ex:
+        print(f"oddspapi: errore {type(ex).__name__}: {str(ex)[:200]}")
+
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        _oddspapi()

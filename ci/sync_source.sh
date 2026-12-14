@@ -17,7 +17,8 @@ cp $SRC/gha/ci/*.sh $R/ci/ && cp $SRC/gha/workflows/*.yml $R/.github/workflows/ 
 rm -f $R/.github/workflows/probe.yml $R/probe.py
 # guardia: la chiave non deve mai entrare nel repo
 if [ -s $SRC/secrets/odds_api_key ] && grep -rqF --exclude-dir=.git -- "$(cat $SRC/secrets/odds_api_key)" $R; then echo "SYNC_FAILED: chiave Odds API nel sorgente"; exit 1; fi
-if [ -n "$(find $R -path $R/.git -prune -o \( -name '*.keystore' -o -name '*.jks' -o -name 'odds_api_key' -o -name 'id_*' \) -print)" ]; then echo "SYNC_FAILED: file sensibile nel sorgente"; exit 1; fi
+if [ -s $SRC/secrets/oddspapi_api_key ] && grep -rqF --exclude-dir=.git -- "$(tr -d '\r\n' < $SRC/secrets/oddspapi_api_key)" $R; then echo "SYNC_FAILED: chiave OddsPapi nel sorgente"; exit 1; fi
+if [ -n "$(find $R -path $R/.git -prune -o \( -name '*.keystore' -o -name '*.jks' -o -name 'odds_api_key' -o -name 'oddspapi_api_key' -o -name 'id_*' \) -print)" ]; then echo "SYNC_FAILED: file sensibile nel sorgente"; exit 1; fi
 cd $R && git add -A && git status --short | head -40
 if [ "$1" = "--push" ]; then
   git -c user.name="Calcio Stats bot" -c user.email="bot@localhost" commit -qm "${2:-sync sorgente dal box $(date '+%F %H:%M')}" || echo "niente da committare"

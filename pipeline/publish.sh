@@ -17,6 +17,7 @@ mkdir -p $P/corner/data $P/corner/icons && cp /workspace/football-app/corner/ind
 touch .nojekyll
 # la chiave The Odds API non deve mai uscire dalla box
 KF=/workspace/football-app/secrets/odds_api_key; OKEY="${ODDS_API_KEY:-$([ -s $KF ] && cat $KF || true)}"; if [ -n "$OKEY" ] && grep -rqF -- "$OKEY" $P; then echo "PUBLISH_FAILED: chiave Odds API trovata nei file da pubblicare"; rm -rf $P; exit 1; fi
+PKF=/workspace/football-app/secrets/oddspapi_api_key; PKEY="${ODDSPAPI_API_KEY:-$([ -s $PKF ] && tr -d '\r\n' < $PKF || true)}"; if [ -n "$PKEY" ] && grep -rqF -- "$PKEY" $P; then echo "PUBLISH_FAILED: chiave OddsPapi trovata nei file da pubblicare"; rm -rf $P; exit 1; fi
 git init -q -b main && git add -A && git -c user.name="Calcio Stats bot" -c user.email="bot@localhost" commit -qm "Dati aggiornati $(date '+%F %H:%M')"
 gh auth setup-git >/dev/null 2>&1
 git push -q -f ${FA_PUSH_URL:-https://github.com/$OWNER/$REPO.git} main || { echo "PUBLISH_FAILED: push"; exit 1; }

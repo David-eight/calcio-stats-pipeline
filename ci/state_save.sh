@@ -5,6 +5,8 @@ set -euo pipefail
 REPO=${GITHUB_REPOSITORY:-David-eight/calcio-stats-pipeline}; TAG=${1:-$(date +%Y%m%d-%H%M)}
 OKEY="${ODDS_API_KEY:-$([ -s secrets/odds_api_key ] && cat secrets/odds_api_key || true)}"
 if [ -n "$OKEY" ] && grep -rqF -- "$OKEY" data webapp/data corner/data; then echo "STATE_SAVE_FAILED: chiave Odds API nei dati"; exit 1; fi
+PKEY="${ODDSPAPI_API_KEY:-$([ -s secrets/oddspapi_api_key ] && tr -d '\r\n' < secrets/oddspapi_api_key || true)}"
+if [ -n "$PKEY" ] && grep -rqF -- "$PKEY" data webapp/data corner/data; then echo "STATE_SAVE_FAILED: chiave OddsPapi nei dati"; exit 1; fi
 # 1) critici
 W=$(mktemp -d); git worktree add -q -B state $W refs/remotes/origin/state 2>/dev/null || { git fetch -q origin state:refs/remotes/origin/state; git worktree add -q -B state $W refs/remotes/origin/state; }
 rm -rf $W/critical && mkdir -p $W/critical/data/corners

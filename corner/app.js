@@ -35,6 +35,8 @@ function oddsStatus(){
   const o=C.odds||{};
   const n=nWithRealOdds();
   const when=o.agg?aggRome(o.agg):null;
+  const it=o.it||{};
+  if((it.ok||0)>0){ const wi=it.at?aggRome(it.at):when; return {n, html:`Quote dei bookmaker italiani su <b>${it.ok}</b> di ${(C.matches||[]).length} partite (OddsPapi${(it.books||[]).length?`, ${(it.books||[]).length} bookmaker`:""})${wi?` · ${esc(wi)}`:""}. EV = probabilità × quota − 1, sulla quota migliore tra i bookmaker italiani.`}; }
   if(n>0) return {n, html:`Quote reali su <b>${n}</b> di ${(C.matches||[]).length} partite (The Odds API, EU)${when?` · ${esc(when)}`:""}. EV = probabilità × quota − 1, sulla quota migliore.`};
   if(o.note || o.ok===0) return {n:0, html:`Le quote corner sui bookmaker EU non risultano ancora pubblicate${when?` (controllo del ${esc(when)})`:""}. Le ricalcoliamo la mattina del primo giorno di giornata, quando le partite sono entro 36 ore.`};
   return {n:0, html:"Quote bookmaker non disponibili in app per questo turno."};
@@ -103,7 +105,7 @@ function slipPaint(){
   b.onclick=()=>slipOpen(true);
   const sh=$("#slsheet"); if(sh && !sh.hidden) slipOpen(true);
 }
-window.addEventListener("click", e=>{ if(e.target.id==="slmask") slipOpen(false); });
+window.addEventListener("click", e=>{ if(e.target.id==="slmask"){ const sh=$("#slsheet"); if(sh&&sh.dataset.kind==="it") itSheet(false); else slipOpen(false); } });
 
 function nav(p){ document.querySelectorAll(".bn a").forEach(a=>a.classList.toggle("on", a.dataset.p===p)); const g=document.getElementById("hset"); if(g) g.classList.toggle("on", p==="set"); }
 
@@ -144,9 +146,11 @@ function viewMatch(id){
     const ln=String(L.l).replace(".",",");
     const cell=(side,p,fair,odd,ev)=>{
       const real=odd>1;
+      const bk=side==="over"?L.bk_over:L.bk_under;
       const sub=real?`q ${q2(odd)}`:`eq ${q2(fair)}`;
+      const bks=real&&m.it&&bk?`<small class="bk">${esc(bk)}</small>`:"";
       const evs=real?`<span class="ev ${ev>=0?"up":"dn"}">EV ${evTxt(ev)}</span>`:`<small>${sub}</small>`;
-      return `<button type="button" class="${side=== (oOn?"over":uOn?"under":"") ?"on":""}" onclick='slipAdd(window._CM,"${side}",${L.l})'><b>${pc(p)}</b>${real?`<small>${sub}</small>${evs}`:evs}</button>`;
+      return `<button type="button" class="${side=== (oOn?"over":uOn?"under":"") ?"on":""}" onclick='slipAdd(window._CM,"${side}",${L.l})'><b>${pc(p)}</b>${real?`<small>${sub}</small>${bks}${evs}`:evs}</button>`;
     };
     return `<tr>
       <td>${ln}</td>
@@ -160,7 +164,8 @@ function viewMatch(id){
     <div class="small" style="margin-top:6px">Ripartizione con la quota di lega del 1° tempo (${pc(m.half.share1)}, ${m.half.n} partite FotMob di questa stagione).</div>`:"";
   const st=oddsStatus();
   const qNote=hasReal
-    ?`Tocca Over o Under per metterlo in schedina (una linea per partita). «q» è la quota migliore tra i bookmaker EU (The Odds API${m.odds&&m.odds.n?`, ${m.odds.n} book`:""}). EV = p×q − 1. Aggiornate ${esc(aggRome((m.odds&&m.odds.at)||(C.odds&&C.odds.agg)))}.`
+    ?(m.it?`Tocca Over o Under per metterlo in schedina (una linea per partita). «q» è la quota migliore tra i bookmaker italiani (OddsPapi, ${m.it.books.length} bookmaker${m.it.sisal?", Sisal incluso":""}), indicati sotto la quota. EV = p×q − 1. Aggiornate ${esc(aggRome(m.it.at))}.`
+      :`Tocca Over o Under per metterlo in schedina (una linea per partita). «q» è la quota migliore tra i bookmaker EU (The Odds API${m.odds&&m.odds.n?`, ${m.odds.n} book`:""}). EV = p×q − 1. Aggiornate ${esc(aggRome((m.odds&&m.odds.at)||(C.odds&&C.odds.agg)))}.`)
     :`Tocca Over o Under per metterlo in schedina (una linea per partita). «eq» è la quota equa del modello (1/probabilità): non è una quota bookmaker. ${st.html}`;
   const kHas=hasReal && (m.lines||[]).some(L=>L.l===10.5 && (L.odd_over>1||L.odd_under>1));
   $("#app").innerHTML=`<div class="crumbs"><a href="#/">‹ Calendario</a> · G${m.rd||C.round} · ${esc(w.short)} ${esc(w.hm)}</div>
@@ -180,6 +185,7 @@ function viewMatch(id){
       <div class="small" style="margin:-4px 0 8px">${qNote}</div>
       <table class="ltab"><thead><tr><th>Linea</th><th>Over</th><th>Under</th></tr></thead><tbody>${rows}</tbody></table>
     </div>
+    ${itCard(m)}
     <div class="card">
       <h3>Distribuzione</h3>
       <div class="small">Intervallo 80% più centrale: da ${m.range80?m.range80[0]:"n.d."} a ${m.range80?m.range80[1]:"n.d."} corner (barre chiare).</div>
@@ -232,6 +238,55 @@ function viewMatch(id){
   $("#kq").addEventListener("input",()=>{ $("#kq").dataset.touched="1"; upd(); });
   prefillK(); upd();
 }
+
+/* ---------- quote bookmaker italiani (OddsPapi) ---------- */
+const lnTxt = l => String(l).replace(".",",");
+function itLineKeys(m){ return Object.keys((m.it&&m.it.lines)||{}).sort((a,b)=>parseFloat(a)-parseFloat(b)); }
+function itDefaultLine(m){ const ks=itLineKeys(m); return ks.includes("9.5")?"9.5":(ks[0]||null); }
+function itTable(m, k){
+  const d=(m.it&&m.it.lines&&m.it.lines[k])||{};
+  const names=[];
+  for(const b of (m.it&&m.it.books)||[]) if(!names.includes(b)) names.push(b);
+  for(const side of ["over","under"]) for(const [b] of d[side]||[]) if(!names.includes(b)) names.push(b);
+  const get=(side,b)=>{ const x=(d[side]||[]).find(y=>y[0]===b); return x?x[1]:null; };
+  const best=side=>{ const v=(d[side]||[]).map(y=>y[1]); return v.length?Math.max(...v):null; };
+  const bo=best("over"), bu=best("under");
+  const rows=names.map(b=>{
+    const o=get("over",b), u=get("under",b);
+    if(o==null&&u==null) return "";
+    const cell=(v,bst)=>v==null?`<td class="na">—</td>`:`<td class="${bst!=null&&v>=bst?"best":""}">${q2(v)}</td>`;
+    return `<tr class="${b==="Sisal"?"sisal":""}"><td>${esc(b)}</td>${cell(o,bo)}${cell(u,bu)}</tr>`;
+  }).join("");
+  return `<table class="ltab ittab"><thead><tr><th>Bookmaker</th><th>Over ${lnTxt(k)}</th><th>Under ${lnTxt(k)}</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function itCard(m){
+  if(!m.it || !itLineKeys(m).length) return "";
+  const k=(window._ITLINE&&window._ITLINE.id===String(m.id)&&itLineKeys(m).includes(window._ITLINE.k))?window._ITLINE.k:itDefaultLine(m);
+  window._ITM=m;
+  return `<div class="card" id="itcard">
+    <h3>Bookmaker italiani</h3>
+    <div class="small" style="margin:-4px 0 10px">Quote Over/Under corner da OddsPapi, ${m.it.books.length} bookmaker${m.it.sisal?" (Sisal incluso)":""}. In verde la quota migliore. Aggiornate ${esc(aggRome(m.it.at))}.</div>
+    <button type="button" class="selbtn" onclick="itSheet(true)" aria-haspopup="dialog"><span>Linea <b>${lnTxt(k)}</b></span><span class="chev" aria-hidden="true">▾</span></button>
+    <div id="itbody">${itTable(m,k)}</div>
+  </div>`;
+}
+function itSheet(on){
+  const sh=$("#slsheet"), mk=$("#slmask"), m=window._ITM;
+  if(!on || !m){ sh.hidden=mk.hidden=true; sh.dataset.kind=""; return; }
+  const ks=itLineKeys(m);
+  const cur=(window._ITLINE&&window._ITLINE.id===String(m.id))?window._ITLINE.k:itDefaultLine(m);
+  sh.dataset.kind="it";
+  sh.innerHTML=`<div class="grab"></div><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Linea corner</h3><button onclick="itSheet(false)" aria-label="Chiudi" style="background:none;border:0;color:var(--text);font-size:20px;cursor:pointer">✕</button></div>
+    <div class="itopts">${ks.map(k=>`<button type="button" class="btn itopt ${k===cur?"on":""}" onclick="itPick('${k}')">Over / Under ${lnTxt(k)}${k===cur?" ✓":""}</button>`).join("")}</div>`;
+  sh.hidden=mk.hidden=false;
+}
+function itPick(k){
+  const m=window._ITM; if(!m) return;
+  window._ITLINE={id:String(m.id), k};
+  itSheet(false);
+  const card=$("#itcard"); if(card){ card.outerHTML=itCard(m); }
+}
+window.itSheet=itSheet; window.itPick=itPick;
 
 /* ---------- Ottimizza schedina ---------- */
 function candsFor(m, fairOk){
@@ -321,7 +376,7 @@ function viewOttimizza(){
     <p class="sub">Cerca combinazioni di una linea Over/Under per partita, nel turno, con la probabilità congiunta più alta la cui quota totale cade nell'intervallo. A parità, vince l'EV (p × quota − 1).</p>
     <div class="card">
       <div class="small" style="margin-bottom:10px">${st.html}</div>
-      ${canReal?`<div class="small" id="optmode" style="margin-bottom:10px">Uso le quote reali migliori (EU). Se una linea non è quotata viene esclusa.</div>`:
+      ${canReal?`<div class="small" id="optmode" style="margin-bottom:10px">Uso le quote reali migliori (${(C.odds&&C.odds.it&&C.odds.it.ok>0)?"bookmaker italiani, OddsPapi":"EU"}). Se una linea non è quotata viene esclusa.</div>`:
         `<div class="small" id="optmode" style="margin-bottom:10px">Modalità <b>quote eque</b> del modello (1/probabilità): non sono quote bookmaker. Con le quote eque la quota totale è esattamente 1 / probabilità congiunta e l'EV è 0 per costruzione. Serve a montare una schedina con una quota-obiettivo, non a cercare un vantaggio. Quando le quote reali saranno disponibili, la ricerca le userà in automatico.</div>`}
       <div class="optf">
         <label>N. partite
@@ -369,6 +424,8 @@ function viewMetodo(){
   const qPara = od.ok>0
     ? `<p><b>Quote reali:</b> The Odds API, mercato <code>alternate_totals_corners</code>, regione EU, endpoint per singolo evento. Costo: 1 credito × mercato restituito × regione (circa 10 a giornata da 10 partite). Aggiornamento una volta a giornata, la mattina del primo matchday, solo se le partite sono entro 36 ore. Ultimo controllo: ${esc(aggRome(od.agg))}, ${od.ok} partite con quote, ${od.n_books|| (od.books||[]).length} bookmaker.</p>`
     : `<p><b>Quote reali:</b> The Odds API, mercato <code>alternate_totals_corners</code>, regione EU, endpoint per singolo evento. Costo: 1 credito × mercato restituito × regione (circa 10 a giornata da 10 partite se il mercato c'è; le risposte vuote non consumano crediti). Aggiornamento una volta a giornata, la mattina del primo matchday, solo se le partite sono entro 36 ore. Controllo del ${esc(aggRome(od.agg))}: nessuna quota corner ancora pubblicata sui bookmaker EU (0 crediti spesi). Riproveremo in quella finestra.</p>`;
+  const itO=od.it||{};
+  const itPara=`<p><b>Bookmaker italiani:</b> OddsPapi (oddspapi.io), mercati Over/Under corner a fine partita. Una lettura per partita restituisce tutti i bookmaker italiani (Sisal, SNAI, Eurobet, GoldBet, Lottomatica, Planetwin365, Betflag, bet365, PokerStars, AdmiralBet, NetBet, 888sport, LeoVegas, QuiGioco…). Ogni partita viene letta quando mancano meno di circa 66 ore al calcio d'inizio (i mercati corner aprono 2-3 giorni prima) e aggiornata nelle 14 ore prima. Piano gratuito: 250 richieste al mese${itO.used_month!=null?`, usate finora ${itO.used_month}`:""}. Per ogni linea l'app mostra la quota migliore tra i bookmaker italiani e il nome del bookmaker; la scheda «Bookmaker italiani» confronta tutte le quote. Se mancano le quote italiane restano quelle EU di The Odds API.</p>`;
   $("#app").innerHTML=`<h2>Metodo</h2>
     <p class="sub">Ricalco dello studio Laurens &amp; Pålsson, Lund 2023, «Forecasting football corner odds».</p>
     <div class="card">
@@ -404,6 +461,7 @@ function viewMetodo(){
         <p><b>Tipo di partita:</b> dalle probabilità 1X2 del nostro modello gol (non da questo modello corner): «sbilanciata» se una tra 1 e 2 arriva almeno al 60%, «un po' sbilanciata» dal 50%, altrimenti «equilibrata».</p>
         <p><b>Affidabilità:</b> <i>bassa</i> se siamo entro la 5ª giornata o una squadra ha meno di 5 partite in stagione (le medie usano ancora i valori iniziali); <i>media</i> fino alla 10ª o se una squadra è stata promossa; <i>alta</i> altrimenti.</p>
         <p><b>1° / 2° tempo:</b> ${C.half&&C.half.n?`i corner per tempo ci sono nei dettagli FotMob (${C.half.n} partite di questa stagione, quota 1° tempo ${pc(C.half.share1)}). Applichiamo quella quota di lega al totale atteso; non è un modello per tempo a sé.`:"dati per tempo non disponibili."}</p>
+        ${itPara}
         ${qPara}
         <p><b>Ottimizza schedina:</b> cerca, tra le combinazioni di una linea per partita, quelle con probabilità congiunta più alta (prodotto, partite indipendenti) la cui quota totale è nell'intervallo scelto; a parità, EV più alto. Se le quote reali mancano, è disponibile solo la modalità quote eque (1/p), in cui EV = 0 per costruzione.</p>
         <p><b>Verifica:</b> ogni mattina, prima del calcio d'inizio, congeliamo un snapshot delle previsioni (totale atteso, attesi per squadra, P Over/Under, intervallo 80%, quote se ci sono) in un file append-only. Dopo la partita lo confrontiamo con i corner reali (football-data o FotMob). Lo «storico 2025/26» è il backtest tenuto fuori, etichettato come non live.</p>
