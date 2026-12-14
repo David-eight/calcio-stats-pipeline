@@ -143,6 +143,10 @@ def build_one(key, lid, log=print):
             permatch_rows.append((row, st))
         # squadre
         ts = j.get("teamstats") or {}
+        xh = num(ts["expected_goals"][0]) if isinstance(ts.get("expected_goals"), list) and len(ts["expected_goals"]) == 2 else None
+        xa_ = num(ts["expected_goals"][1]) if isinstance(ts.get("expected_goals"), list) and len(ts["expected_goals"]) == 2 else None
+        if xh is not None and xa_ is not None and j.get("home") and j.get("away"):
+            team_match[int(j["home"])]["__xga"] += xa_; team_match[int(j["away"])]["__xga"] += xh
         for side, tid in (("h", j.get("home")), ("a", j.get("away"))):
             if not tid: continue
             idx = 0 if side == "h" else 1
@@ -181,7 +185,7 @@ def build_one(key, lid, log=print):
             players[pid] = {"n": names.get(pid), "t": t[0][0] if t else None, "tn": None, "pos": pos.get(pid)}
 
     xg_lists_ok = lb_lists.get("expected_goals") is not None and len(lb_lists.get("expected_goals") or []) >= 0.3 * max(1, len(lb_lists.get("mins_played") or []))
-    xg_matches_ok = detail_ok and xg_cov >= 0.5
+    xg_matches_ok = detail_ok and xg_cov >= 0.25   # le righe giocatore con xG sono ~45% anche dove l'xG c'è (il resto sono presenze senza tiri)
     xg_ok = xg_lists_ok or xg_matches_ok
     if not xg_ok: gaps.append("xg")
 
@@ -281,6 +285,11 @@ def build_one(key, lid, log=print):
             if "expected_goals" in tm:
                 # xG per partita dalle statistiche di squadra (somma) come riserva
                 t["xgf_m"] = rnd(tm["expected_goals"], 2)
+                if "__xga" in tm: t["xga_m"] = rnd(tm["__xga"], 2)
+            # senza classifiche di stagione: xG/xGA di squadra dalle statistiche delle partite
+            if t.get("xg") is None and t.get("xgf_m") is not None: t["xg"] = t["xgf_m"]
+            if t.get("xga") is None and t.get("xga_m") is not None: t["xga"] = t["xga_m"]
+            if t.get("xgd") is None and t.get("xg") is not None and t.get("xga") is not None: t["xgd"] = rnd(t["xg"] - t["xga"], 2)
         if not xg_ok:
             for c in ("xg", "xga", "xgd", "xgf_m"): t[c] = None
         trows.append([t.get(c) for c in tcols])
