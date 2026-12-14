@@ -13,7 +13,7 @@ const TBD = [["P", "Portieri"], ["D", "Difesa"], ["C", "Centrocampo"], ["A", "At
 const TBDC = {P: "#a2afc1", D: "#5fd4c6", C: "#f2c46d", A: "#5aa9ff"};
 const TBLV = [["top", "Top", "Spendi molto: giocatori di prima fascia"], ["buono", "Buono", "Sopra la media"], ["medio", "Medio", "Spesa nella norma"], ["low", "Low cost", "Il minimo: scommesse e giocatori da pochi crediti"]];
 const TB_BASE = {P: 8, D: 17, C: 30, A: 45}, TB_LW = {top: 1.7, buono: 1.2, medio: 0.85, low: 0.4};
-const TB_DEF = {budget: 500, teams: 10, strat: "stelle", slots: null, lv: {P: "medio", D: "medio", C: "medio", A: "medio"}, pct: null, tab: "val", role: "", lab: "", sort: "marg", tdept: "A", show: 40, mbStar: null, mbN: 2, mbSort: "val", bon: null};
+const TB_DEF = {budget: 500, teams: 10, strat: "stelle", slots: null, lv: {P: "medio", D: "medio", C: "medio", A: "medio"}, pct: null, tab: "val", role: "", lab: "", sort: "marg", tdept: "A", show: 40, mbStar: null, mbN: 2, mbSort: "val", bon: null, mods: [], slotsCustom: false};
 let TBP = null;
 const TBS = JSON.parse(JSON.stringify(TB_DEF));
 try { const s = JSON.parse(localStorage.getItem("tb_opts") || "null"); if (s) Object.assign(TBS, s, {show: 40}); } catch (e) {}
@@ -26,8 +26,44 @@ function tbPctFromLv(lv) { const w = {}; let t = 0; TBD.forEach(([d]) => { w[d] 
 const tbN = (v, d) => v == null || isNaN(v) ? "n.d." : Number(v).toLocaleString("it-IT", {minimumFractionDigits: d || 0, maximumFractionDigits: d || 0});
 const tbSg = v => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(Math.round(v * 100)) + "%";
 function tbStarters(k) { const g = TBG[k], s = +TBS.slots[g[0]] || 0; if (!s) return 0; if (g[0] === "por") return 1;
+  if (tbMods().length) return Math.min(s, tbModDemand(tbMods()[0])[k]);
   const out = TBG.filter(x => x[0] !== "por").reduce((a, x) => a + (+TBS.slots[x[0]] || 0), 0); return out ? 10 * s / out : 0; }
+function tbWs(f) { return typeof tbW === "function" ? tbW(f) : ""; }
 function tbRoster() { return TBG.reduce((a, g) => a + (+TBS.slots[g[0]] || 0), 0); }
+
+
+/* ---- moduli Mantra (NB-27): dalla tabella ufficiale Fantacalcio.it già usata in «La mia squadra» (MODULI, fanta.js) ---- */
+function tbMod(n) { return typeof MODULI !== "undefined" ? MODULI["M " + n] || null : null; }
+function tbModList() { return typeof MODULI !== "undefined" ? Object.keys(MODULI).filter(k => MODULI[k].t === "Mantra").map(k => MODULI[k]) : []; }
+function tbMods() { return (TBS.mods || []).filter(tbMod); }
+const tbR2G = r => TBG.findIndex(g => g[2].includes(r));
+// titolari per gruppo Mantra nel modulo: una casella con più ruoli (es. W/A) vale metà per gruppo
+function tbModDemand(n) { const m = tbMod(n), d = TBG.map(() => 0); if (!m) return d;
+  m.s.forEach(sl => { const ks = [...new Set(sl[1].map(tbR2G).filter(k => k >= 0))]; ks.forEach(k => d[k] += 1 / ks.length); }); return d; }
+function tbModRoles(m) { const parts = []; let cur = null, buf = [];
+  m.s.forEach(sl => { const k = tbR2G(sl[1][0]), d = k >= 0 ? TBG[k][3] : "?"; if (d !== cur && buf.length) { parts.push(buf.join(" ")); buf = []; } cur = d; buf.push(sl[0]); });
+  if (buf.length) parts.push(buf.join(" ")); return parts.join(" · "); }
+// rosa per ruolo dal modulo principale + alternative: ogni XI coperto, poi riserve in proporzione (più peso ai ruoli comuni a tutti i moduli)
+function tbCalib() { const mods = tbMods(); if (!mods.length) return null;
+  const tot = Math.max(15, Math.min(35, tbRoster() || 25)), gk = Math.max(1, Math.min(5, +TBS.slots.por || 3)), out = tot - gk;
+  const D = mods.map(tbModDemand), K = TBG.length, pk = TBG.findIndex(g => g[0] === "por");
+  const R = TBG.map(() => 0), T = TBG.map(() => 0); let sw = 0; const W = [];
+  for (let k = 0; k < K; k++) { if (k === pk) { W[k] = 0; continue; } const v = D.map(d => d[k]), U = Math.max(...v), C = Math.min(...v);
+    W[k] = 0.4 * D[0][k] + 0.35 * C + 0.25 * U; sw += W[k]; R[k] = Math.ceil(U - 1e-9); }
+  for (let k = 0; k < K; k++) T[k] = sw ? out * W[k] / sw : 0;
+  let s = R.reduce((a, v) => a + v, 0), guard = 0;
+  while (s < out && guard++ < 200) { let b = -1, bv = -1e9; for (let k = 0; k < K; k++) if (W[k] > 0 && T[k] - R[k] > bv) { bv = T[k] - R[k]; b = k; } if (b < 0) break; R[b]++; s++; }
+  while (s > out && guard++ < 400) { let b = -1, bv = 1e9; for (let k = 0; k < K; k++) if (k !== pk && R[k] > Math.ceil(D[0][k] - 1e-9) && T[k] - R[k] < bv) { bv = T[k] - R[k]; b = k; } if (b < 0) break; R[b]--; s--; }
+  R[pk] = gk; return Object.fromEntries(TBG.map((g, k) => [g[0], R[k]])); }
+function tbRecalc() { const c = tbCalib(); if (!c) return; TBS.slots = c; TBS.slotsCustom = false; tbSave(); tbRe(); }
+function tbModLabel() { const m = tbMods(); return m.length ? m[0] + (m.length > 1 ? " + " + m.slice(1).join(", ") : "") : "Nessuno · rosa manuale"; }
+function tbModTog(n) { const m = tbMods(), i = m.indexOf(n); if (i >= 0) m.splice(i, 1); else if (m.length < 4) m.push(n); TBS.mods = m;
+  if (m.length) { TBS.slots = tbCalib(); TBS.slotsCustom = false; } tbSave(); tbRe(); }
+function tbModBody() { const sel = tbMods();
+  return '<div class="small tbhelp tbmodh">Il primo scelto è il <b>principale</b>, gli altri sono <b>alternative</b> (max 3). La rosa per ruolo si calcola da sola; puoi sempre ritoccarla a mano.</div><div class="xpres">' + tbModList().map(m => { const i = sel.indexOf(m.n);
+    return '<button type="button" class="ssr xpr tbmod' + (i >= 0 ? " on" : "") + '" onclick="tbModTog(\'' + m.n + '\')" aria-pressed="' + (i >= 0) + '"><span class="xpl"><b>' + esc(m.n) + (i === 0 ? ' <i class="tbl aff">Principale</i>' : i > 0 ? ' <i class="tbl gst">Alternativa</i>' : "") + '</b><small class="tbmodr">' + esc(tbModRoles(m)) + '</small></span><span class="tbck">' + (i >= 0 ? "✓" : "") + "</span></button>"; }).join("") +
+    '</div><div class="small tbhelp">Moduli e caselle dalla tabella ufficiale Mantra di Fantacalcio.it (due ruoli nella stessa casella = alternativi).</div>'; }
+function tbModOpen() { xsOpen("tbmod", "Modulo", tbModBody(), '<div class="bff"><button type="button" class="bfr" onclick="TBS.mods=[];TBS.slotsCustom=false;tbSave();tbRe()">Nessuno</button><button type="button" class="bfd" onclick="xsClose(\'tbmod\')">Fatto</button></div>'); }
 
 /* ---- preparazione: prezzo, punti sopra il rimpiazzo, prezzo equo, etichette ---- */
 function tbPrep() {
@@ -144,11 +180,17 @@ function tbOptimize(P, o) {
   res.chosen = chosen;
   return res;
 }
-function tbBestXI(picks) { // 1 Por, 3 Dif, 4 Cen, 3 Att (indicativo)
+function tbBestXI(picks) { // miglior 11: caselle del modulo principale (idoneità «ok»), altrimenti 1-3-4-3 per reparto
+  const m = tbMods().length ? tbMod(tbMods()[0]) : null;
+  if (m) { const used = new Set(); let t = 0, n = 0;
+    const el = sl => picks.filter(pk => !used.has(pk.x.fid) && fMantra(pk.x.p).some(r => sl[1].includes(r)));
+    const order = m.s.map((sl, i) => [sl, el(sl).length, i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]);
+    for (const [sl] of order) { const c = el(sl).sort((a, b) => b.x.S - a.x.S)[0]; if (c) { used.add(c.x.fid); t += c.x.S; n++; } }
+    return {t, n, mod: m.n}; }
   const by = {P: [], D: [], C: [], A: []}; picks.forEach(pk => by[pk.d].push(pk.x.S));
   const need = {P: 1, D: 3, C: 4, A: 3}; let t = 0, n = 0;
   for (const d in need) { const a = by[d].sort((x, y) => y - x).slice(0, need[d]); t += a.reduce((s, v) => s + v, 0); n += a.length; }
-  return {t, n}; }
+  return {t, n, mod: "1-3-4-3"}; }
 
 /* ---- vista ---- */
 function tbSet(k, v) { if (k === "budget" || k === "teams") TBS[k] = +v; else TBS[k] = v; if (k === "role" || k === "lab" || k === "sort") TBS.show = 40; tbSave(); tbRe(); }
@@ -161,15 +203,16 @@ function tbPct(d, delta) { const p = TBS.pct, nv = Math.max(0, Math.min(100, (p[
   for (const x of others.slice().sort((a, b) => p[b] - p[a])) { if (!diff) break; const nx = Math.max(0, p[x] + diff); diff -= nx - p[x]; p[x] = nx; }
   tbSave(); tbRe(); }
 function tbPctReset() { TBS.pct = tbPctFromLv(TBS.lv); tbSave(); tbRe(); }
-function tbRe() { if (location.hash.startsWith("#/fanta/build")) { const y = window.scrollY; tbView(); window.scrollTo(0, y); } if (xsIs("tbslots")) xsSet("tbslots", null, tbSlotsBody(), null); if (typeof tbRe2 === "function") tbRe2(); }
-function tbSlot(g, d) { TBS.slots[g] = Math.max(0, Math.min(12, (+TBS.slots[g] || 0) + d)); tbSave(); tbRe(); }
+function tbSlotsShort() { return "Dal modulo: " + TBG.filter(g => +TBS.slots[g[0]]).map(g => g[1].replace(" / ", "/") + " " + TBS.slots[g[0]]).join(" · "); }
+function tbRe() { if (location.hash.startsWith("#/fanta/build")) { const y = window.scrollY; tbView(); window.scrollTo(0, y); } if (xsIs("tbslots")) xsSet("tbslots", null, tbSlotsBody(), null); if (xsIs("tbmod")) xsSet("tbmod", null, tbModBody(), null); if (typeof tbRe2 === "function") tbRe2(); }
+function tbSlot(g, d) { TBS.slots[g] = Math.max(0, Math.min(12, (+TBS.slots[g] || 0) + d)); if (tbMods().length) TBS.slotsCustom = true; tbSave(); tbRe(); }
 function tbSlotsBody() { return '<div class="tbsl">' + TBG.map(g => '<div class="tbslr"><span class="tbsln"><b>' + esc(g[1]) + '</b><small>' + esc(TBD.find(d => d[0] === g[3])[1]) + '</small></span><div class="sostepw"><button type="button" onclick="tbSlot(\'' + g[0] + '\',-1)" aria-label="Meno ' + esc(g[1]) + '">−</button><input readonly value="' + (+TBS.slots[g[0]] || 0) + '" aria-label="' + esc(g[1]) + '"><button type="button" onclick="tbSlot(\'' + g[0] + '\',1)" aria-label="Più ' + esc(g[1]) + '">+</button></div></div>').join("") +
   '</div><div class="small tbhelp">Totale: <b>' + tbRoster() + ' giocatori</b>. Nel Mantra la rosa è libera (minimo 23 con 2 portieri): la proposta base è 25 con 3 portieri. Dd / Ds = terzini, B = braccetto, E = esterni, T = trequartisti, W = ali, A / Pc = attaccanti e punte.</div>'; }
-function tbSlotsOpen() { xsOpen("tbslots", "Rosa per ruolo Mantra", tbSlotsBody(), '<div class="bff"><button type="button" class="bfr" onclick="TBS.slots=Object.fromEntries(TBG.map(g=>[g[0],g[4]]));tbSave();tbRe()">Ripristina</button><button type="button" class="bfd" onclick="xsClose(\'tbslots\')">Fatto</button></div>'); }
+function tbSlotsOpen() { xsOpen("tbslots", "Rosa per ruolo Mantra", tbSlotsBody(), '<div class="bff"><button type="button" class="bfr" onclick="if(tbMods().length){tbRecalc()}else{TBS.slots=Object.fromEntries(TBG.map(g=>[g[0],g[4]]));tbSave();tbRe()}">' + (tbMods().length ? "Dal modulo" : "Ripristina") + '</button><button type="button" class="bfd" onclick="xsClose(\'tbslots\')">Fatto</button></div>'); }
 function tbOpt(list, cur) { return list.map(([v, l, d]) => '<option value="' + esc(String(v)) + '"' + (d ? ' data-desc="' + esc(d) + '"' : "") + (String(v) === String(cur) ? " selected" : "") + ">" + esc(l) + "</option>").join(""); }
 function tbLabel(x) { return x.lab === "affare" ? '<i class="tbl aff">Affare</i>' : x.lab === "sopra" ? '<i class="tbl sop">Sopravvalutato</i>' : '<i class="tbl gst">Prezzo giusto</i>'; }
 function tbRow(x) { const p = x.p;
-  return '<div class="tbr" role="button" tabindex="0" onclick="fPC(\'' + x.fid + '\',\'\')"><div class="tbn"><div class="tbn1">' + fMantraBadge(p) + '<b class="ell">' + esc(p.n) + '</b></div>' +
+  return '<div class="tbr ws" role="button" tabindex="0" onclick="fPC(\'' + x.fid + '\',\'\')">' + tbWs(x.fid) + '<div class="tbn"><div class="tbn1">' + fMantraBadge(p) + '<b class="ell">' + esc(p.n) + '</b></div>' +
     '<small class="ell">' + esc(fT(p.t)) + (p.rig ? " · rigorista n. " + p.rig : "") + '</small>' +
     '<small class="ell">FM attesa <b>' + tbN(x.fma, 2) + '</b> · Pres. ' + pc(x.pres) + '</small>' +
     '<small class="ell">Rischio ' + x.risk + ' · Fattore squadra <b class="' + (x.tf > 0.02 ? "pos" : x.tf < -0.02 ? "neg" : "") + '">' + tbSg(x.tf) + '</b></small></div>' +
@@ -202,7 +245,7 @@ function tbTiers(P) {
   const med = a => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
   const blk = (title, list, k, desc) => { if (!list.length) return ""; const sp = med(list.map(x => x.max)), lo = Math.min(...list.map(x => x.max)), hi = Math.max(...list.map(x => x.max));
     return '<div class="tbtier"><div class="sohd"><b>' + title + '</b><span>' + (sp != null ? "~" + sp + " cr · " + tbN(sp / B * 100, 1) + "%" : "") + '</span></div><div class="small tbtd">' + desc + " Spesa consigliata " + lo + "–" + hi + " cr.</div>" +
-      list.map(x => '<div class="tbtr" role="button" tabindex="0" onclick="fPC(\'' + x.fid + '\',\'\')"><span class="tbn1">' + fMantraBadge(x.p) + '<b class="ell">' + esc(x.p.n) + '</b></span><span class="tbtv"><small>FM ' + tbN(x.fma, 2) + "</small><b>" + x.max + " cr</b></span></div>").join("") + "</div>"; };
+      list.map(x => '<div class="tbtr ws" role="button" tabindex="0" onclick="fPC(\'' + x.fid + '\',\'\')">' + tbWs(x.fid) + '<span class="tbn1">' + fMantraBadge(x.p) + '<b class="ell">' + esc(x.p.n) + '</b></span><span class="tbtv"><small>FM ' + tbN(x.fma, 2) + "</small><b>" + x.max + " cr</b></span></div>").join("") + "</div>"; };
   const body = groups.map(([g, k]) => {
     const el = P.L.filter(x => x.gi.includes(k) && !tkT.has(x.fid)).sort((a, b) => b.parg[k] - a.parg[k]);
     const D = N * (+TBS.slots[g[0]] || 0);
@@ -219,7 +262,7 @@ const TBO = {key: "", res: null};
 function tbOptPane() { return '<div id="tbopt"><div class="card"><div class="small">Calcolo della rosa ottimale…</div></div></div>'; }
 function tbOptFill(P) { const el = document.getElementById("tbopt"); if (!el) return; el.innerHTML = tbOptView(P); }
 function tbOptView(P) {
-  const key = JSON.stringify([TBS.budget, TBS.teams, TBS.strat, TBS.slots, TBS.pct, TBS.bon, FA.TB.meta.agg]);
+  const key = JSON.stringify([TBS.budget, TBS.teams, TBS.strat, TBS.slots, TBS.pct, TBS.bon, TBS.mods, FA.TB.meta.agg]);
   if (TBO.key !== key) { TBO.res = tbOptimize(P); TBO.key = key; }
   const R = TBO.res; const B = P.B;
   const xi = tbBestXI(R.picks); const [g0, st] = typeof fGS === "function" ? fGS() : [66, 4];
@@ -229,11 +272,11 @@ function tbOptView(P) {
     '<div class="sotot tbtot"><div><small>Crediti usati</small><b>' + R.used + " / " + B + '</b></div><div><small>Miglior 11 a giornata</small><b>' + tbN(xi.t, 1) + '</b></div><div><small>Gol (' + g0 + "/" + st + ')</small><b>' + (goals != null ? goals : "n.d.") + "</b></div></div>" +
     '<div class="tbdeps">' + TBD.map(([d, l]) => { const o = R.dept[d] || {}; return '<div class="tbdep"><i style="background:' + TBDC[d] + '"></i><span class="ell">' + l + '</span><b>' + (o.cost || 0) + " / " + (o.Bd || 0) + " cr</b></div>"; }).join("") + "</div>" +
     (errs.length ? '<div class="small tbwarn">' + errs.map(esc).join("<br>") + "</div>" : "") +
-    '<div class="small tbhelp">Massimizza i punti di valore stagionali (sopra il rimpiazzo, riserve al 30%) con il budget di ogni reparto (knapsack esatto per crediti e slot Mantra). Prezzi = FVM riportato al budget: all’asta possono salire. Miglior 11 indicativo (1-3-4-3) = somma di FM attesa × presenze; i gol usano le tue soglie (' + g0 + ", poi ogni " + st + ").</div></div>";
+    '<div class="small tbhelp">Massimizza i punti di valore stagionali (sopra il rimpiazzo, riserve al 30%) con il budget di ogni reparto (knapsack esatto per crediti e slot Mantra). Prezzi = FVM riportato al budget: all’asta possono salire. Miglior 11 (' + esc(xi.mod) + ') = somma di FM attesa × presenze; i gol usano le tue soglie (' + g0 + ", poi ogni " + st + ").</div></div>";
   const body = TBD.map(([d, l]) => { const ps = R.picks.filter(pk => pk.d === d); if (!ps.length) return "";
     ps.sort((a, b) => a.g - b.g || b.x.price - a.x.price);
     return '<div class="card tbg"><h3>' + l + ' <span class="muted small">· ' + ps.reduce((a, pk) => a + pk.x.price, 0) + " cr</span></h3>" + ps.map(pk => { const x = pk.x;
-      return '<div class="tbslot"><div class="tbr" role="button" tabindex="0" onclick="fPC(\'' + x.fid + '\',\'\')"><div class="tbn"><div class="tbn1">' + (fMantra(x.p).length > 1 ? '<span class="tbgl">' + esc(TBG[pk.g][1]) + "</span>" : "") + fMantraBadge(x.p) + '<b class="ell">' + esc(x.p.n) + '</b></div><small class="ell">' + esc(fT(x.p.t)) + " · FM attesa " + tbN(x.fma, 2) + " · Rischio " + x.risk + '</small></div><div class="tbv"><b>' + x.price + ' cr</b><small>max ' + x.max + "</small></div></div>" +
+      return '<div class="tbslot"><div class="tbr ws" role="button" tabindex="0" onclick="fPC(\'' + x.fid + '\',\'\')">' + tbWs(x.fid) + '<div class="tbn"><div class="tbn1">' + (fMantra(x.p).length > 1 ? '<span class="tbgl">' + esc(TBG[pk.g][1]) + "</span>" : "") + fMantraBadge(x.p) + '<b class="ell">' + esc(x.p.n) + '</b></div><small class="ell">' + esc(fT(x.p.t)) + " · FM attesa " + tbN(x.fma, 2) + " · Rischio " + x.risk + '</small></div><div class="tbv"><b>' + x.price + ' cr</b><small>max ' + x.max + "</small></div></div>" +
         (pk.alt.length ? '<div class="small tbalt">Alternative: ' + pk.alt.map(y => esc(y.p.n) + " (" + y.price + " cr)").join(" · ") + "</div>" : "") + "</div>"; }).join("") + "</div>"; }).join("");
   return head + body;
 }
@@ -260,7 +303,9 @@ function tbView(hdr) {
     dsel("Budget", "ticket", TBS.budget + " crediti", '<select aria-label="Budget" onchange="tbSet(\'budget\',this.value)">' + tbOpt(budgets, TBS.budget) + "</select>", "full") +
     dsel("Lega", "users", TBS.teams + " partecipanti", '<select aria-label="Partecipanti" onchange="tbSet(\'teams\',this.value)">' + tbOpt(teams, TBS.teams) + "</select>", "full") + "</div>" +
     '<div class="sogrid tbtop2">' + dsel("Strategia", "target", (strats.find(s => s[0] === TBS.strat) || strats[0])[1], '<select aria-label="Strategia" onchange="tbSet(\'strat\',this.value)">' + tbOpt(strats, TBS.strat) + "</select>", "full") +
-    '<div class="dsel full" role="button" tabindex="0" onclick="tbSlotsOpen()">' + ico("grid", "dsi") + '<div class="secw"><span class="seccap">Rosa per ruolo Mantra</span><b class="secv">' + tbRoster() + " giocatori · " + (+TBS.slots.por || 0) + ' portieri</b></div><span class="secchev">▾</span></div>' +
+    '<div class="dsel full" role="button" tabindex="0" onclick="tbModOpen()">' + ico("layers", "dsi") + '<div class="secw"><span class="seccap">Modulo</span><b class="secv">' + esc(tbModLabel()) + '</b></div><span class="secchev">▾</span></div>' +
+    '<div class="dsel full" role="button" tabindex="0" onclick="tbSlotsOpen()">' + ico("grid", "dsi") + '<div class="secw"><span class="seccap">Rosa per ruolo Mantra</span><b class="secv">' + tbRoster() + " giocatori · " + (+TBS.slots.por || 0) + " portieri" + (tbMods().length && TBS.slotsCustom ? " · personalizzata" : "") + '</b></div><span class="secchev">▾</span></div>' +
+    (tbMods().length ? (TBS.slotsCustom ? '<div class="tbcust"><span class="small"><b>Personalizzata</b>: modificata a mano</span><button type="button" class="tblink" onclick="tbRecalc()">Ricalcola dal modulo</button></div>' : '<div class="small tbcust tbcok">' + esc(tbSlotsShort()) + "</div>") : "") +
     (typeof tbBonOpen === "function" ? '<div class="dsel full" role="button" tabindex="0" onclick="tbBonOpen()">' + ico("sliders", "dsi") + '<div class="secw"><span class="seccap">Bonus della lega</span><b class="secv">' + esc(tbBonLabel()) + '</b></div><span class="secchev">▾</span></div>' : "") + "</div></div>";
   const deps = '<div class="card"><h3>Reparti e budget</h3><div class="tbbar">' + TBD.map(([d]) => '<i style="width:' + (TBS.pct[d] || 0) + "%;background:" + TBDC[d] + '"></i>').join("") + "</div>" +
     TBD.map(([d, l]) => '<div class="tbdrow"><div class="tbdh"><span class="tbdn"><i style="background:' + TBDC[d] + '"></i><b>' + l + '</b></span><span class="tbdc"><b>' + Math.floor(B * (TBS.pct[d] || 0) / 100) + " cr</b></span></div>" +
@@ -270,6 +315,6 @@ function tbView(hdr) {
     '<button type="button" class="btn sobtn tbsec" onclick="tbPctReset()">Ricalcola dai livelli</button>' +
     '<div class="small tbhelp">Il livello di ogni reparto diventa una quota del budget (base: portieri 8%, difesa 17%, centrocampo 30%, attacco 45%). Puoi ritoccare le percentuali con − e +: gli altri reparti si adattano. Rosa ottimale e fasce seguono questa divisione. Attacco = W, A, Pc; centrocampo = E, M, C, T.</div></div>';
   app.innerHTML = hdr + set + deps + segTabs("tb", [["val", "Valore e prezzo", tbVal(P)], ["tier", "Fasce per ruolo", tbTiers(P)], ["opt", "Rosa ottimale", tbOptPane()],
-    typeof tbMB === "function" ? ["mb", "Moneyball · 1 contro molti", tbMB(P)] : null, typeof tbAsta === "function" ? ["asta", "Modalità asta", tbAsta(P)] : null], (typeof SEGS !== "undefined" && SEGS.tb) || TBS.tab) + tbMethod();
+    typeof tbMB === "function" ? ["mb", "Moneyball · 1 contro molti", tbMB(P)] : null, typeof tbAsta === "function" ? ["asta", "Modalità asta", tbAsta(P)] : null, typeof tbwView === "function" ? ["lista", "La mia lista", tbwView(P)] : null], (typeof SEGS !== "undefined" && SEGS.tb) || TBS.tab) + tbMethod();
   setTimeout(() => { tbOptFill(P); if (typeof tbLazy === "function") tbLazy(); }, 30);
 }

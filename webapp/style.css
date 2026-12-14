@@ -1085,3 +1085,28 @@ button.tbx{width:44px;height:44px;border-radius:10px;border:1px solid var(--line
 .tbpad{padding:4px 4px 10px}
 @media (max-width:340px){.tbbst{grid-template-columns:40px 40px minmax(0,1fr) 40px 40px;gap:5px}.tbabig b{font-size:19px}button.tbab{font-size:13px}}
 
+
+/* Costruisci rosa: modulo + La mia lista (NB-27) */
+.tbmod .xpl b{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tbmodr{white-space:normal!important;line-height:15px!important}
+.tbmodh{margin:0 4px 8px}
+.tbck{flex:0 0 22px;text-align:center;color:var(--acc);font-weight:700;font-size:16px}
+.tbcust{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px;padding:2px 2px 0;color:var(--t2)}
+.tbcust .small{color:var(--gold)}
+.tbcok{color:var(--muted);line-height:1.4}
+button.tblink{background:none;border:0;color:var(--acc);font:inherit;font-size:13px;font-weight:600;padding:10px 0;min-height:40px;cursor:pointer}
+.tbr.ws{position:relative;padding-right:42px}
+.tbr.ws>.tbstarb{position:absolute;right:-4px;top:50%;transform:translateY(-50%)}
+.tbtr.ws .tbstarb{order:3;margin-right:-6px}
+button.tbstarb{width:42px;height:44px;border:0;background:none;color:var(--t3);font-size:21px;line-height:44px;padding:0;cursor:pointer;flex:0 0 42px}
+button.tbstarb.on{color:var(--gold)}
+button.tbstarb:active{transform:translateY(-50%) scale(.9)}
+.tbtr.ws button.tbstarb:active{transform:scale(.9)}
+.tbwg{font-size:11px;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 0}
+.tbwp{color:var(--t2)!important}.tbwp b{color:var(--acc)!important}
+.tbwnote{margin-top:10px}
+.card button.tbpdf{background:var(--acc)!important;color:var(--acc-ink)!important;border-color:var(--acc)!important}
+.card button.tbpdf:disabled{opacity:.45}
+.sotot b.neg,.tbdep b.neg{color:var(--neg)}.tbarl b.pos{color:var(--pos)}
+
+.sohd.tbmbhd span{white-space:normal;text-align:right;min-width:0}
