@@ -108,7 +108,7 @@ function _route(){
   if(h[0]==="t"){ SQV="l"; subnav("comp",(LEAGUE_OF[+h[1]]||D.L[0]).id); return viewTeam(+h[1],h[2]); }
   if(h[0]==="r"){ SQV="r"; const L=D.L.find(l=>l.id===(+h[1]||CURL))||D.L[0]; subnav("comp",L.id); viewResults(L.id,h[2]); return setLeagueChip(L.id,"r",true); }
   if(h[0]==="tg"||h[0]==="g"||h[0]==="grafici"){ location.replace("#/"); return; }
-  if(h[0]==="tc"){ SQV="l"; subnav("analisi"); return viewTeamCompare(h[1]||"",h[2]||""); }
+  if(h[0]==="tc"){ SQV="l"; subnav("analisi"); if(typeof arcRoute==="function") arcRoute("t",h); if(typeof arcRoute==="function") arcRoute("t",h); return viewTeamCompare(h[1]||"",h[2]||""); }
   if(h[0]==="m"){ subnav(MD.M[h[1]]||!(typeof BD!=="undefined"&&BD&&BD.U[h[1]])?"comp":"scommesse",MLEAGUE[h[1]]); return viewMatch(h[1],h[2]); }
   if(h[0]==="bet"){ if(h[2]) SEGS.bet=h[2]; subnav("scommesse"); return viewBets(h[1]||null); }
   if(h[0]==="p"){ const p=D.P[h[1]]; subnav("comp", p&&LEAGUE_OF[p.t]?LEAGUE_OF[p.t].id:0); return viewPlayer(h[1],h[2]); }
@@ -117,7 +117,7 @@ function _route(){
   if(h[0]==="ottimizza"){ subnav("scommesse"); return typeof viewOttimizza==="function"?viewOttimizza():viewBets(); }
   if(h[0]==="schedina"){ subnav("scommesse"); return typeof viewSlip==="function"?viewSlip():viewBets(); }
   if(h[0]==="best"||h[0]==="cp"){ if(typeof BS!=="undefined") BS.view=h[0]==="cp"?"cmp":"rank"; subnav("analisi"); return viewBest(); }
-  if(h[0]==="c"){ subnav("analisi"); return viewCompare(h[1]||"", h[2]||""); }
+  if(h[0]==="c"){ subnav("analisi"); if(typeof arcRoute==="function") arcRoute("p",h); return viewCompare(h[1]||"", h[2]||""); }
   if(h[0]==="gioc"){ const L=D.L.find(l=>l.id===+h[1])||LBY[CURL]&&D.L.find(l=>l.id===CURL)||D.L[0]; subnav("comp",L.id); return viewPlayersHome(L.id); }
   if(h[0]==="fanta"){ subnav("fanta"); return viewFanta(h[1]||"prob", h.slice(2)); }
   /* Panoramica = pagina iniziale di Campionati (#/ e #/pan/<lega>); per le competizioni extra va alla classifica */
@@ -178,8 +178,9 @@ const TMODE={};
 function teamStatsMerged(t){
   const T=D.TS&&D.TS[t.id]; const graf=TMODE[t.id]==="graf"; const charts=typeof teamCharts==="function"?teamCharts(t):"";
   const sw=charts?`<div class="segsw" role="tablist" aria-label="Lista o grafici"><button type="button" role="tab" aria-selected="${!graf}" class="${graf?"":"on"}" onclick="teamMode(${t.id},'list')">Lista</button><button type="button" role="tab" aria-selected="${graf}" class="${graf?"on":""}" onclick="teamMode(${t.id},'graf')">Grafici</button></div>`:"";
-  if(graf&&charts) return `<div class="stgbar">${sw}</div><div id="tstatbox">${charts}</div>`;
-  return `<div class="stgbar">${sw}${stgTools(TEAM_GSEC.join(","))}</div><div id="tstatbox">${teamStatsHTML(t,null,"team-stat")}</div>`;
+  const arh=typeof arPlaceholder==="function"?arPlaceholder("t",t.id):"";
+  if(graf&&charts) return `<div class="stgbar">${sw}</div><div id="tstatbox">${charts}</div>${arh}`;
+  return `<div class="stgbar">${sw}${stgTools(TEAM_GSEC.join(","))}</div><div id="tstatbox">${teamStatsHTML(t,null,"team-stat")}</div>${arh}`;
 }
 function teamMode(id,m){ TMODE[id]=m; const box=document.getElementById("tstatbox"); if(!box) return viewTeam(id,"stat");
   const t=TEAMS[id]; const pane=box.closest(".tpane")||box.parentElement; const wrap=pane.querySelector(".stgbar");
@@ -240,7 +241,7 @@ function viewPlayer(id,tab){
   const BH=p.v?`<div class="small" style="margin:0 2px 8px">${esc(L.n)} ${esc(lgSeason(L))} · percentile vs ${esc((GRP[p.g]||"").toLowerCase())} della competizione</div>`:"";
   const stat=p.v?BH+`<div class="stgbar">${stgTools("player-stat,player-adv,player-cp")}</div><div class="grid g2">${statTables(p,x=>x!==IMPG,null,true)}</div>`:`<div class="card">Nessuna presenza in ${esc(L.n)} in questa stagione.</div>`;
   const val=`<div id="pval-imp">${impTab(id,p)}</div>`+(typeof pjTab==="function"?`<h3 class="subh" id="pval-pj">Proiezione in campionato</h3>${pjTab(id,p)}`:"");
-  const car=(typeof simTab==="function"?simTab(id,p):"")+(careerHistory(p)||`<div class="card small">Storico n.d. per questo giocatore.</div>`);
+  const car=(typeof arPlaceholder==="function"?arPlaceholder("p",id):"")+(typeof simTab==="function"?simTab(id,p):"")+(careerHistory(p)||`<div class="card small">Storico n.d. per questo giocatore.</div>`);
   $("#app").innerHTML = head + segTabs("player",[["pan","Panoramica",pan],["fo","Forma",typeof frPlayerTab==="function"?frPlayerTab(id,p):""],["stat","Statistiche",stat],["val","Valore",val],["map","Mappe e grafici",map],["car","Carriera e simili",car]],ntab);
   if(raw==="cp") stgOpenLater("player-cp","Calci piazzati");
   if(raw==="pj") scrollLater("#pval-pj");
@@ -457,6 +458,7 @@ function viewCompare(a,b){
   } else body = `<div class="card">${emptyBox("swap","Scegli due giocatori","Vedrai schede, radar sovrapposti e statistiche a confronto.")}</div>`;
   CMX.ids.p=[a||"",b||""];
   $("#app").innerHTML = cmpShell("p",{opts:pjSelect(CMPJ,`cmPj(this.value,'${a}','${b}')`)})+`<a class="xlink" href="#/best">Trova giocatori simili o cerca per più statistiche ${ico("arrow")}</a>`+body;
+  if(typeof arcApply==="function") arcApply("p",[a||"",b||""]);
   if(typeof cmpSync==="function") cmpSync();
 }
 
@@ -608,6 +610,7 @@ function viewTeamCompare(a,b){
   } else body=`<div class="card">${emptyBox("swap","Scegli due squadre","Anche di campionati diversi.")}</div>`;
   CMX.ids.t=[a||"",b||""];
   $("#app").innerHTML=cmpShell("t",{})+body;
+  if(typeof arcApply==="function") arcApply("t",[a||"",b||""]);
   if(typeof cmpSync==="function") cmpSync();
 }
 initMatches();

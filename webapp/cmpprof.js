@@ -19,7 +19,7 @@ function cpVal(p,k){ const v=sv(p,k); if(v==null) return null; if(!BS.cpAdj) ret
 function cpPct(arr,v,low,inPool){ if(v==null||arr.length<5) return null; let b=0,e=0; for(const a of arr){ if(a===v) e++; else if(low?a>v:a<v) b++; }
   if(inPool) return arr.length<2?null:Math.round((b+0.5*(e-1))/(arr.length-1)*100); return Math.round((b+0.5*e)/arr.length*100); }
 function cpSet(k,v){ if(k==='view'){ location.hash=v==='cmp'?'#/cp':'#/best'; return; } BS[k]=v; viewBest(); }
-function cpDel(i){ BS.cp.splice(i,1); viewBest(); }
+function cpDel(i){ BS.cp.splice(i,1); if(typeof arcDel==="function") arcDel("c",i); viewBest(); }
 function cpLoadL(id){ id=+id; if(!id) return; if(TOP5IDS.has(id)||XL[id]) return viewBest(); xLoading(id); loadPack(id).then(()=>{ setScope(SCOPE); viewBest(); },()=>xFail(id)); }
  /* fase 2: Classifica / Confronta profili si scelgono dal menu Sezione di Analisi (#/best, #/cp) */
 function viewBestCmp(){
@@ -67,6 +67,7 @@ function viewBestCmp(){
      <tr><td>Mediana pool</td><td colspan="${P.length}" class="muted cpmed ell">${keys.slice(0,3).map(k=>{ const a=arr[k].slice().sort((x,y)=>x-y); return a.length?esc(CM[k].l.split("/")[0])+" "+fmt(a[Math.floor(a.length/2)],CM[k].f):""; }).join(" · ")}</td></tr></tbody></table><div class="small muted" style="margin-top:6px">In evidenza il valore migliore tra i profili.</div></div>`;
     out=pctCard+scCard+tab; }
   $("#app").innerHTML=`${profCard}${poolCard}${adjCard}${out}`;
+  if(typeof arcProfApply==="function") arcProfApply();
   if(typeof bsfSync==="function") bsfSync(); cmpSync();
 }
 
@@ -94,7 +95,7 @@ function cmpShell(kind,o){ o=o||{}; const K=CMK[kind], ids=K.ids(), L=K.max===2?
   const rows=[...Array(L).keys()].map(i=>{ const id=ids[i], it=id?K.item(id):null;
     return `<div class="cmps${it?"":" empty"}" style="--c:${CPC[i]}"><button type="button" class="cmpb" onclick="cmpOpen('${kind}',${i})" aria-label="${it?"Cambia":"Scegli"} ${K.n} ${i+1}"><i class="cmpd"></i><span class="cmpn"><b class="ell">${it?esc(it.name):`Scegli ${K.n} ${i+1}`}</b><small class="ell">${it?esc(it.sub):esc(K.hint)}</small></span>${it?"":`<span class="cmpplus">${ico("plus")}</span>`}</button>${it?`<a class="cmpgo" href="${it.href}" aria-label="Apri la scheda di ${esc(it.name)}">›</a><button type="button" class="cmpx" aria-label="Togli ${esc(it.name)}" onclick="cmpDel('${kind}',${i})">✕</button>`:""}</div>`; }).join("");
   return `<section class="card cmpc">${rows}${o.opts?`<div class="cmpo">${o.opts}</div>`:""}</section>`; }
-function cmpDel(kind,i){ const K=CMK[kind]; if(kind==="c") return cpDel(i); const ids=[...K.ids()]; ids[i]=""; K.go(ids); }
+function cmpDel(kind,i){ const K=CMK[kind]; if(kind!=="c"&&typeof arcDel==="function") arcDel(kind,i); if(kind==="c") return cpDel(i); const ids=[...K.ids()]; ids[i]=""; K.go(ids); }
 function cmpResHtml(q){ const K=CMK[CMX.kind]; q=norm((q||"").trim()); if(q.length<2) return `<div class="small xhint">Scrivi almeno 2 lettere per cercare.</div>`;
   const r=K.search(q); return r.map(x=>`<button type="button" class="ssr xpr" onclick="cmpPick('${x.id}')"><span class="xpl"><b class="ell">${esc(x.l)}</b><small class="ell">${esc(x.s)}</small></span></button>`).join("")||`<div class="small xhint">Nessun risultato${CMX.kind==="p"?` in «${esc(scopeName(CPS||SCOPE))}»: cambia l'ambito qui sopra`:CMX.kind==="c"?": aggiungi un campionato alla ricerca":""}.</div>`; }
 function cmpSheetBody(){ const K=CMK[CMX.kind]; return `<div class="xpq"><input id="cmpq" class="bsin" type="search" placeholder="${esc(K.ph)}" aria-label="${esc(K.ph)}" autocomplete="off" oninput="cmpQ(this.value)" value="${esc(CMX.q)}"></div>${K.extra?K.extra():""}<div id="cmpres" class="xpres">${cmpResHtml(CMX.q)}</div>`; }
@@ -103,4 +104,4 @@ function cmpQ(q){ CMX.q=q; const e=document.getElementById("cmpres"); if(e) e.in
 function cmpSync(){ if(xsIs("cmps")&&CMX.kind) xsSet("cmps",null,cmpSheetBody()); }
 function cmpPick(id){ const kind=CMX.kind, slot=CMX.slot, K=CMK[kind];
   xsClose("cmps",()=>{ if(kind==="c"){ if(!D.P[id]||BS.cp.includes(id)) return; if(slot<BS.cp.length) BS.cp[slot]=id; else if(BS.cp.length<4) BS.cp.push(id); return viewBest(); }
-    const ids=[...K.ids()]; ids[slot]=id; if(ids[1-slot]===id) return; K.go(ids); }); }
+    const ids=[...K.ids()]; ids[slot]=id; if(ids[1-slot]===id&&!(typeof arcSameOk==="function"&&arcSameOk(kind))) return; if(typeof arcReset==="function") arcReset(kind,slot); K.go(ids); }); }

@@ -23,3 +23,11 @@ Leghe ad anno solare: Brasile e MLS con etichetta "2025"/"2024"; Argentina "2025
 ## Persistenza
 `pipeline/publish.sh` copia `webapp/data/archive` in `archive/` del sito; se l'archivio locale manca
 (stato ripristinato da una cache precedente) recupera quello già pubblicato, così il giro quotidiano non lo cancella.
+
+## Nell'app (NB-22, fasi 2 e 3)
+- `pipeline/archive_locate.py` scrive `archive/locate.json` (+ `locate.js` per l'APK): per ogni giocatore e squadra
+  (id FotMob) le stagioni e competizioni in cui compare, così la scheda scarica solo i file che servono.
+  Scrive anche `archive/<stagione>/<lega>.js` (`ARCHF(...)`), copia usata dall'APK senza rete (su file:// fetch è vietato).
+  `publish.sh` lo rigenera se manca o è più vecchio di `index.json`. Da rieseguire dopo `archive_freeze.py`.
+- `webapp/archive.js`: «Andamento per stagione» nella scheda giocatore (Carriera e simili) e squadra (Statistiche),
+  e menu «Stagione» per lato in Confronta giocatori (`#/c/a/b/stagA/stagB`), squadre (`#/tc/a/b/stagA/stagB`) e profili.

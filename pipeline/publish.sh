@@ -12,6 +12,8 @@ rm -rf $P && mkdir -p $P/data && cd $P
 cp $W/index.html $W/*.js $W/style.css $P/ && cp $W/data/app_data.js $W/data/matches.js $W/data/fanta.js $W/data/bets.js $W/data/combo.js $W/data/odds_live.js $W/data/sim.js $P/data/ && cp $W/data/combo.json $P/combo.json && cp $W/data/odds_live.json $P/odds_live.json && cp $W/data/app_data.json $P/app_data.json && cp $W/data/matches.json $P/matches.json && cp $W/data/fanta.json $P/fanta.json && cp $W/data/bets.json $P/bets.json
 # competizioni aggiuntive (file per lega caricati a richiesta)
 mkdir -p $P/data/lg && cp $W/data/lg/*.js $W/data/lg/index.json $P/data/lg/ 2>/dev/null || true
+# NB-22: indice di posizione dell'archivio (locate.json/.js) e copie .js per l'APK offline; rigenerati se mancano o vecchi
+if [ -f $W/data/archive/index.json ]; then python3 /workspace/football-app/pipeline/archive_locate.py >/dev/null 2>&1 || echo "LOCATE_WARN: indice archivio non rigenerato"; fi
 # archivio stagioni passate (fase 1): copiato da webapp/data/archive; se manca in locale (es. stato ripristinato
 # da una cache precedente all'archivio) si recupera quello già pubblicato, così il giro quotidiano non lo cancella
 if [ -f $W/data/archive/index.json ]; then
