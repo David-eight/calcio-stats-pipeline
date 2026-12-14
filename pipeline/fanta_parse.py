@@ -23,7 +23,8 @@ def quotazioni(h):
         rm = (re.search(r'data-filter-role-mantra="([\w;|]+)"', row) or [None, None])[1]
         pl = (re.search(r'data-filter-playeds="(\d+)"', row) or [None, None])[1]
         num = lambda v: None if v in (None, "-") else float(v.replace(",", "."))
-        out[fid] = dict(n=name, tm=team, r=role, rm=rm, qi=num(g("c_qi")), qa=num(g("c_qa")), fvm=num(g("c_fvm")), pl=int(pl) if pl else None)
+        out[fid] = dict(n=name, tm=team, r=role, rm=rm, qi=num(g("c_qi")), qa=num(g("c_qa")), fvm=num(g("c_fvm")), pl=int(pl) if pl else None,
+                        mfvm=num(g("m_fvm")), mqa=num(g("m_qa")))
     return out
 
 def _grade(v):

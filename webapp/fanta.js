@@ -143,6 +143,7 @@ function viewFanta(sub,args){
   if(sub==="stats") return fStats(hdr);
   if(sub==="rosa"||sub==="calc"){ location.replace("#/fanta/sq"); return; }
   if(sub==="sq") return fSquadra(hdr);
+  if(sub==="build") return typeof tbView==="function"?tbView(hdr):fProb(hdr);
   return fProb(hdr);
 }
 function fDate(s){ if(!s) return "n.d."; const [d,t]=s.split(" "); const [y,m,g]=d.split("-"); return `${g}/${m}/${y}${t?", "+t:""}`; }

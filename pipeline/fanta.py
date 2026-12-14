@@ -417,6 +417,30 @@ def main():
         tid = slug2id.get(r["tm"]); pid = match_fotmob(r["n"], r["r"], cands_team.get(tid, []), keys) if tid else None
         if pid is None: pid = match_fotmob(r["n"], r["r"], allc, keys) if len(parse_fc_name(r["n"])[0][0] if parse_fc_name(r["n"])[0] else "") >= 5 else None
         if pid: FM[fid] = pid; nm += 1
+    # NB-27: un id FotMob assegnato a due giocatori (es. «Zappa» e «Zappacosta»): resta a chi ha il cognome come ultima parola
+    byp = {}
+    for fid, pid in FM.items(): byp.setdefault(pid, []).append(fid)
+    pname = {pid: full for v in cands_team.values() for pid, full, g in v}
+    for pid, fids in byp.items():
+        if len(fids) < 2: continue
+        ct = norm(pname.get(pid, "")).split()
+        def sc(f):
+            sur = parse_fc_name(REG[f]["n"])[0]
+            return 2 if ct and ct[-1] in sur else 1 if any(x in ct for x in sur) else 0
+        ss = sorted(((sc(f), f) for f in fids), reverse=True)
+        keep = ss[0][1] if ss[0][0] > ss[1][0] else None
+        for _, f in ss:
+            if f != keep: del FM[f]; nm -= 1
+    # NB-27: secondo passaggio prudente, stessa squadra, solo FotMob non ancora abbinati: un cognome (>=4 lettere)
+    # uguale a una parola del nome FotMob, iniziali ignorate, ruolo compatibile, candidato unico (es. «Ederson D.S.» -> «Éderson»)
+    used = set(FM.values())
+    for fid, r in REG.items():
+        if fid in FM: continue
+        tid = slug2id.get(r["tm"]); sur = [x for x in parse_fc_name(r["n"])[0] if len(x) >= 4]
+        if not tid or not sur: continue
+        hits = [pid for pid, full, g in cands_team.get(tid, []) if pid not in used and any(x in norm(full).split() for x in sur)
+                and (not g or not r["r"] or ROLE_FM.get(g) == r["r"])]
+        if len(hits) == 1: FM[fid] = hits[0]; used.add(hits[0]); nm += 1
     # ------- backtest e parametri
     rig = P.rigoristi(rd(f"{RAW}/fc_rigoristi.html") or "")
     rigpos = {}
@@ -464,7 +488,7 @@ def main():
         if r.get("ex") and fid not in by: continue
         tid = slug2id.get(r["tm"]); role = r["r"] or "c"
         hist = by.get(fid, [])
-        row = dict(n=r["n"], t=tid, r=role, rm=r["rm"], qa=r["qa"], qi=r["qi"], fvm=r["fvm"], pl=r["pl"], fm=FM.get(fid))
+        row = dict(n=r["n"], t=tid, r=role, rm=r["rm"], qa=r["qa"], qi=r["qi"], fvm=r["fvm"], fvmm=r.get("mfvm"), qam=r.get("mqa"), pl=r["pl"], fm=FM.get(fid))
         n = len(hist); row["pv"] = n
         row["fmv"] = round(mean([h["fv"] for h in hist]), 2) if n else None
         row["mv"] = round(mean([h["v"] for h in hist]), 2) if n else None
@@ -562,6 +586,13 @@ def main():
         T={tid: dict(n=tname[tid], s=id2slug[tid]) for tid in tname},
         MANTRA=_mantra(), PJ=PJ, CS=team_cs, CAL=cal, V=VO, VFB=fb, BT=bt, CSB=csb, REF=REF,
     )
+    # NB-27 «Costruisci rosa»: fantamedia attesa stagionale, presenze, rischio, fattore squadra (mai bloccante)
+    try:
+        import teambuilder
+        out["TB"] = teambuilder.build(out, mt, team_matches)
+        print("teambuilder: giocatori", out["TB"]["meta"]["n"], "k", out["TB"]["meta"]["kfm"], "backtest", json.dumps((out["TB"].get("BT") or {}).get("k", {}).get(str(out["TB"]["meta"]["kfm"]))))
+    except Exception as e:
+        print("teambuilder: errore, pagina Costruisci rosa senza dati aggiornati:", repr(e)[:200])
     json.dump(out, open(f"{ROOT}/data/fanta.json", "w"), ensure_ascii=False, separators=(",", ":"))
     s = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
     open(f"{ROOT}/webapp/data/fanta.json", "w").write(s)
