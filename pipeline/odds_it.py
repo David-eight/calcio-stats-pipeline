@@ -47,6 +47,7 @@ KEEP_AFTER_KO_MIN = 0  # tolte appena iniziate
 
 X_IDS = ("101", ("101", "102", "103"))
 GG_IDS = ("104", ("104", "105"))
+DC_IDS = (101902, (101902, 101903, 101904))   # doppia chance 1X, 12, X2
 GOAL_LINES = {0.5: (106, 106, 107), 1.5: (108, 108, 109), 2.5: (1010, 1010, 1011), 3.5: (1012, 1012, 1013), 4.5: (1014, 1014, 1015)}
 CORNER_LINES = {k: v for k, v in cp.TOTALS_FT.items() if 6.5 <= k <= 13.5}
 
@@ -67,7 +68,7 @@ def _price(mk, mid, oid):
 
 def extract_full(odds):
     """-> {"x": {slug: [1, X, 2]}, "gg": {slug: [GG, NG]}, "ou": {linea: {slug: [O, U]}}, "cor": {...}}"""
-    out = {"x": {}, "gg": {}, "ou": {}, "cor": {}}
+    out = {"x": {}, "gg": {}, "dc": {}, "ou": {}, "cor": {}}
     bo = (odds or {}).get("bookmakerOdds") or {}
     for slug, _ in cp.IT_BOOKS:
         b = bo.get(slug)
@@ -80,6 +81,9 @@ def extract_full(odds):
         g = [_price(mk, GG_IDS[0], o) for o in GG_IDS[1]]
         if all(v is not None for v in g):
             out["gg"][slug] = g
+        dc = [_price(mk, DC_IDS[0], o) for o in DC_IDS[1]]
+        if all(v is not None for v in dc):
+            out["dc"][slug] = dc
         for key, lines in (("ou", GOAL_LINES), ("cor", CORNER_LINES)):
             for line, (mid, oo, ou) in lines.items():
                 a, u = _price(mk, mid, oo), _price(mk, mid, ou)
@@ -277,6 +281,8 @@ def compact(d):
     o = {}
     if d.get("x"):
         o["x"] = {N.get(s, s): v for s, v in d["x"].items()}
+    if d.get("dc"):
+        o["dc"] = {N.get(s, s): v for s, v in d["dc"].items()}
     if d.get("gg"):
         o["gg"] = {N.get(s, s): v for s, v in d["gg"].items()}
     for k in ("ou", "cor"):

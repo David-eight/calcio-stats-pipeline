@@ -44,7 +44,7 @@ let NAVV="l", CURL=0; /* competizione scelta nel menu in alto: la seguono tutte 
 /* fase 2: un solo schema di testata = titolo che è anche il selettore (campionato ▾) + un menu «Sezione» fisso (#hubsec) */
 const NAV_V={comp:[["pan","Panoramica","home","Prossima giornata, classifica e migliori in breve"],["l","Classifica","list","Tocca una squadra per la scheda"],["r","Partite","cal","Risultati e calendario"],["ts","Statistiche squadre","bars","Una statistica alla volta, con percentili"],["gioc","Statistiche giocatori","trophy","Classifiche dei migliori, top 30"]],
  analisi:[["best","Cerca migliori","search","Classifica multi-statistica con pesi"],["cp","Confronta profili","layers","Profili statistici sovrapposti"],["c","Confronta giocatori","swap","Due giocatori, anche di campionati diversi"],["tc","Confronta squadre","shield","Due squadre a confronto"]]};
-const BET_V=[["list","Partite","list","Pronostici partita per partita"],["top","Top 50 probabili","target","Le giocate più probabili del turno"],["slip","Schedina","ticket","Le tue selezioni e le schedine salvate"],["str","Forza squadre","bolt","Attacco e difesa stimati dal modello"],["met","Metodo e backtest","flask","Come funziona e quanto ha reso"]];
+const BET_V=[["list","Partite","list","Pronostici partita per partita"],["top","Top 50 probabili","target","Le giocate più probabili del turno"],["slip","Schedina","ticket","Le tue selezioni e le schedine salvate"],["opt","Ottimizza schedina","target","La combinazione più probabile per un moltiplicatore"],["str","Forza squadre","bolt","Attacco e difesa stimati dal modello"],["met","Metodo e backtest","flask","Come funziona e quanto ha reso"]];
 function hubBar(key,list,cur,onch,cap){ const i=Math.max(0,list.findIndex(x=>x[0]===cur)), c=list[i];
   return `<div class="secbar hubbar"${key?` data-key="${key}"`:""}>${ico(c[2],"secic")}<div class="secw"><span class="seccap">${cap||"Sezione"} <span class="secn">${i+1}/${list.length}</span></span><b class="secv">${esc(c[1])}</b></div><span class="secchev">▾</span>
    <select aria-label="${cap||"Sezione"}" onchange="${onch}">${list.map(([k,l,ic,d])=>`<option value="${k}" data-ic="${ic}"${d?` data-desc="${esc(d)}"`:""} ${k===c[0]?"selected":""}>${esc(l)}</option>`).join("")}</select></div>`; }
@@ -66,7 +66,7 @@ function subnav(sec,lid){
     if(hs) hs.innerHTML=hubBar("",vs,vv,`navView(this.value,${+cur||0})`); }
   else if(sec==="analisi"){ const vv=NAV_V.analisi.some(x=>x[0]===v)?v:"best"; NAVV=vv; nav.className="hubtop"; const c=NAV_V.analisi.find(x=>x[0]===vv);
     nav.innerHTML=hubTitle(c[1],"Analisi · ricerche e confronti",`<select aria-label="Sezione" onchange="location.hash='#/'+this.value">${NAV_V.analisi.map(([k,l,ic,d])=>`<option value="${k}" data-ic="${ic}" data-desc="${esc(d)}" ${k===vv?"selected":""}>${esc(l)}</option>`).join("")}</select>`); }
-  else if(sec==="scommesse"){ const cur=v==="schedina"?"slip":(v==="bet"&&hh[2]?hh[2]:(SEGS.bet||"list")), ok=BET_V.some(x=>x[0]===cur)?cur:"list"; nav.className="hubtop";
+  else if(sec==="scommesse"){ const cur=v==="schedina"?"slip":v==="ottimizza"?"opt":(v==="bet"&&hh[2]?hh[2]:(SEGS.bet||"list")), ok=BET_V.some(x=>x[0]===cur)?cur:"list"; nav.className="hubtop";
     nav.innerHTML=typeof bfTitle==="function"?bfTitle(ok):"";
     if(hs) hs.innerHTML=(v==="bet"&&typeof bfBtn==="function")?bfBtn(ok):""; }
   else if(sec==="fanta"){ const cur=({calc:"sq",rosa:"sq"})[hh[1]]||hh[1]||"prob";
@@ -77,7 +77,7 @@ function subnav(sec,lid){
 }
 function navComp(id){ const v=NAVV; location.hash=(v==="r"?"#/r/":v==="ts"?"#/ts/":v==="gioc"?"#/gioc/":"#/l/")+id; }
 function navView(v,lid){ location.hash=v==="tc"?"#/tc":v==="c"?"#/c":v==="best"?"#/best":`#/${v}/${lid||""}`; }
-function betSec(v){ if(v==="slip"){ location.hash="#/schedina"; return; } if(/^#\/?bet(\/|$)/.test(location.hash)&&document.querySelector('.tpane[data-key="bet"]')){ segGo("bet",v,true); window.scrollTo(0,0); if(typeof bfSync==="function") bfSync(); } else location.hash="#/bet//"+v; }
+function betSec(v){ if(v==="slip"){ location.hash="#/schedina"; return; } if(v==="opt"){ location.hash="#/ottimizza"; return; } if(/^#\/?bet(\/|$)/.test(location.hash)&&document.querySelector('.tpane[data-key="bet"]')){ segGo("bet",v,true); window.scrollTo(0,0); if(typeof bfSync==="function") bfSync(); } else location.hash="#/bet//"+v; }
 function setLeagueChip(id){ if(!id) return; const s=document.querySelector('#leagues select[aria-label="Competizione"]'); if(s&&[...s.options].some(o=>+o.value===+id)&&+s.value!==+id){ s.value=id; const b=s.closest(".hubt,.dsel").querySelector(".hubn span,.secv"); if(b) b.textContent=s.options[s.selectedIndex].textContent; } }
 
 /* ---- menu a scelta multipla (foglio dal basso): per gli strumenti di confronto ---- */

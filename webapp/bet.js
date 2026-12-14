@@ -220,7 +220,7 @@ const BSTR=[["net","Netto"],["att","Attacco"],["def","Difesa (meno è meglio)"],
 function bAggTxt(){ try{ return "agg. "+new Date(BD.agg.replace(" ","T")+":00Z").toLocaleString("it-IT",{...tz,day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}); }catch(e){ return ""; } }
 function bDays(){ const U=Object.entries(BD.U).map(([id,u])=>u).filter(u=>BTS.lid==="all"?scopeIds(SCOPE).includes(+u.lid):String(u.lid)===BTS.lid);
   return [...new Set(U.map(u=>new Date(u.t).toLocaleDateString("sv-SE",tz)))].sort(); }
-function bSecNow(){ const h=location.hash.replace(/^#\/?/,"").split("/"); if(h[0]==="schedina") return "slip"; const c=SEGS.bet||"list"; return BET_V.some(x=>x[0]===c)?c:"list"; }
+function bSecNow(){ const h=location.hash.replace(/^#\/?/,"").split("/"); if(h[0]==="schedina") return "slip"; if(h[0]==="ottimizza") return "opt"; const c=SEGS.bet||"list"; return BET_V.some(x=>x[0]===c)?c:"list"; }
 function bStrDef(){ return BTS.lid!=="all"&&BD.L[BTS.lid]?BTS.lid:String(D.L[0].id); }
 function bTopLids(){ const C=bTopCalc("all"); return {C,lids:BT5.filter(l=>C.cov[l])}; }
 /* definizioni dei filtri per sezione: [chiave, titolo, icona, valore, valore-predefinito, opzioni html, etichetta] */

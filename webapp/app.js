@@ -114,6 +114,7 @@ function _route(){
   if(h[0]==="p"){ const p=D.P[h[1]]; subnav("comp", p&&LEAGUE_OF[p.t]?LEAGUE_OF[p.t].id:0); return viewPlayer(h[1],h[2]); }
   if(h[0]==="info"){ subnav(""); return viewInfo(); }
   if(h[0]==="impostazioni"){ subnav(""); return viewSettings(); }
+  if(h[0]==="ottimizza"){ subnav("scommesse"); return typeof viewOttimizza==="function"?viewOttimizza():viewBets(); }
   if(h[0]==="schedina"){ subnav("scommesse"); return typeof viewSlip==="function"?viewSlip():viewBets(); }
   if(h[0]==="best"||h[0]==="cp"){ if(typeof BS!=="undefined") BS.view=h[0]==="cp"?"cmp":"rank"; subnav("analisi"); return viewBest(); }
   if(h[0]==="c"){ subnav("analisi"); return viewCompare(h[1]||"", h[2]||""); }

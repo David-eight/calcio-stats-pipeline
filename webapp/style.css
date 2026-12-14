@@ -945,3 +945,33 @@ table.pjt{width:100%;table-layout:fixed}table.pjt th:nth-child(n+2),table.pjt td
 .qit tr.sisal td:first-child{font-weight:700;color:var(--gold)}
 .qiempty{padding:2px 0}
 .qisrc{margin-top:8px}
+
+/* ===== Ottimizza schedina ===== */
+.sogrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.sogrid.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:10px}
+.sonote{margin-top:8px}
+.sostep,.sotarget{display:flex;flex-direction:column;gap:4px;min-width:0;background:var(--panel2);border-radius:12px;padding:8px 10px}
+.sostep .seccap,.sotarget .seccap{font-size:var(--f-lab);color:var(--muted)}
+.sostepw{display:flex;align-items:center;gap:4px;min-width:0}
+.sostepw button{flex:0 0 34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:inherit;font-size:18px}
+.sostepw input,.sotarget input{width:100%;min-width:0;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:inherit;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
+.somkd{margin-top:10px}
+.somargin{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13px;color:var(--t2)}
+.somargin input{margin-top:2px;flex:0 0 auto}
+.sobtn{width:100%;margin-top:12px}
+.soslip{padding-bottom:10px}
+.sohd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}
+.sohd span{color:var(--muted);font-size:12px;white-space:nowrap}
+.sopr{display:grid;grid-template-columns:minmax(0,1fr) 52px 62px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.sopn{min-width:0;display:flex;flex-direction:column;gap:1px}
+.sopn b{font-size:14px}
+.sopn span{font-size:13px;color:var(--t2)}
+.sopn small{font-size:11px;color:var(--muted)}
+.sopv,.sopq{text-align:right;display:flex;flex-direction:column;align-items:flex-end;min-width:0}
+.sopv small,.sopq small,.sotot small{font-size:10px;color:var(--muted)}
+.sopv b,.sopq b{font-variant-numeric:tabular-nums}
+.soval{font-style:normal;font-size:10px;color:var(--good);font-weight:650}
+.sotot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.sotot div{display:flex;flex-direction:column;min-width:0}
+.sotot b{font-size:16px;font-variant-numeric:tabular-nums}
+.sodisc{opacity:.85}

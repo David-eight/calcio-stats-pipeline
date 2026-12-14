@@ -23,6 +23,7 @@ T0=$(date +%s)
   echo "== $(date) corner PL (modello Laurens-Pålsson, solo Premier League)"; ./venv/bin/python pipeline/corners.py || echo "corners: errore, mantengo i dati precedenti"
   echo "== $(date) quote corner PL (The Odds API, una volta a giornata se partite entro 36 h)"; ./venv/bin/python pipeline/corners_odds.py || echo "corners_odds: salto o errore — uso la cache se c'è"
   echo "== $(date) verifica corner PL (freeze pre-kickoff + confronti)"; ./venv/bin/python pipeline/corners_verify.py || echo "corners_verify: errore, mantengo verify.js precedente"
+  echo "== $(date) ottimizza schedina (dati compatti)"; ./venv/bin/python pipeline/slipopt.py --cal || echo "slipopt: errore, mantengo i dati precedenti"
   echo "== $(date) indice squadre per la ricerca"; node tools/build_search_teams.js || echo "indice ricerca: errore, mantengo il file precedente"
   echo "== $(date) apk"; ./pipeline/make_apk.sh
   echo "== $(date) apk Corner PL"; ./pipeline/make_apk_corner.sh || echo "apk corner: errore"

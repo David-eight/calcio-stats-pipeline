@@ -209,24 +209,37 @@ def build_one(key, lid, log=print):
         row["gpv"] = lbv.get("gp_")
         for col in ("xg", "xgot", "xa"):
             row[col] = lbv.get(col)
-        # totali da per-90
-        for c90, tot in PER90_TOTALS.items():
-            v = lbv.get(c90)
-            if v is not None and mins:
-                row[tot] = rnd(v * mins / 90.0, 0 if tot not in () else 0)
-            elif v is not None:
-                row[tot] = None
-        # dati dalle partite (somma): usati per ciò che le classifiche non hanno, o come riserva
+        # xG/xA/xGOT: la somma dalle partite coincide con le schede giocatore; le classifiche di stagione usano valori diversi -> preferisci le partite
         if detail_ok and pid in Pcnt:
-            for dst in set(d for _, d in MATCH_PLAYER) | set(MATCH_TOTALS.values()):
-                if dst in ("min",): continue
-                if row.get(dst) is None and dst in mv:
-                    row[dst] = rnd(mv[dst], 2)
-                elif dst not in row and dst in mv:
-                    row[dst] = rnd(mv[dst], 2)
+            for col in ("xg", "xgot", "xa"):
+                if col in mv: row[col] = rnd(mv[col], 2)
+        # totali di conteggio: somma dalle partite se i dettagli sono completi (esatti), altrimenti valore per 90 x minuti dalle classifiche
+        use_match = detail_ok and pid in Pcnt
+        for c90, tot in PER90_TOTALS.items():
+            if use_match and tot in mv:
+                row[tot] = rnd(mv[tot], 0)
+            elif use_match:
+                row[tot] = 0
+            else:
+                v = lbv.get(c90)
+                row[tot] = rnd(v * mins / 90.0, 0) if (v is not None and mins) else None
+        for col in ("kp", "bcc", "bcm"):
+            if use_match:
+                row[col] = int(mv.get(col, 0))
+            else:
+                v = lbv.get(col)
+                if v is None and lbv.get("min") is not None:
+                    lst = next(l for c, l, m in LB_PLAYER if c == col)
+                    if lb_lists.get(lst) is not None: v = 0
+                row[col] = v
+        if use_match:
             for dst in ("npxg", "to", "tob", "cr", "du", "ae", "gdu", "dis", "dp", "fw", "pas_att", "dr_att", "ae_att", "gdu_att"):
                 row[dst] = rnd(mv.get(dst), 2) if dst in mv else (0 if dst not in ("npxg",) else None)
             if row.get("g") is None and "g" in mv: row["g"] = int(mv["g"])
+            if row.get("a") is None and "a" in mv: row["a"] = int(mv["a"])
+            if row.get("xg") is None and "xg" in mv: row["xg"] = rnd(mv["xg"], 2)
+            if row.get("xa") is None and "xa" in mv: row["xa"] = rnd(mv["xa"], 2)
+            if row.get("xgot") is None and "xgot" in mv: row["xgot"] = rnd(mv["xgot"], 2)
         # xG non disponibile
         if not xg_ok:
             for c in ("xg", "npxg", "xgot", "xa"): row[c] = None
@@ -279,6 +292,9 @@ def build_one(key, lid, log=print):
     for m in matches:
         j = loaded.get(m["id"])
         starters.append(sorted(j.get("starters") or []) if j and j.get("starters") else None)
+    if not any(v is not None for v in lb_lists.values()):
+        notes.append("classifiche di stagione non disponibili: totali ricavati dalle partite; voto = media pesata sui minuti; cartellini, rigori e clean sheet n.d.")
+        gaps += ["cartellini", "rigori", "clean sheet"]
     if not detail_ok: notes.append(f"dettagli partita: {n_det}/{n_fin}")
     if not all(starters[i] for i, m in enumerate(matches) if m["fin"] and not m["canc"]) and detail_ok:
         miss = sum(1 for i, m in enumerate(matches) if m["fin"] and not m["canc"] and not starters[i])
