@@ -1039,3 +1039,49 @@ table.pjt{width:100%;table-layout:fixed}table.pjt th:nth-child(n+2),table.pjt td
 .tbslr{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line)}
 .tbsln{display:flex;flex-direction:column;min-width:0}.tbsln small{color:var(--muted);font-size:11px}
 @media (max-width:340px){.tbdc2,.tbslr{grid-template-columns:minmax(0,1fr) 120px}.tbstep button,.tbslr button{flex-basis:30px}}
+
+/* Costruisci rosa fase 2 (tb2.js, NB-27): Moneyball, Modalità asta, bonus */
+.tbtags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.tbtag{font-style:normal;font-size:10px;font-weight:650;line-height:16px;padding:0 6px;border-radius:6px;background:rgba(90,169,255,.14);color:#9ccbff;white-space:nowrap}
+.tbstar{margin-top:2px}
+.tbmbstar{margin-top:10px}
+.tbmbc{border-top:1px solid var(--line);padding:10px 0 12px}
+.tbmbc:first-of-type{border-top:0;padding-top:4px}
+.tbmbh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px}
+.tbmbh b{font-size:15px;min-width:0}.tbmbh span{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.tbmbh .pos,.tbmbs .pos{color:var(--pos)}.tbmbs .neg{color:var(--neg)}
+.tbmbc .tbr{padding:7px 0;border-top:0}
+.tbmbs{display:flex;flex-direction:column;gap:4px;margin-top:4px;background:var(--panel2);border-radius:10px;padding:8px 10px}
+.tbmbs div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--t2);min-width:0}
+.tbmbs b{color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}.tbmbs em{font-style:normal;font-weight:600}
+.tbmbs .tbq span{color:var(--gold)}
+.tbpk .xpl{min-width:0}.tbpkp{white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:auto}
+.tbabig b{font-size:22px}
+.tbaroles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;margin-top:10px}
+.tbarl{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--t2);border-bottom:1px dashed var(--line);padding:4px 0;min-width:0}
+.tbarl b{color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbabtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.card .tbabtns button.tbsec{margin-top:0;height:46px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card button.tbsec:disabled{opacity:.45;cursor:default}
+.card button.tbred,.bff button.tbred{color:var(--neg)!important}
+.bff .bfd.tbred{background:rgba(239,107,107,.16)!important;border-color:var(--neg)!important}
+.tbaq input{min-height:50px}
+.tbat{margin:8px 0 2px}
+.tbar{border-top:1px solid var(--line);padding-bottom:10px}
+.tbar .tbr{border-top:0}
+.tbabt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+button.tbab{min-height:46px;border-radius:10px;font:inherit;font-weight:650;font-size:14px;border:1px solid var(--line2);background:var(--s2);color:var(--t1);cursor:pointer;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.tbab.me{background:rgba(63,191,127,.16);border-color:rgba(63,191,127,.5);color:#c4f2da}
+button.tbab:active,button.tbx:active{transform:scale(.97)}
+.tbplan{color:var(--pos)!important}
+.tbmine{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.tbpaid{font-variant-numeric:tabular-nums;white-space:nowrap}
+button.tbx{width:44px;height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--s2);color:var(--t2);font-size:16px;cursor:pointer}
+.tbgl.neg{color:var(--neg);border-color:var(--neg)}
+.tbbuy{padding:4px 2px 8px}.tbbuy .tbn1 b{font-size:16px}
+.tbbst{display:grid;grid-template-columns:44px 44px minmax(0,1fr) 44px 44px;gap:6px;margin-top:12px}
+.tbbst button{height:54px;border-radius:10px;border:1px solid var(--line2);background:var(--s2);color:var(--t1);font:inherit;font-size:16px;font-weight:650;cursor:pointer}
+.tbbst input{height:54px;min-width:0;width:100%;box-sizing:border-box;text-align:center;font-size:22px;font-weight:700;background:var(--s2);border:1px solid var(--line2);border-radius:10px;color:var(--t1)}
+.tbpad{padding:4px 4px 10px}
+@media (max-width:340px){.tbbst{grid-template-columns:40px 40px minmax(0,1fr) 40px 40px;gap:5px}.tbabig b{font-size:19px}button.tbab{font-size:13px}}
+

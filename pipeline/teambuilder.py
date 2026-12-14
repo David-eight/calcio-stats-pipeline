@@ -277,14 +277,16 @@ def estimate(PJ, V, MR, TMv, cut, PREV, T55, now=None, kfm=K_FM_DEFAULT):
             mv = RS[r]["a"] + resid + RS[r]["bgf"] * (gf_team - lgG) + RS[r]["bga"] * (ga_team - lgG)
             pos = p.get("rig")
             pen = pen_team * SHARE.get(pos, 0) * PEN_NET
+            ext = dict(pg=pen_team * SHARE.get(pos, 0) * 0.78, cs=0.0, rps=0.0)  # NB-27 fase 2: per i bonus personalizzati
             yc = (ycn.get(fid, 0) + 3 * RM[r]["yc"]) / (n + 3); rc = (rcn.get(fid, 0) + 6 * RM[r]["rc"]) / (n + 6)
             bonus = 3 * npxg_app + 1 * xa_app + pen - 0.5 * yc - 1 * rc
             if r == "p":
                 lam = ga_team
                 bonus = -lam + math.exp(-lam) - 0.5 * yc + 0.25 * pen_team * 0.9 * 3 * 0.2  # gol subiti, porta inviolata, rigori parati (~20%)
-            return mv, bonus, npxg_app, xa_app
-        mv, bonus, npxg_app, xa_app = model(t["np_h"], t["gf_h"], t["ga_h"], t["pen_h"])
-        mv0, bonus0, _, _ = model(lg["np_h"], lg["gf_h"], lg["ga_h"], t["pen_h"])
+                ext = dict(pg=0.0, cs=math.exp(-lam), rps=0.25 * pen_team * 0.9 * 0.2)
+            return mv, bonus, npxg_app, xa_app, ext
+        mv, bonus, npxg_app, xa_app, ext = model(t["np_h"], t["gf_h"], t["ga_h"], t["pen_h"])
+        mv0, bonus0, _, _, _ = model(lg["np_h"], lg["gf_h"], lg["ga_h"], t["pen_h"])
         fm_model = mv + bonus; fm_model0 = mv0 + bonus0
         fv = fvl.get(fid, [])
         fm_act = sum(fv) / len(fv) if fv else None
@@ -295,7 +297,7 @@ def estimate(PJ, V, MR, TMv, cut, PREV, T55, now=None, kfm=K_FM_DEFAULT):
         pres = (n + 5 * pr_p) / (G + 5)
         tf = (fm_model - fm_model0) / fm_model0 if fm_model0 else 0.0
         o = dict(fma=fma, fmm=fm_model, fma_act=fm_act, n=n, pres=pres, tf=tf, mv=mv, bonus=bonus, share=share, sxa=s_xa,
-                 npxg_app=npxg_app, xa_app=xa_app, m_app=m_app, G=G, apps=a["apps"], st=a["st"], min=a["min"])
+                 npxg_app=npxg_app, xa_app=xa_app, pg=ext["pg"], cs=ext["cs"], rps=ext["rps"], m_app=m_app, G=G, apps=a["apps"], st=a["st"], min=a["min"])
         # rischio (solo produzione)
         if now is not None:
             ml = a["mins_list"]; rounds = sorted(set(rr[0] for rr in TMv.get(tid, []) if rr[0] <= cut))
@@ -366,10 +368,15 @@ def build(fanta_out, mt, team_matches=None):
     rows = {}
     for fid, e in est.items():
         p = PJ[fid]
+        # presenze attese da qui in avanti: 75% storico della stagione, 25% disponibilità attuale (probabili: titolare, o subentro)
+        st = p.get("st") or {}
+        if st.get("ps") is not None:
+            e["pres"] = 0.75 * e["pres"] + 0.25 * min(1.0, (st.get("ps") or 0) + 0.6 * (st.get("psub") or 0))
         rows[fid] = [round(e["fma"], 2), round(e["pres"], 3), round(e.get("risk", 50)), round(e["tf"], 3), p.get("fvmm") if p.get("fvmm") is not None else p.get("fvm"),
                      round(e["fmm"], 2), round(e["npxg_app"], 3), round(e["xa_app"], 3), round(e["share"], 3), e["n"], e["G"],
-                     round(e["mv"], 2), round(e["bonus"], 2), [round(e["rc"][k], 2) for k in ("rot", "vol", "inj", "small", "abs")] if e.get("rc") else None]
-    cols = ["fma", "pres", "risk", "tf", "fvm", "fmm", "npxg_app", "xa_app", "share", "n", "G", "mv", "bonus", "rk"]
+                     round(e["mv"], 2), round(e["bonus"], 2), [round(e["rc"][k], 2) for k in ("rot", "vol", "inj", "small", "abs")] if e.get("rc") else None,
+                     round(e.get("pg", 0), 3), round(e.get("cs", 0), 3), round(e.get("rps", 0), 3)]
+    cols = ["fma", "pres", "risk", "tf", "fvm", "fmm", "npxg_app", "xa_app", "share", "n", "G", "mv", "bonus", "rk", "pg", "cs", "rps"]
     meta = dict(agg=datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), cut=cut, kfm=kfm, prev=pkey, prev_players=len(PREV),
                 fvm_base=1000, n=len(rows), con_fvm=sum(1 for r in rows.values() if r[4] is not None),
                 lg={k: round(v, 3) for k, v in ctx["lg"].items() if isinstance(v, (int, float))},
