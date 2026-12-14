@@ -926,3 +926,22 @@ table.fstat td,table.fstat th{padding:10px 8px}
 .mck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.mck div{background:var(--s2);border-radius:var(--r-chip);padding:6px 4px;text-align:center;min-width:0}.mck b{display:block;font-size:var(--f-b);line-height:18px;font-variant-numeric:tabular-nums}.mck span{display:block;font-size:var(--f-cap);color:var(--t3);line-height:13px}
 table.pjt{width:100%;table-layout:fixed}table.pjt th:nth-child(n+2),table.pjt td:nth-child(n+2){width:17%;padding-left:3px;padding-right:3px;text-align:right}table.pjt td:first-child,table.pjt th:first-child{overflow-wrap:anywhere;white-space:normal}@media(max-width:400px){table.pjt .pcb .pct{display:none}}
 .fsr .rst{grid-template-columns:repeat(3,minmax(0,1fr))}.rcell .fspark i{position:static;height:auto;width:auto;border-radius:3px}.fsr .rcell.wide b{line-height:20px}
+
+/* ===== Card Quote (bookmaker italiani, OddsPapi) ===== */
+.qisel{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:4px 0 10px}
+.qisel.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.qicap{margin:2px 0 6px}
+.qiout{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:0 0 10px}
+.qio{background:var(--panel2);border-radius:10px;padding:8px 6px;text-align:center;min-width:0;display:flex;flex-direction:column;gap:1px}
+.qio span{font-size:var(--f-lab);color:var(--muted);overflow-wrap:anywhere;line-height:1.2}
+.qio b{font-size:18px;font-variant-numeric:tabular-nums;color:var(--good)}
+.qio small{font-size:11px;color:var(--t2);overflow-wrap:anywhere;line-height:1.2}
+.qit{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
+.qit th,.qit td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qit th{color:var(--muted);font-weight:500;font-size:var(--f-lab)}
+.qit th{white-space:normal;overflow-wrap:anywhere}
+.qit td:first-child,.qit th:first-child{text-align:left;width:40%}
+.qit td.best{color:var(--good);font-weight:650}
+.qit tr.sisal td:first-child{font-weight:700;color:var(--gold)}
+.qiempty{padding:2px 0}
+.qisrc{margin-top:8px}

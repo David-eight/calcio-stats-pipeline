@@ -359,6 +359,11 @@ def run_fetch(force=False):
             jsave(STATE, st)
             time.sleep(0.5)
             continue
+        try:   # Calcio Stats: salva anche 1X2, gol e GG dalla stessa risposta (nessuna richiesta in più)
+            import odds_it
+            odds_it.save_full(mid, 47, m["t"], m["h"].get("n"), m["a"].get("n"), j, f["id"])
+        except Exception as ex:
+            print(f"odds_it: salvataggio mercati PL non riuscito ({type(ex).__name__})")
         lines = extract(j, mmap)
         if lines:
             if int(rec.get("n_ok") or 0) >= 1 and (pd(m["t"]) - now_utc()).total_seconds() / 3600 <= REFRESH_H:
@@ -501,6 +506,13 @@ def after_odds_api(force=False):
     payload, n = apply_cache(payload)
     write_payload(payload)
     print(f"oddspapi: {n} partite con quote dei bookmaker italiani nel payload")
+    try:
+        import odds_it
+        odds_it.after_corners(force=force)
+    except SystemExit:
+        raise
+    except Exception as ex:
+        print(f"odds_it: errore {type(ex).__name__}: {str(ex)[:200]}")
 
 
 if __name__ == "__main__":
