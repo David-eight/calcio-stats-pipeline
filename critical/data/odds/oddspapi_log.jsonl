@@ -12,3 +12,5 @@
 {"t": "2026-12-20T10:53:09Z", "path": "/v4/odds", "status": 200, "billable": true}
 {"t": "2026-12-20T10:53:12Z", "path": "/v4/odds", "status": 200, "billable": true}
 {"t": "2026-12-20T10:53:15Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2026-12-20T20:21:25Z", "path": "/v4/account", "status": 200, "billable": false}
+{"t": "2026-12-20T20:21:25Z", "path": "/v4/account", "status": 429, "billable": false}
