@@ -1,0 +1,5486 @@
+{
+ "account": {
+  "2026-12": 14
+ },
+ "month": {
+  "2026-12": 12
+ },
+ "fixtures": {
+  "at": "2026-12-20T10:52:44Z",
+  "items": [
+   {
+    "id": "id1000001772221502",
+    "t": "2026-12-20T14:00:00.000Z",
+    "h": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ],
+    "a": [
+     "Ipswich Town",
+     "Ipswich"
+    ]
+   },
+   {
+    "id": "id1000001772221512",
+    "t": "2026-12-20T14:00:00.000Z",
+    "h": [
+     "Nottingham Forest",
+     "Nottingham"
+    ],
+    "a": [
+     "Everton FC",
+     "Everton"
+    ]
+   },
+   {
+    "id": "id1000001772221514",
+    "t": "2026-12-20T14:00:00.000Z",
+    "h": [
+     "Sunderland AFC",
+     "Sunderland"
+    ],
+    "a": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ]
+   },
+   {
+    "id": "id1000001772221496",
+    "t": "2026-12-20T16:30:00.000Z",
+    "h": [
+     "Arsenal FC",
+     "Arsenal"
+    ],
+    "a": [
+     "Manchester United",
+     "Manchester United"
+    ]
+   },
+   {
+    "id": "id1000001772221504",
+    "t": "2026-12-21T20:00:00.000Z",
+    "h": [
+     "Chelsea FC",
+     "Chelsea"
+    ],
+    "a": [
+     "Aston Villa",
+     "Aston Villa"
+    ]
+   },
+   {
+    "id": "id1000001772221516",
+    "t": "2026-12-26T12:30:00.000Z",
+    "h": [
+     "Aston Villa",
+     "Aston Villa"
+    ],
+    "a": [
+     "Leeds United",
+     "Leeds United"
+    ]
+   },
+   {
+    "id": "id1000001772221522",
+    "t": "2026-12-26T15:00:00.000Z",
+    "h": [
+     "Everton FC",
+     "Everton"
+    ],
+    "a": [
+     "Sunderland AFC",
+     "Sunderland"
+    ]
+   },
+   {
+    "id": "id1000001772221524",
+    "t": "2026-12-26T15:00:00.000Z",
+    "h": [
+     "Fulham FC",
+     "Fulham"
+    ],
+    "a": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ]
+   },
+   {
+    "id": "id1000001772221528",
+    "t": "2026-12-26T15:00:00.000Z",
+    "h": [
+     "Ipswich Town",
+     "Ipswich"
+    ],
+    "a": [
+     "Brentford FC",
+     "Brentford"
+    ]
+   },
+   {
+    "id": "id1000001772221534",
+    "t": "2026-12-26T15:00:00.000Z",
+    "h": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ],
+    "a": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ]
+   },
+   {
+    "id": "id1000001772221526",
+    "t": "2026-12-26T17:30:00.000Z",
+    "h": [
+     "Hull City",
+     "Hull"
+    ],
+    "a": [
+     "Liverpool FC",
+     "Liverpool"
+    ]
+   },
+   {
+    "id": "id1000001772221532",
+    "t": "2026-12-26T20:00:00.000Z",
+    "h": [
+     "Newcastle United",
+     "Newcastle"
+    ],
+    "a": [
+     "Manchester City",
+     "Manchester City"
+    ]
+   },
+   {
+    "id": "id1000001772221518",
+    "t": "2026-12-27T14:00:00.000Z",
+    "h": [
+     "Coventry City",
+     "Coventry"
+    ],
+    "a": [
+     "Chelsea FC",
+     "Chelsea"
+    ]
+   },
+   {
+    "id": "id1000001772221530",
+    "t": "2026-12-27T16:30:00.000Z",
+    "h": [
+     "Manchester United",
+     "Manchester United"
+    ],
+    "a": [
+     "Nottingham Forest",
+     "Nottingham"
+    ]
+   },
+   {
+    "id": "id1000001772221520",
+    "t": "2026-12-27T19:00:00.000Z",
+    "h": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ],
+    "a": [
+     "Arsenal FC",
+     "Arsenal"
+    ]
+   },
+   {
+    "id": "id1000001772221546",
+    "t": "2026-12-29T19:30:00.000Z",
+    "h": [
+     "Hull City",
+     "Hull"
+    ],
+    "a": [
+     "Leeds United",
+     "Leeds United"
+    ]
+   },
+   {
+    "id": "id1000001772221554",
+    "t": "2026-12-29T19:30:00.000Z",
+    "h": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ],
+    "a": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ]
+   },
+   {
+    "id": "id1000001772221542",
+    "t": "2026-12-29T20:15:00.000Z",
+    "h": [
+     "Everton FC",
+     "Everton"
+    ],
+    "a": [
+     "Manchester City",
+     "Manchester City"
+    ]
+   },
+   {
+    "id": "id1000001772221538",
+    "t": "2026-12-30T19:30:00.000Z",
+    "h": [
+     "Coventry City",
+     "Coventry"
+    ],
+    "a": [
+     "Brentford FC",
+     "Brentford"
+    ]
+   },
+   {
+    "id": "id1000001772221540",
+    "t": "2026-12-30T19:30:00.000Z",
+    "h": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ],
+    "a": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ]
+   },
+   {
+    "id": "id1000001772221544",
+    "t": "2026-12-30T19:30:00.000Z",
+    "h": [
+     "Fulham FC",
+     "Fulham"
+    ],
+    "a": [
+     "Arsenal FC",
+     "Arsenal"
+    ]
+   },
+   {
+    "id": "id1000001772221550",
+    "t": "2026-12-30T19:30:00.000Z",
+    "h": [
+     "Manchester United",
+     "Manchester United"
+    ],
+    "a": [
+     "Sunderland AFC",
+     "Sunderland"
+    ]
+   },
+   {
+    "id": "id1000001772221552",
+    "t": "2026-12-30T19:30:00.000Z",
+    "h": [
+     "Newcastle United",
+     "Newcastle"
+    ],
+    "a": [
+     "Nottingham Forest",
+     "Nottingham"
+    ]
+   },
+   {
+    "id": "id1000001772221536",
+    "t": "2026-12-30T20:15:00.000Z",
+    "h": [
+     "Aston Villa",
+     "Aston Villa"
+    ],
+    "a": [
+     "Liverpool FC",
+     "Liverpool"
+    ]
+   },
+   {
+    "id": "id1000001772221548",
+    "t": "2026-12-30T20:15:00.000Z",
+    "h": [
+     "Ipswich Town",
+     "Ipswich"
+    ],
+    "a": [
+     "Chelsea FC",
+     "Chelsea"
+    ]
+   },
+   {
+    "id": "id1000001772221566",
+    "t": "2027-01-01T20:00:00.000Z",
+    "h": [
+     "Leeds United",
+     "Leeds United"
+    ],
+    "a": [
+     "Everton FC",
+     "Everton"
+    ]
+   },
+   {
+    "id": "id1000001772221562",
+    "t": "2027-01-02T12:30:00.000Z",
+    "h": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ],
+    "a": [
+     "Manchester United",
+     "Manchester United"
+    ]
+   },
+   {
+    "id": "id1000001772221556",
+    "t": "2027-01-02T15:00:00.000Z",
+    "h": [
+     "Arsenal FC",
+     "Arsenal"
+    ],
+    "a": [
+     "Ipswich Town",
+     "Ipswich"
+    ]
+   },
+   {
+    "id": "id1000001772221560",
+    "t": "2027-01-02T15:00:00.000Z",
+    "h": [
+     "Brentford FC",
+     "Brentford"
+    ],
+    "a": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ]
+   },
+   {
+    "id": "id1000001772221568",
+    "t": "2027-01-02T15:00:00.000Z",
+    "h": [
+     "Liverpool FC",
+     "Liverpool"
+    ],
+    "a": [
+     "Coventry City",
+     "Coventry"
+    ]
+   },
+   {
+    "id": "id1000001772221572",
+    "t": "2027-01-02T15:00:00.000Z",
+    "h": [
+     "Nottingham Forest",
+     "Nottingham"
+    ],
+    "a": [
+     "Fulham FC",
+     "Fulham"
+    ]
+   },
+   {
+    "id": "id1000001772221574",
+    "t": "2027-01-02T15:00:00.000Z",
+    "h": [
+     "Sunderland AFC",
+     "Sunderland"
+    ],
+    "a": [
+     "Hull City",
+     "Hull"
+    ]
+   },
+   {
+    "id": "id1000001772221558",
+    "t": "2027-01-02T17:30:00.000Z",
+    "h": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ],
+    "a": [
+     "Aston Villa",
+     "Aston Villa"
+    ]
+   },
+   {
+    "id": "id1000001772221564",
+    "t": "2027-01-03T14:00:00.000Z",
+    "h": [
+     "Chelsea FC",
+     "Chelsea"
+    ],
+    "a": [
+     "Newcastle United",
+     "Newcastle"
+    ]
+   },
+   {
+    "id": "id1000001772221570",
+    "t": "2027-01-03T16:30:00.000Z",
+    "h": [
+     "Manchester City",
+     "Manchester City"
+    ],
+    "a": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ]
+   },
+   {
+    "id": "id1000001772221576",
+    "t": "2027-01-05T19:30:00.000Z",
+    "h": [
+     "Arsenal FC",
+     "Arsenal"
+    ],
+    "a": [
+     "Brentford FC",
+     "Brentford"
+    ]
+   },
+   {
+    "id": "id1000001772221578",
+    "t": "2027-01-05T19:30:00.000Z",
+    "h": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ],
+    "a": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ]
+   },
+   {
+    "id": "id1000001772221582",
+    "t": "2027-01-05T19:30:00.000Z",
+    "h": [
+     "Everton FC",
+     "Everton"
+    ],
+    "a": [
+     "Aston Villa",
+     "Aston Villa"
+    ]
+   },
+   {
+    "id": "id1000001772221592",
+    "t": "2027-01-05T19:30:00.000Z",
+    "h": [
+     "Nottingham Forest",
+     "Nottingham"
+    ],
+    "a": [
+     "Hull City",
+     "Hull"
+    ]
+   },
+   {
+    "id": "id1000001772221594",
+    "t": "2027-01-05T20:15:00.000Z",
+    "h": [
+     "Sunderland AFC",
+     "Sunderland"
+    ],
+    "a": [
+     "Liverpool FC",
+     "Liverpool"
+    ]
+   },
+   {
+    "id": "id1000001772221580",
+    "t": "2027-01-06T19:30:00.000Z",
+    "h": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ],
+    "a": [
+     "Chelsea FC",
+     "Chelsea"
+    ]
+   },
+   {
+    "id": "id1000001772221584",
+    "t": "2027-01-06T19:30:00.000Z",
+    "h": [
+     "Fulham FC",
+     "Fulham"
+    ],
+    "a": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ]
+   },
+   {
+    "id": "id1000001772221586",
+    "t": "2027-01-06T19:30:00.000Z",
+    "h": [
+     "Ipswich Town",
+     "Ipswich"
+    ],
+    "a": [
+     "Coventry City",
+     "Coventry"
+    ]
+   },
+   {
+    "id": "id1000001772221588",
+    "t": "2027-01-06T20:15:00.000Z",
+    "h": [
+     "Leeds United",
+     "Leeds United"
+    ],
+    "a": [
+     "Manchester City",
+     "Manchester City"
+    ]
+   },
+   {
+    "id": "id1000001772221590",
+    "t": "2027-01-07T20:00:00.000Z",
+    "h": [
+     "Manchester United",
+     "Manchester United"
+    ],
+    "a": [
+     "Newcastle United",
+     "Newcastle"
+    ]
+   },
+   {
+    "id": "id1000001772221604",
+    "t": "2027-01-16T12:30:00.000Z",
+    "h": [
+     "Coventry City",
+     "Coventry"
+    ],
+    "a": [
+     "Everton FC",
+     "Everton"
+    ]
+   },
+   {
+    "id": "id1000001772221602",
+    "t": "2027-01-16T15:00:00.000Z",
+    "h": [
+     "Chelsea FC",
+     "Chelsea"
+    ],
+    "a": [
+     "Sunderland AFC",
+     "Sunderland"
+    ]
+   },
+   {
+    "id": "id1000001772221606",
+    "t": "2027-01-16T15:00:00.000Z",
+    "h": [
+     "Hull City",
+     "Hull"
+    ],
+    "a": [
+     "Arsenal FC",
+     "Arsenal"
+    ]
+   },
+   {
+    "id": "id1000001772221608",
+    "t": "2027-01-16T15:00:00.000Z",
+    "h": [
+     "Liverpool FC",
+     "Liverpool"
+    ],
+    "a": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ]
+   },
+   {
+    "id": "id1000001772221610",
+    "t": "2027-01-16T15:00:00.000Z",
+    "h": [
+     "Manchester City",
+     "Manchester City"
+    ],
+    "a": [
+     "Nottingham Forest",
+     "Nottingham"
+    ]
+   },
+   {
+    "id": "id1000001772221612",
+    "t": "2027-01-16T15:00:00.000Z",
+    "h": [
+     "Newcastle United",
+     "Newcastle"
+    ],
+    "a": [
+     "Fulham FC",
+     "Fulham"
+    ]
+   },
+   {
+    "id": "id1000001772221596",
+    "t": "2027-01-16T17:30:00.000Z",
+    "h": [
+     "Aston Villa",
+     "Aston Villa"
+    ],
+    "a": [
+     "Manchester United",
+     "Manchester United"
+    ]
+   },
+   {
+    "id": "id1000001772221598",
+    "t": "2027-01-17T14:00:00.000Z",
+    "h": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ],
+    "a": [
+     "Ipswich Town",
+     "Ipswich"
+    ]
+   },
+   {
+    "id": "id1000001772221614",
+    "t": "2027-01-17T16:30:00.000Z",
+    "h": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ],
+    "a": [
+     "Leeds United",
+     "Leeds United"
+    ]
+   },
+   {
+    "id": "id1000001772221600",
+    "t": "2027-01-18T20:00:00.000Z",
+    "h": [
+     "Brentford FC",
+     "Brentford"
+    ],
+    "a": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ]
+   },
+   {
+    "id": "id1000001772221624",
+    "t": "2027-01-23T15:00:00.000Z",
+    "h": [
+     "Fulham FC",
+     "Fulham"
+    ],
+    "a": [
+     "Aston Villa",
+     "Aston Villa"
+    ]
+   },
+   {
+    "id": "id1000001772221626",
+    "t": "2027-01-23T15:00:00.000Z",
+    "h": [
+     "Ipswich Town",
+     "Ipswich"
+    ],
+    "a": [
+     "Hull City",
+     "Hull"
+    ]
+   },
+   {
+    "id": "id1000001772221616",
+    "t": "2027-01-23T17:30:00.000Z",
+    "h": [
+     "Arsenal FC",
+     "Arsenal"
+    ],
+    "a": [
+     "Newcastle United",
+     "Newcastle"
+    ]
+   },
+   {
+    "id": "id1000001772221618",
+    "t": "2027-01-23T20:00:00.000Z",
+    "h": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ],
+    "a": [
+     "Manchester City",
+     "Manchester City"
+    ]
+   },
+   {
+    "id": "id1000001772221620",
+    "t": "2027-01-24T14:00:00.000Z",
+    "h": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ],
+    "a": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ]
+   },
+   {
+    "id": "id1000001772221622",
+    "t": "2027-01-24T14:00:00.000Z",
+    "h": [
+     "Everton FC",
+     "Everton"
+    ],
+    "a": [
+     "Brentford FC",
+     "Brentford"
+    ]
+   },
+   {
+    "id": "id1000001772221632",
+    "t": "2027-01-24T14:00:00.000Z",
+    "h": [
+     "Nottingham Forest",
+     "Nottingham"
+    ],
+    "a": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ]
+   },
+   {
+    "id": "id1000001772221634",
+    "t": "2027-01-24T14:00:00.000Z",
+    "h": [
+     "Sunderland AFC",
+     "Sunderland"
+    ],
+    "a": [
+     "Coventry City",
+     "Coventry"
+    ]
+   },
+   {
+    "id": "id1000001772221630",
+    "t": "2027-01-24T16:30:00.000Z",
+    "h": [
+     "Manchester United",
+     "Manchester United"
+    ],
+    "a": [
+     "Liverpool FC",
+     "Liverpool"
+    ]
+   },
+   {
+    "id": "id1000001772221628",
+    "t": "2027-01-25T20:00:00.000Z",
+    "h": [
+     "Leeds United",
+     "Leeds United"
+    ],
+    "a": [
+     "Chelsea FC",
+     "Chelsea"
+    ]
+   },
+   {
+    "id": "id1000001772221648",
+    "t": "2027-01-30T12:30:00.000Z",
+    "h": [
+     "Liverpool FC",
+     "Liverpool"
+    ],
+    "a": [
+     "Everton FC",
+     "Everton"
+    ]
+   },
+   {
+    "id": "id1000001772221636",
+    "t": "2027-01-30T15:00:00.000Z",
+    "h": [
+     "Aston Villa",
+     "Aston Villa"
+    ],
+    "a": [
+     "Ipswich Town",
+     "Ipswich"
+    ]
+   },
+   {
+    "id": "id1000001772221652",
+    "t": "2027-01-30T15:00:00.000Z",
+    "h": [
+     "Newcastle United",
+     "Newcastle"
+    ],
+    "a": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ]
+   },
+   {
+    "id": "id1000001772221642",
+    "t": "2027-01-30T17:30:00.000Z",
+    "h": [
+     "Chelsea FC",
+     "Chelsea"
+    ],
+    "a": [
+     "Nottingham Forest",
+     "Nottingham"
+    ]
+   },
+   {
+    "id": "id1000001772221638",
+    "t": "2027-01-31T14:00:00.000Z",
+    "h": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ],
+    "a": [
+     "Fulham FC",
+     "Fulham"
+    ]
+   },
+   {
+    "id": "id1000001772221644",
+    "t": "2027-01-31T14:00:00.000Z",
+    "h": [
+     "Coventry City",
+     "Coventry"
+    ],
+    "a": [
+     "Leeds United",
+     "Leeds United"
+    ]
+   },
+   {
+    "id": "id1000001772221646",
+    "t": "2027-01-31T14:00:00.000Z",
+    "h": [
+     "Hull City",
+     "Hull"
+    ],
+    "a": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ]
+   },
+   {
+    "id": "id1000001772221654",
+    "t": "2027-01-31T14:00:00.000Z",
+    "h": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ],
+    "a": [
+     "Sunderland AFC",
+     "Sunderland"
+    ]
+   },
+   {
+    "id": "id1000001772221650",
+    "t": "2027-01-31T16:30:00.000Z",
+    "h": [
+     "Manchester City",
+     "Manchester City"
+    ],
+    "a": [
+     "Arsenal FC",
+     "Arsenal"
+    ]
+   },
+   {
+    "id": "id1000001772221640",
+    "t": "2027-02-01T20:00:00.000Z",
+    "h": [
+     "Brentford FC",
+     "Brentford"
+    ],
+    "a": [
+     "Manchester United",
+     "Manchester United"
+    ]
+   },
+   {
+    "id": "id1000001772221656",
+    "t": "2027-02-06T15:00:00.000Z",
+    "h": [
+     "Arsenal FC",
+     "Arsenal"
+    ],
+    "a": [
+     "Liverpool FC",
+     "Liverpool"
+    ]
+   },
+   {
+    "id": "id1000001772221658",
+    "t": "2027-02-06T15:00:00.000Z",
+    "h": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ],
+    "a": [
+     "Hull City",
+     "Hull"
+    ]
+   },
+   {
+    "id": "id1000001772221660",
+    "t": "2027-02-06T15:00:00.000Z",
+    "h": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ],
+    "a": [
+     "Coventry City",
+     "Coventry"
+    ]
+   },
+   {
+    "id": "id1000001772221662",
+    "t": "2027-02-06T15:00:00.000Z",
+    "h": [
+     "Everton FC",
+     "Everton"
+    ],
+    "a": [
+     "Newcastle United",
+     "Newcastle"
+    ]
+   },
+   {
+    "id": "id1000001772221664",
+    "t": "2027-02-06T15:00:00.000Z",
+    "h": [
+     "Fulham FC",
+     "Fulham"
+    ],
+    "a": [
+     "Manchester City",
+     "Manchester City"
+    ]
+   },
+   {
+    "id": "id1000001772221666",
+    "t": "2027-02-06T15:00:00.000Z",
+    "h": [
+     "Ipswich Town",
+     "Ipswich"
+    ],
+    "a": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ]
+   },
+   {
+    "id": "id1000001772221668",
+    "t": "2027-02-06T15:00:00.000Z",
+    "h": [
+     "Leeds United",
+     "Leeds United"
+    ],
+    "a": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ]
+   },
+   {
+    "id": "id1000001772221670",
+    "t": "2027-02-06T15:00:00.000Z",
+    "h": [
+     "Manchester United",
+     "Manchester United"
+    ],
+    "a": [
+     "Chelsea FC",
+     "Chelsea"
+    ]
+   },
+   {
+    "id": "id1000001772221672",
+    "t": "2027-02-06T15:00:00.000Z",
+    "h": [
+     "Nottingham Forest",
+     "Nottingham"
+    ],
+    "a": [
+     "Brentford FC",
+     "Brentford"
+    ]
+   },
+   {
+    "id": "id1000001772221674",
+    "t": "2027-02-06T15:00:00.000Z",
+    "h": [
+     "Sunderland AFC",
+     "Sunderland"
+    ],
+    "a": [
+     "Aston Villa",
+     "Aston Villa"
+    ]
+   },
+   {
+    "id": "id1000001772221676",
+    "t": "2027-02-10T20:00:00.000Z",
+    "h": [
+     "Aston Villa",
+     "Aston Villa"
+    ],
+    "a": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ]
+   },
+   {
+    "id": "id1000001772221678",
+    "t": "2027-02-10T20:00:00.000Z",
+    "h": [
+     "Coventry City",
+     "Coventry"
+    ],
+    "a": [
+     "Liverpool FC",
+     "Liverpool"
+    ]
+   },
+   {
+    "id": "id1000001772221680",
+    "t": "2027-02-10T20:00:00.000Z",
+    "h": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ],
+    "a": [
+     "Brentford FC",
+     "Brentford"
+    ]
+   },
+   {
+    "id": "id1000001772221682",
+    "t": "2027-02-10T20:00:00.000Z",
+    "h": [
+     "Everton FC",
+     "Everton"
+    ],
+    "a": [
+     "Leeds United",
+     "Leeds United"
+    ]
+   },
+   {
+    "id": "id1000001772221684",
+    "t": "2027-02-10T20:00:00.000Z",
+    "h": [
+     "Fulham FC",
+     "Fulham"
+    ],
+    "a": [
+     "Nottingham Forest",
+     "Nottingham"
+    ]
+   },
+   {
+    "id": "id1000001772221686",
+    "t": "2027-02-10T20:00:00.000Z",
+    "h": [
+     "Hull City",
+     "Hull"
+    ],
+    "a": [
+     "Sunderland AFC",
+     "Sunderland"
+    ]
+   },
+   {
+    "id": "id1000001772221688",
+    "t": "2027-02-10T20:00:00.000Z",
+    "h": [
+     "Ipswich Town",
+     "Ipswich"
+    ],
+    "a": [
+     "Arsenal FC",
+     "Arsenal"
+    ]
+   },
+   {
+    "id": "id1000001772221690",
+    "t": "2027-02-10T20:00:00.000Z",
+    "h": [
+     "Manchester United",
+     "Manchester United"
+    ],
+    "a": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ]
+   },
+   {
+    "id": "id1000001772221692",
+    "t": "2027-02-10T20:00:00.000Z",
+    "h": [
+     "Newcastle United",
+     "Newcastle"
+    ],
+    "a": [
+     "Chelsea FC",
+     "Chelsea"
+    ]
+   },
+   {
+    "id": "id1000001772221694",
+    "t": "2027-02-10T20:00:00.000Z",
+    "h": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ],
+    "a": [
+     "Manchester City",
+     "Manchester City"
+    ]
+   },
+   {
+    "id": "id1000001772221696",
+    "t": "2027-02-20T15:00:00.000Z",
+    "h": [
+     "Arsenal FC",
+     "Arsenal"
+    ],
+    "a": [
+     "Fulham FC",
+     "Fulham"
+    ]
+   },
+   {
+    "id": "id1000001772221698",
+    "t": "2027-02-20T15:00:00.000Z",
+    "h": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ],
+    "a": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ]
+   },
+   {
+    "id": "id1000001772221700",
+    "t": "2027-02-20T15:00:00.000Z",
+    "h": [
+     "Brentford FC",
+     "Brentford"
+    ],
+    "a": [
+     "Coventry City",
+     "Coventry"
+    ]
+   },
+   {
+    "id": "id1000001772221702",
+    "t": "2027-02-20T15:00:00.000Z",
+    "h": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ],
+    "a": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ]
+   },
+   {
+    "id": "id1000001772221704",
+    "t": "2027-02-20T15:00:00.000Z",
+    "h": [
+     "Chelsea FC",
+     "Chelsea"
+    ],
+    "a": [
+     "Ipswich Town",
+     "Ipswich"
+    ]
+   },
+   {
+    "id": "id1000001772221706",
+    "t": "2027-02-20T15:00:00.000Z",
+    "h": [
+     "Leeds United",
+     "Leeds United"
+    ],
+    "a": [
+     "Aston Villa",
+     "Aston Villa"
+    ]
+   },
+   {
+    "id": "id1000001772221708",
+    "t": "2027-02-20T15:00:00.000Z",
+    "h": [
+     "Liverpool FC",
+     "Liverpool"
+    ],
+    "a": [
+     "Hull City",
+     "Hull"
+    ]
+   },
+   {
+    "id": "id1000001772221710",
+    "t": "2027-02-20T15:00:00.000Z",
+    "h": [
+     "Manchester City",
+     "Manchester City"
+    ],
+    "a": [
+     "Newcastle United",
+     "Newcastle"
+    ]
+   },
+   {
+    "id": "id1000001772221712",
+    "t": "2027-02-20T15:00:00.000Z",
+    "h": [
+     "Nottingham Forest",
+     "Nottingham"
+    ],
+    "a": [
+     "Manchester United",
+     "Manchester United"
+    ]
+   },
+   {
+    "id": "id1000001772221714",
+    "t": "2027-02-20T15:00:00.000Z",
+    "h": [
+     "Sunderland AFC",
+     "Sunderland"
+    ],
+    "a": [
+     "Everton FC",
+     "Everton"
+    ]
+   },
+   {
+    "id": "id1000001772221716",
+    "t": "2027-02-27T15:00:00.000Z",
+    "h": [
+     "Aston Villa",
+     "Aston Villa"
+    ],
+    "a": [
+     "Chelsea FC",
+     "Chelsea"
+    ]
+   },
+   {
+    "id": "id1000001772221718",
+    "t": "2027-02-27T15:00:00.000Z",
+    "h": [
+     "Coventry City",
+     "Coventry"
+    ],
+    "a": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ]
+   },
+   {
+    "id": "id1000001772221720",
+    "t": "2027-02-27T15:00:00.000Z",
+    "h": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ],
+    "a": [
+     "Sunderland AFC",
+     "Sunderland"
+    ]
+   },
+   {
+    "id": "id1000001772221722",
+    "t": "2027-02-27T15:00:00.000Z",
+    "h": [
+     "Everton FC",
+     "Everton"
+    ],
+    "a": [
+     "Nottingham Forest",
+     "Nottingham"
+    ]
+   },
+   {
+    "id": "id1000001772221724",
+    "t": "2027-02-27T15:00:00.000Z",
+    "h": [
+     "Fulham FC",
+     "Fulham"
+    ],
+    "a": [
+     "Leeds United",
+     "Leeds United"
+    ]
+   },
+   {
+    "id": "id1000001772221726",
+    "t": "2027-02-27T15:00:00.000Z",
+    "h": [
+     "Hull City",
+     "Hull"
+    ],
+    "a": [
+     "Manchester City",
+     "Manchester City"
+    ]
+   },
+   {
+    "id": "id1000001772221728",
+    "t": "2027-02-27T15:00:00.000Z",
+    "h": [
+     "Ipswich Town",
+     "Ipswich"
+    ],
+    "a": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ]
+   },
+   {
+    "id": "id1000001772221730",
+    "t": "2027-02-27T15:00:00.000Z",
+    "h": [
+     "Manchester United",
+     "Manchester United"
+    ],
+    "a": [
+     "Arsenal FC",
+     "Arsenal"
+    ]
+   },
+   {
+    "id": "id1000001772221732",
+    "t": "2027-02-27T15:00:00.000Z",
+    "h": [
+     "Newcastle United",
+     "Newcastle"
+    ],
+    "a": [
+     "Brentford FC",
+     "Brentford"
+    ]
+   },
+   {
+    "id": "id1000001772221734",
+    "t": "2027-02-27T15:00:00.000Z",
+    "h": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ],
+    "a": [
+     "Liverpool FC",
+     "Liverpool"
+    ]
+   },
+   {
+    "id": "id1000001772221736",
+    "t": "2027-03-03T20:00:00.000Z",
+    "h": [
+     "Arsenal FC",
+     "Arsenal"
+    ],
+    "a": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ]
+   },
+   {
+    "id": "id1000001772221738",
+    "t": "2027-03-03T20:00:00.000Z",
+    "h": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ],
+    "a": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ]
+   },
+   {
+    "id": "id1000001772221740",
+    "t": "2027-03-03T20:00:00.000Z",
+    "h": [
+     "Brentford FC",
+     "Brentford"
+    ],
+    "a": [
+     "Ipswich Town",
+     "Ipswich"
+    ]
+   },
+   {
+    "id": "id1000001772221742",
+    "t": "2027-03-03T20:00:00.000Z",
+    "h": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ],
+    "a": [
+     "Fulham FC",
+     "Fulham"
+    ]
+   },
+   {
+    "id": "id1000001772221744",
+    "t": "2027-03-03T20:00:00.000Z",
+    "h": [
+     "Chelsea FC",
+     "Chelsea"
+    ],
+    "a": [
+     "Coventry City",
+     "Coventry"
+    ]
+   },
+   {
+    "id": "id1000001772221746",
+    "t": "2027-03-03T20:00:00.000Z",
+    "h": [
+     "Leeds United",
+     "Leeds United"
+    ],
+    "a": [
+     "Hull City",
+     "Hull"
+    ]
+   },
+   {
+    "id": "id1000001772221748",
+    "t": "2027-03-03T20:00:00.000Z",
+    "h": [
+     "Liverpool FC",
+     "Liverpool"
+    ],
+    "a": [
+     "Aston Villa",
+     "Aston Villa"
+    ]
+   },
+   {
+    "id": "id1000001772221750",
+    "t": "2027-03-03T20:00:00.000Z",
+    "h": [
+     "Manchester City",
+     "Manchester City"
+    ],
+    "a": [
+     "Everton FC",
+     "Everton"
+    ]
+   },
+   {
+    "id": "id1000001772221752",
+    "t": "2027-03-03T20:00:00.000Z",
+    "h": [
+     "Nottingham Forest",
+     "Nottingham"
+    ],
+    "a": [
+     "Newcastle United",
+     "Newcastle"
+    ]
+   },
+   {
+    "id": "id1000001772221754",
+    "t": "2027-03-03T20:00:00.000Z",
+    "h": [
+     "Sunderland AFC",
+     "Sunderland"
+    ],
+    "a": [
+     "Manchester United",
+     "Manchester United"
+    ]
+   },
+   {
+    "id": "id1000001772221756",
+    "t": "2027-03-13T15:00:00.000Z",
+    "h": [
+     "Aston Villa",
+     "Aston Villa"
+    ],
+    "a": [
+     "Hull City",
+     "Hull"
+    ]
+   },
+   {
+    "id": "id1000001772221758",
+    "t": "2027-03-13T15:00:00.000Z",
+    "h": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ],
+    "a": [
+     "Newcastle United",
+     "Newcastle"
+    ]
+   },
+   {
+    "id": "id1000001772221760",
+    "t": "2027-03-13T15:00:00.000Z",
+    "h": [
+     "Chelsea FC",
+     "Chelsea"
+    ],
+    "a": [
+     "Arsenal FC",
+     "Arsenal"
+    ]
+   },
+   {
+    "id": "id1000001772221762",
+    "t": "2027-03-13T15:00:00.000Z",
+    "h": [
+     "Coventry City",
+     "Coventry"
+    ],
+    "a": [
+     "Manchester City",
+     "Manchester City"
+    ]
+   },
+   {
+    "id": "id1000001772221764",
+    "t": "2027-03-13T15:00:00.000Z",
+    "h": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ],
+    "a": [
+     "Fulham FC",
+     "Fulham"
+    ]
+   },
+   {
+    "id": "id1000001772221766",
+    "t": "2027-03-13T15:00:00.000Z",
+    "h": [
+     "Leeds United",
+     "Leeds United"
+    ],
+    "a": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ]
+   },
+   {
+    "id": "id1000001772221768",
+    "t": "2027-03-13T15:00:00.000Z",
+    "h": [
+     "Liverpool FC",
+     "Liverpool"
+    ],
+    "a": [
+     "Ipswich Town",
+     "Ipswich"
+    ]
+   },
+   {
+    "id": "id1000001772221770",
+    "t": "2027-03-13T15:00:00.000Z",
+    "h": [
+     "Manchester United",
+     "Manchester United"
+    ],
+    "a": [
+     "Everton FC",
+     "Everton"
+    ]
+   },
+   {
+    "id": "id1000001772221772",
+    "t": "2027-03-13T15:00:00.000Z",
+    "h": [
+     "Sunderland AFC",
+     "Sunderland"
+    ],
+    "a": [
+     "Brentford FC",
+     "Brentford"
+    ]
+   },
+   {
+    "id": "id1000001772221774",
+    "t": "2027-03-13T15:00:00.000Z",
+    "h": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ],
+    "a": [
+     "Nottingham Forest",
+     "Nottingham"
+    ]
+   },
+   {
+    "id": "id1000001772221776",
+    "t": "2027-03-20T15:00:00.000Z",
+    "h": [
+     "Arsenal FC",
+     "Arsenal"
+    ],
+    "a": [
+     "Sunderland AFC",
+     "Sunderland"
+    ]
+   },
+   {
+    "id": "id1000001772221778",
+    "t": "2027-03-20T15:00:00.000Z",
+    "h": [
+     "Brentford FC",
+     "Brentford"
+    ],
+    "a": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ]
+   },
+   {
+    "id": "id1000001772221780",
+    "t": "2027-03-20T15:00:00.000Z",
+    "h": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ],
+    "a": [
+     "Coventry City",
+     "Coventry"
+    ]
+   },
+   {
+    "id": "id1000001772221782",
+    "t": "2027-03-20T15:00:00.000Z",
+    "h": [
+     "Everton FC",
+     "Everton"
+    ],
+    "a": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ]
+   },
+   {
+    "id": "id1000001772221784",
+    "t": "2027-03-20T15:00:00.000Z",
+    "h": [
+     "Fulham FC",
+     "Fulham"
+    ],
+    "a": [
+     "Liverpool FC",
+     "Liverpool"
+    ]
+   },
+   {
+    "id": "id1000001772221786",
+    "t": "2027-03-20T15:00:00.000Z",
+    "h": [
+     "Hull City",
+     "Hull"
+    ],
+    "a": [
+     "Chelsea FC",
+     "Chelsea"
+    ]
+   },
+   {
+    "id": "id1000001772221788",
+    "t": "2027-03-20T15:00:00.000Z",
+    "h": [
+     "Ipswich Town",
+     "Ipswich"
+    ],
+    "a": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ]
+   },
+   {
+    "id": "id1000001772221790",
+    "t": "2027-03-20T15:00:00.000Z",
+    "h": [
+     "Manchester City",
+     "Manchester City"
+    ],
+    "a": [
+     "Manchester United",
+     "Manchester United"
+    ]
+   },
+   {
+    "id": "id1000001772221792",
+    "t": "2027-03-20T15:00:00.000Z",
+    "h": [
+     "Newcastle United",
+     "Newcastle"
+    ],
+    "a": [
+     "Leeds United",
+     "Leeds United"
+    ]
+   },
+   {
+    "id": "id1000001772221794",
+    "t": "2027-03-20T15:00:00.000Z",
+    "h": [
+     "Nottingham Forest",
+     "Nottingham"
+    ],
+    "a": [
+     "Aston Villa",
+     "Aston Villa"
+    ]
+   },
+   {
+    "id": "id1000001772221796",
+    "t": "2027-04-10T14:00:00.000Z",
+    "h": [
+     "Aston Villa",
+     "Aston Villa"
+    ],
+    "a": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ]
+   },
+   {
+    "id": "id1000001772221798",
+    "t": "2027-04-10T14:00:00.000Z",
+    "h": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ],
+    "a": [
+     "Manchester City",
+     "Manchester City"
+    ]
+   },
+   {
+    "id": "id1000001772221800",
+    "t": "2027-04-10T14:00:00.000Z",
+    "h": [
+     "Chelsea FC",
+     "Chelsea"
+    ],
+    "a": [
+     "Fulham FC",
+     "Fulham"
+    ]
+   },
+   {
+    "id": "id1000001772221802",
+    "t": "2027-04-10T14:00:00.000Z",
+    "h": [
+     "Coventry City",
+     "Coventry"
+    ],
+    "a": [
+     "Arsenal FC",
+     "Arsenal"
+    ]
+   },
+   {
+    "id": "id1000001772221804",
+    "t": "2027-04-10T14:00:00.000Z",
+    "h": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ],
+    "a": [
+     "Everton FC",
+     "Everton"
+    ]
+   },
+   {
+    "id": "id1000001772221806",
+    "t": "2027-04-10T14:00:00.000Z",
+    "h": [
+     "Leeds United",
+     "Leeds United"
+    ],
+    "a": [
+     "Nottingham Forest",
+     "Nottingham"
+    ]
+   },
+   {
+    "id": "id1000001772221808",
+    "t": "2027-04-10T14:00:00.000Z",
+    "h": [
+     "Liverpool FC",
+     "Liverpool"
+    ],
+    "a": [
+     "Newcastle United",
+     "Newcastle"
+    ]
+   },
+   {
+    "id": "id1000001772221810",
+    "t": "2027-04-10T14:00:00.000Z",
+    "h": [
+     "Manchester United",
+     "Manchester United"
+    ],
+    "a": [
+     "Hull City",
+     "Hull"
+    ]
+   },
+   {
+    "id": "id1000001772221812",
+    "t": "2027-04-10T14:00:00.000Z",
+    "h": [
+     "Sunderland AFC",
+     "Sunderland"
+    ],
+    "a": [
+     "Ipswich Town",
+     "Ipswich"
+    ]
+   },
+   {
+    "id": "id1000001772221814",
+    "t": "2027-04-10T14:00:00.000Z",
+    "h": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ],
+    "a": [
+     "Brentford FC",
+     "Brentford"
+    ]
+   },
+   {
+    "id": "id1000001772221816",
+    "t": "2027-04-17T14:00:00.000Z",
+    "h": [
+     "Arsenal FC",
+     "Arsenal"
+    ],
+    "a": [
+     "Aston Villa",
+     "Aston Villa"
+    ]
+   },
+   {
+    "id": "id1000001772221818",
+    "t": "2027-04-17T14:00:00.000Z",
+    "h": [
+     "Brentford FC",
+     "Brentford"
+    ],
+    "a": [
+     "Leeds United",
+     "Leeds United"
+    ]
+   },
+   {
+    "id": "id1000001772221820",
+    "t": "2027-04-17T14:00:00.000Z",
+    "h": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ],
+    "a": [
+     "Chelsea FC",
+     "Chelsea"
+    ]
+   },
+   {
+    "id": "id1000001772221822",
+    "t": "2027-04-17T14:00:00.000Z",
+    "h": [
+     "Everton FC",
+     "Everton"
+    ],
+    "a": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ]
+   },
+   {
+    "id": "id1000001772221824",
+    "t": "2027-04-17T14:00:00.000Z",
+    "h": [
+     "Fulham FC",
+     "Fulham"
+    ],
+    "a": [
+     "Sunderland AFC",
+     "Sunderland"
+    ]
+   },
+   {
+    "id": "id1000001772221826",
+    "t": "2027-04-17T14:00:00.000Z",
+    "h": [
+     "Hull City",
+     "Hull"
+    ],
+    "a": [
+     "Coventry City",
+     "Coventry"
+    ]
+   },
+   {
+    "id": "id1000001772221828",
+    "t": "2027-04-17T14:00:00.000Z",
+    "h": [
+     "Ipswich Town",
+     "Ipswich"
+    ],
+    "a": [
+     "Manchester United",
+     "Manchester United"
+    ]
+   },
+   {
+    "id": "id1000001772221830",
+    "t": "2027-04-17T14:00:00.000Z",
+    "h": [
+     "Manchester City",
+     "Manchester City"
+    ],
+    "a": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ]
+   },
+   {
+    "id": "id1000001772221832",
+    "t": "2027-04-17T14:00:00.000Z",
+    "h": [
+     "Newcastle United",
+     "Newcastle"
+    ],
+    "a": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ]
+   },
+   {
+    "id": "id1000001772221834",
+    "t": "2027-04-17T14:00:00.000Z",
+    "h": [
+     "Nottingham Forest",
+     "Nottingham"
+    ],
+    "a": [
+     "Liverpool FC",
+     "Liverpool"
+    ]
+   },
+   {
+    "id": "id1000001772221836",
+    "t": "2027-04-24T14:00:00.000Z",
+    "h": [
+     "Aston Villa",
+     "Aston Villa"
+    ],
+    "a": [
+     "Coventry City",
+     "Coventry"
+    ]
+   },
+   {
+    "id": "id1000001772221838",
+    "t": "2027-04-24T14:00:00.000Z",
+    "h": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ],
+    "a": [
+     "Arsenal FC",
+     "Arsenal"
+    ]
+   },
+   {
+    "id": "id1000001772221840",
+    "t": "2027-04-24T14:00:00.000Z",
+    "h": [
+     "Brentford FC",
+     "Brentford"
+    ],
+    "a": [
+     "Fulham FC",
+     "Fulham"
+    ]
+   },
+   {
+    "id": "id1000001772221842",
+    "t": "2027-04-24T14:00:00.000Z",
+    "h": [
+     "Chelsea FC",
+     "Chelsea"
+    ],
+    "a": [
+     "Manchester City",
+     "Manchester City"
+    ]
+   },
+   {
+    "id": "id1000001772221844",
+    "t": "2027-04-24T14:00:00.000Z",
+    "h": [
+     "Everton FC",
+     "Everton"
+    ],
+    "a": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ]
+   },
+   {
+    "id": "id1000001772221846",
+    "t": "2027-04-24T14:00:00.000Z",
+    "h": [
+     "Leeds United",
+     "Leeds United"
+    ],
+    "a": [
+     "Liverpool FC",
+     "Liverpool"
+    ]
+   },
+   {
+    "id": "id1000001772221848",
+    "t": "2027-04-24T14:00:00.000Z",
+    "h": [
+     "Manchester United",
+     "Manchester United"
+    ],
+    "a": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ]
+   },
+   {
+    "id": "id1000001772221850",
+    "t": "2027-04-24T14:00:00.000Z",
+    "h": [
+     "Newcastle United",
+     "Newcastle"
+    ],
+    "a": [
+     "Ipswich Town",
+     "Ipswich"
+    ]
+   },
+   {
+    "id": "id1000001772221852",
+    "t": "2027-04-24T14:00:00.000Z",
+    "h": [
+     "Nottingham Forest",
+     "Nottingham"
+    ],
+    "a": [
+     "Sunderland AFC",
+     "Sunderland"
+    ]
+   },
+   {
+    "id": "id1000001772221854",
+    "t": "2027-04-24T14:00:00.000Z",
+    "h": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ],
+    "a": [
+     "Hull City",
+     "Hull"
+    ]
+   },
+   {
+    "id": "id1000001772221856",
+    "t": "2027-05-01T14:00:00.000Z",
+    "h": [
+     "Arsenal FC",
+     "Arsenal"
+    ],
+    "a": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ]
+   },
+   {
+    "id": "id1000001772221858",
+    "t": "2027-05-01T14:00:00.000Z",
+    "h": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ],
+    "a": [
+     "Nottingham Forest",
+     "Nottingham"
+    ]
+   },
+   {
+    "id": "id1000001772221860",
+    "t": "2027-05-01T14:00:00.000Z",
+    "h": [
+     "Coventry City",
+     "Coventry"
+    ],
+    "a": [
+     "Manchester United",
+     "Manchester United"
+    ]
+   },
+   {
+    "id": "id1000001772221862",
+    "t": "2027-05-01T14:00:00.000Z",
+    "h": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ],
+    "a": [
+     "Aston Villa",
+     "Aston Villa"
+    ]
+   },
+   {
+    "id": "id1000001772221864",
+    "t": "2027-05-01T14:00:00.000Z",
+    "h": [
+     "Fulham FC",
+     "Fulham"
+    ],
+    "a": [
+     "Everton FC",
+     "Everton"
+    ]
+   },
+   {
+    "id": "id1000001772221866",
+    "t": "2027-05-01T14:00:00.000Z",
+    "h": [
+     "Hull City",
+     "Hull"
+    ],
+    "a": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ]
+   },
+   {
+    "id": "id1000001772221868",
+    "t": "2027-05-01T14:00:00.000Z",
+    "h": [
+     "Ipswich Town",
+     "Ipswich"
+    ],
+    "a": [
+     "Leeds United",
+     "Leeds United"
+    ]
+   },
+   {
+    "id": "id1000001772221870",
+    "t": "2027-05-01T14:00:00.000Z",
+    "h": [
+     "Liverpool FC",
+     "Liverpool"
+    ],
+    "a": [
+     "Chelsea FC",
+     "Chelsea"
+    ]
+   },
+   {
+    "id": "id1000001772221872",
+    "t": "2027-05-01T14:00:00.000Z",
+    "h": [
+     "Manchester City",
+     "Manchester City"
+    ],
+    "a": [
+     "Brentford FC",
+     "Brentford"
+    ]
+   },
+   {
+    "id": "id1000001772221874",
+    "t": "2027-05-01T14:00:00.000Z",
+    "h": [
+     "Sunderland AFC",
+     "Sunderland"
+    ],
+    "a": [
+     "Newcastle United",
+     "Newcastle"
+    ]
+   },
+   {
+    "id": "id1000001772221876",
+    "t": "2027-05-08T14:00:00.000Z",
+    "h": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ],
+    "a": [
+     "Manchester United",
+     "Manchester United"
+    ]
+   },
+   {
+    "id": "id1000001772221878",
+    "t": "2027-05-08T14:00:00.000Z",
+    "h": [
+     "Brentford FC",
+     "Brentford"
+    ],
+    "a": [
+     "Aston Villa",
+     "Aston Villa"
+    ]
+   },
+   {
+    "id": "id1000001772221880",
+    "t": "2027-05-08T14:00:00.000Z",
+    "h": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ],
+    "a": [
+     "Sunderland AFC",
+     "Sunderland"
+    ]
+   },
+   {
+    "id": "id1000001772221882",
+    "t": "2027-05-08T14:00:00.000Z",
+    "h": [
+     "Everton FC",
+     "Everton"
+    ],
+    "a": [
+     "Hull City",
+     "Hull"
+    ]
+   },
+   {
+    "id": "id1000001772221884",
+    "t": "2027-05-08T14:00:00.000Z",
+    "h": [
+     "Fulham FC",
+     "Fulham"
+    ],
+    "a": [
+     "Ipswich Town",
+     "Ipswich"
+    ]
+   },
+   {
+    "id": "id1000001772221886",
+    "t": "2027-05-08T14:00:00.000Z",
+    "h": [
+     "Leeds United",
+     "Leeds United"
+    ],
+    "a": [
+     "Arsenal FC",
+     "Arsenal"
+    ]
+   },
+   {
+    "id": "id1000001772221888",
+    "t": "2027-05-08T14:00:00.000Z",
+    "h": [
+     "Manchester City",
+     "Manchester City"
+    ],
+    "a": [
+     "Liverpool FC",
+     "Liverpool"
+    ]
+   },
+   {
+    "id": "id1000001772221890",
+    "t": "2027-05-08T14:00:00.000Z",
+    "h": [
+     "Newcastle United",
+     "Newcastle"
+    ],
+    "a": [
+     "Coventry City",
+     "Coventry"
+    ]
+   },
+   {
+    "id": "id1000001772221892",
+    "t": "2027-05-08T14:00:00.000Z",
+    "h": [
+     "Nottingham Forest",
+     "Nottingham"
+    ],
+    "a": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ]
+   },
+   {
+    "id": "id1000001772221894",
+    "t": "2027-05-08T14:00:00.000Z",
+    "h": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ],
+    "a": [
+     "Chelsea FC",
+     "Chelsea"
+    ]
+   },
+   {
+    "id": "id1000001772221896",
+    "t": "2027-05-15T14:00:00.000Z",
+    "h": [
+     "Arsenal FC",
+     "Arsenal"
+    ],
+    "a": [
+     "Nottingham Forest",
+     "Nottingham"
+    ]
+   },
+   {
+    "id": "id1000001772221898",
+    "t": "2027-05-15T14:00:00.000Z",
+    "h": [
+     "Aston Villa",
+     "Aston Villa"
+    ],
+    "a": [
+     "Newcastle United",
+     "Newcastle"
+    ]
+   },
+   {
+    "id": "id1000001772221900",
+    "t": "2027-05-15T14:00:00.000Z",
+    "h": [
+     "Chelsea FC",
+     "Chelsea"
+    ],
+    "a": [
+     "Everton FC",
+     "Everton"
+    ]
+   },
+   {
+    "id": "id1000001772221902",
+    "t": "2027-05-15T14:00:00.000Z",
+    "h": [
+     "Coventry City",
+     "Coventry"
+    ],
+    "a": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ]
+   },
+   {
+    "id": "id1000001772221904",
+    "t": "2027-05-15T14:00:00.000Z",
+    "h": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ],
+    "a": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ]
+   },
+   {
+    "id": "id1000001772221906",
+    "t": "2027-05-15T14:00:00.000Z",
+    "h": [
+     "Hull City",
+     "Hull"
+    ],
+    "a": [
+     "Fulham FC",
+     "Fulham"
+    ]
+   },
+   {
+    "id": "id1000001772221908",
+    "t": "2027-05-15T14:00:00.000Z",
+    "h": [
+     "Ipswich Town",
+     "Ipswich"
+    ],
+    "a": [
+     "Manchester City",
+     "Manchester City"
+    ]
+   },
+   {
+    "id": "id1000001772221910",
+    "t": "2027-05-15T14:00:00.000Z",
+    "h": [
+     "Liverpool FC",
+     "Liverpool"
+    ],
+    "a": [
+     "Brentford FC",
+     "Brentford"
+    ]
+   },
+   {
+    "id": "id1000001772221912",
+    "t": "2027-05-15T14:00:00.000Z",
+    "h": [
+     "Manchester United",
+     "Manchester United"
+    ],
+    "a": [
+     "Leeds United",
+     "Leeds United"
+    ]
+   },
+   {
+    "id": "id1000001772221914",
+    "t": "2027-05-15T14:00:00.000Z",
+    "h": [
+     "Sunderland AFC",
+     "Sunderland"
+    ],
+    "a": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ]
+   },
+   {
+    "id": "id1000001772221916",
+    "t": "2027-05-23T14:00:00.000Z",
+    "h": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ],
+    "a": [
+     "Chelsea FC",
+     "Chelsea"
+    ]
+   },
+   {
+    "id": "id1000001772221918",
+    "t": "2027-05-23T14:00:00.000Z",
+    "h": [
+     "Brentford FC",
+     "Brentford"
+    ],
+    "a": [
+     "Hull City",
+     "Hull"
+    ]
+   },
+   {
+    "id": "id1000001772221920",
+    "t": "2027-05-23T14:00:00.000Z",
+    "h": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ],
+    "a": [
+     "Liverpool FC",
+     "Liverpool"
+    ]
+   },
+   {
+    "id": "id1000001772221922",
+    "t": "2027-05-23T14:00:00.000Z",
+    "h": [
+     "Everton FC",
+     "Everton"
+    ],
+    "a": [
+     "Arsenal FC",
+     "Arsenal"
+    ]
+   },
+   {
+    "id": "id1000001772221924",
+    "t": "2027-05-23T14:00:00.000Z",
+    "h": [
+     "Fulham FC",
+     "Fulham"
+    ],
+    "a": [
+     "Coventry City",
+     "Coventry"
+    ]
+   },
+   {
+    "id": "id1000001772221926",
+    "t": "2027-05-23T14:00:00.000Z",
+    "h": [
+     "Leeds United",
+     "Leeds United"
+    ],
+    "a": [
+     "Sunderland AFC",
+     "Sunderland"
+    ]
+   },
+   {
+    "id": "id1000001772221928",
+    "t": "2027-05-23T14:00:00.000Z",
+    "h": [
+     "Manchester City",
+     "Manchester City"
+    ],
+    "a": [
+     "Aston Villa",
+     "Aston Villa"
+    ]
+   },
+   {
+    "id": "id1000001772221930",
+    "t": "2027-05-23T14:00:00.000Z",
+    "h": [
+     "Newcastle United",
+     "Newcastle"
+    ],
+    "a": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ]
+   },
+   {
+    "id": "id1000001772221932",
+    "t": "2027-05-23T14:00:00.000Z",
+    "h": [
+     "Nottingham Forest",
+     "Nottingham"
+    ],
+    "a": [
+     "Ipswich Town",
+     "Ipswich"
+    ]
+   },
+   {
+    "id": "id1000001772221934",
+    "t": "2027-05-23T14:00:00.000Z",
+    "h": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ],
+    "a": [
+     "Manchester United",
+     "Manchester United"
+    ]
+   },
+   {
+    "id": "id1000001772221936",
+    "t": "2027-05-30T15:00:00.000Z",
+    "h": [
+     "Arsenal FC",
+     "Arsenal"
+    ],
+    "a": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ]
+   },
+   {
+    "id": "id1000001772221938",
+    "t": "2027-05-30T15:00:00.000Z",
+    "h": [
+     "Aston Villa",
+     "Aston Villa"
+    ],
+    "a": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ]
+   },
+   {
+    "id": "id1000001772221940",
+    "t": "2027-05-30T15:00:00.000Z",
+    "h": [
+     "Chelsea FC",
+     "Chelsea"
+    ],
+    "a": [
+     "Brentford FC",
+     "Brentford"
+    ]
+   },
+   {
+    "id": "id1000001772221942",
+    "t": "2027-05-30T15:00:00.000Z",
+    "h": [
+     "Coventry City",
+     "Coventry"
+    ],
+    "a": [
+     "Nottingham Forest",
+     "Nottingham"
+    ]
+   },
+   {
+    "id": "id1000001772221944",
+    "t": "2027-05-30T15:00:00.000Z",
+    "h": [
+     "Crystal Palace",
+     "Crystal Palace"
+    ],
+    "a": [
+     "Leeds United",
+     "Leeds United"
+    ]
+   },
+   {
+    "id": "id1000001772221946",
+    "t": "2027-05-30T15:00:00.000Z",
+    "h": [
+     "Hull City",
+     "Hull"
+    ],
+    "a": [
+     "Newcastle United",
+     "Newcastle"
+    ]
+   },
+   {
+    "id": "id1000001772221948",
+    "t": "2027-05-30T15:00:00.000Z",
+    "h": [
+     "Ipswich Town",
+     "Ipswich"
+    ],
+    "a": [
+     "Everton FC",
+     "Everton"
+    ]
+   },
+   {
+    "id": "id1000001772221950",
+    "t": "2027-05-30T15:00:00.000Z",
+    "h": [
+     "Liverpool FC",
+     "Liverpool"
+    ],
+    "a": [
+     "AFC Bournemouth",
+     "Bournemouth"
+    ]
+   },
+   {
+    "id": "id1000001772221952",
+    "t": "2027-05-30T15:00:00.000Z",
+    "h": [
+     "Manchester United",
+     "Manchester United"
+    ],
+    "a": [
+     "Fulham FC",
+     "Fulham"
+    ]
+   },
+   {
+    "id": "id1000001772221954",
+    "t": "2027-05-30T15:00:00.000Z",
+    "h": [
+     "Sunderland AFC",
+     "Sunderland"
+    ],
+    "a": [
+     "Manchester City",
+     "Manchester City"
+    ]
+   }
+  ]
+ },
+ "fx": {
+  "5795568": {
+   "tries": 1,
+   "last": "2026-12-20T10:52:47Z",
+   "fid": "id1000001772221502",
+   "n_ok": 1
+  },
+  "5795573": {
+   "tries": 1,
+   "last": "2026-12-20T10:52:50Z",
+   "fid": "id1000001772221512",
+   "n_ok": 1
+  },
+  "5795574": {
+   "tries": 1,
+   "last": "2026-12-20T10:52:53Z",
+   "fid": "id1000001772221514",
+   "n_ok": 1
+  },
+  "5795566": {
+   "tries": 1,
+   "last": "2026-12-20T10:52:56Z",
+   "fid": "id1000001772221496",
+   "n_ok": 1
+  },
+  "5795569": {
+   "tries": 1,
+   "last": "2026-12-20T10:52:59Z",
+   "fid": "id1000001772221504",
+   "n_ok": 1
+  }
+ },
+ "last_run": "2026-12-20T10:53:00Z",
+ "fixtures_sa": {
+  "at": "2026-12-20T10:53:01Z",
+  "items": [
+   {
+    "id": "id1000002371945490",
+    "t": "2026-12-20T11:30:00.000Z",
+    "h": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ],
+    "a": [
+     "Bologna FC",
+     "Bologna"
+    ]
+   },
+   {
+    "id": "id1000002371945504",
+    "t": "2026-12-20T14:00:00.000Z",
+    "h": [
+     "Torino FC",
+     "Torino"
+    ],
+    "a": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ]
+   },
+   {
+    "id": "id1000002371945506",
+    "t": "2026-12-20T14:00:00.000Z",
+    "h": [
+     "Venezia FC",
+     "Venezia"
+    ],
+    "a": [
+     "AC Monza",
+     "Monza"
+    ]
+   },
+   {
+    "id": "id1000002371945494",
+    "t": "2026-12-20T17:00:00.000Z",
+    "h": [
+     "Genoa CFC",
+     "Genoa"
+    ],
+    "a": [
+     "Udinese Calcio",
+     "Udinese"
+    ]
+   },
+   {
+    "id": "id1000002371945488",
+    "t": "2026-12-20T19:45:00.000Z",
+    "h": [
+     "Atalanta BC",
+     "Atalanta"
+    ],
+    "a": [
+     "SSC Napoli",
+     "Napoli"
+    ]
+   },
+   {
+    "id": "id1000002371945510",
+    "t": "2027-01-02T11:30:00.000Z",
+    "h": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ],
+    "a": [
+     "Genoa CFC",
+     "Genoa"
+    ]
+   },
+   {
+    "id": "id1000002371945514",
+    "t": "2027-01-02T14:00:00.000Z",
+    "h": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ],
+    "a": [
+     "Lazio Rome",
+     "Lazio"
+    ]
+   },
+   {
+    "id": "id1000002371945524",
+    "t": "2027-01-02T14:00:00.000Z",
+    "h": [
+     "Torino FC",
+     "Torino"
+    ],
+    "a": [
+     "Venezia FC",
+     "Venezia"
+    ]
+   },
+   {
+    "id": "id1000002371945522",
+    "t": "2027-01-02T17:00:00.000Z",
+    "h": [
+     "AS Roma",
+     "Roma"
+    ],
+    "a": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ]
+   },
+   {
+    "id": "id1000002371945518",
+    "t": "2027-01-02T19:45:00.000Z",
+    "h": [
+     "AC Monza",
+     "Monza"
+    ],
+    "a": [
+     "AC Milan",
+     "Milan"
+    ]
+   },
+   {
+    "id": "id1000002371945516",
+    "t": "2027-01-03T11:30:00.000Z",
+    "h": [
+     "Inter Milano",
+     "Inter"
+    ],
+    "a": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ]
+   },
+   {
+    "id": "id1000002371945512",
+    "t": "2027-01-03T14:00:00.000Z",
+    "h": [
+     "Como 1907",
+     "Como"
+    ],
+    "a": [
+     "US Lecce",
+     "Lecce"
+    ]
+   },
+   {
+    "id": "id1000002371945526",
+    "t": "2027-01-03T14:00:00.000Z",
+    "h": [
+     "Udinese Calcio",
+     "Udinese"
+    ],
+    "a": [
+     "Atalanta BC",
+     "Atalanta"
+    ]
+   },
+   {
+    "id": "id1000002371945520",
+    "t": "2027-01-03T17:00:00.000Z",
+    "h": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ],
+    "a": [
+     "SSC Napoli",
+     "Napoli"
+    ]
+   },
+   {
+    "id": "id1000002371945508",
+    "t": "2027-01-03T19:45:00.000Z",
+    "h": [
+     "Bologna FC",
+     "Bologna"
+    ],
+    "a": [
+     "Juventus Turin",
+     "Juventus"
+    ]
+   },
+   {
+    "id": "id1000002371945532",
+    "t": "2027-01-05T17:30:00.000Z",
+    "h": [
+     "Genoa CFC",
+     "Genoa"
+    ],
+    "a": [
+     "AC Monza",
+     "Monza"
+    ]
+   },
+   {
+    "id": "id1000002371945546",
+    "t": "2027-01-05T17:30:00.000Z",
+    "h": [
+     "Venezia FC",
+     "Venezia"
+    ],
+    "a": [
+     "AS Roma",
+     "Roma"
+    ]
+   },
+   {
+    "id": "id1000002371945540",
+    "t": "2027-01-05T19:45:00.000Z",
+    "h": [
+     "AC Milan",
+     "Milan"
+    ],
+    "a": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ]
+   },
+   {
+    "id": "id1000002371945534",
+    "t": "2027-01-06T11:30:00.000Z",
+    "h": [
+     "Juventus Turin",
+     "Juventus"
+    ],
+    "a": [
+     "Torino FC",
+     "Torino"
+    ]
+   },
+   {
+    "id": "id1000002371945530",
+    "t": "2027-01-06T14:00:00.000Z",
+    "h": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ],
+    "a": [
+     "Bologna FC",
+     "Bologna"
+    ]
+   },
+   {
+    "id": "id1000002371945538",
+    "t": "2027-01-06T14:00:00.000Z",
+    "h": [
+     "US Lecce",
+     "Lecce"
+    ],
+    "a": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ]
+   },
+   {
+    "id": "id1000002371945528",
+    "t": "2027-01-06T17:00:00.000Z",
+    "h": [
+     "Atalanta BC",
+     "Atalanta"
+    ],
+    "a": [
+     "Como 1907",
+     "Como"
+    ]
+   },
+   {
+    "id": "id1000002371945536",
+    "t": "2027-01-06T19:45:00.000Z",
+    "h": [
+     "Lazio Rome",
+     "Lazio"
+    ],
+    "a": [
+     "Inter Milano",
+     "Inter"
+    ]
+   },
+   {
+    "id": "id1000002371945544",
+    "t": "2027-01-07T17:30:00.000Z",
+    "h": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ],
+    "a": [
+     "Udinese Calcio",
+     "Udinese"
+    ]
+   },
+   {
+    "id": "id1000002371945542",
+    "t": "2027-01-07T19:45:00.000Z",
+    "h": [
+     "SSC Napoli",
+     "Napoli"
+    ],
+    "a": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ]
+   },
+   {
+    "id": "id1000002371945558",
+    "t": "2027-01-09T14:00:00.000Z",
+    "h": [
+     "AC Monza",
+     "Monza"
+    ],
+    "a": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ]
+   },
+   {
+    "id": "id1000002371945562",
+    "t": "2027-01-09T17:00:00.000Z",
+    "h": [
+     "AS Roma",
+     "Roma"
+    ],
+    "a": [
+     "AC Milan",
+     "Milan"
+    ]
+   },
+   {
+    "id": "id1000002371945548",
+    "t": "2027-01-09T19:45:00.000Z",
+    "h": [
+     "Bologna FC",
+     "Bologna"
+    ],
+    "a": [
+     "Genoa CFC",
+     "Genoa"
+    ]
+   },
+   {
+    "id": "id1000002371945552",
+    "t": "2027-01-10T11:30:00.000Z",
+    "h": [
+     "Como 1907",
+     "Como"
+    ],
+    "a": [
+     "Lazio Rome",
+     "Lazio"
+    ]
+   },
+   {
+    "id": "id1000002371945554",
+    "t": "2027-01-10T14:00:00.000Z",
+    "h": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ],
+    "a": [
+     "US Lecce",
+     "Lecce"
+    ]
+   },
+   {
+    "id": "id1000002371945560",
+    "t": "2027-01-10T14:00:00.000Z",
+    "h": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ],
+    "a": [
+     "Venezia FC",
+     "Venezia"
+    ]
+   },
+   {
+    "id": "id1000002371945564",
+    "t": "2027-01-10T17:00:00.000Z",
+    "h": [
+     "Torino FC",
+     "Torino"
+    ],
+    "a": [
+     "Atalanta BC",
+     "Atalanta"
+    ]
+   },
+   {
+    "id": "id1000002371945556",
+    "t": "2027-01-10T19:45:00.000Z",
+    "h": [
+     "Inter Milano",
+     "Inter"
+    ],
+    "a": [
+     "Juventus Turin",
+     "Juventus"
+    ]
+   },
+   {
+    "id": "id1000002371945550",
+    "t": "2027-01-11T17:30:00.000Z",
+    "h": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ],
+    "a": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ]
+   },
+   {
+    "id": "id1000002371945566",
+    "t": "2027-01-11T19:45:00.000Z",
+    "h": [
+     "Udinese Calcio",
+     "Udinese"
+    ],
+    "a": [
+     "SSC Napoli",
+     "Napoli"
+    ]
+   },
+   {
+    "id": "id1000002371945582",
+    "t": "2027-01-15T17:30:00.000Z",
+    "h": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ],
+    "a": [
+     "Inter Milano",
+     "Inter"
+    ]
+   },
+   {
+    "id": "id1000002371945568",
+    "t": "2027-01-15T19:45:00.000Z",
+    "h": [
+     "Atalanta BC",
+     "Atalanta"
+    ],
+    "a": [
+     "AS Roma",
+     "Roma"
+    ]
+   },
+   {
+    "id": "id1000002371945570",
+    "t": "2027-01-16T14:00:00.000Z",
+    "h": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ],
+    "a": [
+     "Como 1907",
+     "Como"
+    ]
+   },
+   {
+    "id": "id1000002371945574",
+    "t": "2027-01-16T17:00:00.000Z",
+    "h": [
+     "Lazio Rome",
+     "Lazio"
+    ],
+    "a": [
+     "Bologna FC",
+     "Bologna"
+    ]
+   },
+   {
+    "id": "id1000002371945580",
+    "t": "2027-01-16T19:45:00.000Z",
+    "h": [
+     "SSC Napoli",
+     "Napoli"
+    ],
+    "a": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ]
+   },
+   {
+    "id": "id1000002371945576",
+    "t": "2027-01-17T11:30:00.000Z",
+    "h": [
+     "US Lecce",
+     "Lecce"
+    ],
+    "a": [
+     "Udinese Calcio",
+     "Udinese"
+    ]
+   },
+   {
+    "id": "id1000002371945584",
+    "t": "2027-01-17T14:00:00.000Z",
+    "h": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ],
+    "a": [
+     "AC Monza",
+     "Monza"
+    ]
+   },
+   {
+    "id": "id1000002371945578",
+    "t": "2027-01-17T17:00:00.000Z",
+    "h": [
+     "AC Milan",
+     "Milan"
+    ],
+    "a": [
+     "Torino FC",
+     "Torino"
+    ]
+   },
+   {
+    "id": "id1000002371945572",
+    "t": "2027-01-17T19:45:00.000Z",
+    "h": [
+     "Juventus Turin",
+     "Juventus"
+    ],
+    "a": [
+     "Genoa CFC",
+     "Genoa"
+    ]
+   },
+   {
+    "id": "id1000002371945586",
+    "t": "2027-01-18T19:45:00.000Z",
+    "h": [
+     "Venezia FC",
+     "Venezia"
+    ],
+    "a": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ]
+   },
+   {
+    "id": "id1000002371945588",
+    "t": "2027-01-22T19:45:00.000Z",
+    "h": [
+     "Bologna FC",
+     "Bologna"
+    ],
+    "a": [
+     "Atalanta BC",
+     "Atalanta"
+    ]
+   },
+   {
+    "id": "id1000002371945596",
+    "t": "2027-01-23T14:00:00.000Z",
+    "h": [
+     "Genoa CFC",
+     "Genoa"
+    ],
+    "a": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ]
+   },
+   {
+    "id": "id1000002371945602",
+    "t": "2027-01-23T14:00:00.000Z",
+    "h": [
+     "US Lecce",
+     "Lecce"
+    ],
+    "a": [
+     "Torino FC",
+     "Torino"
+    ]
+   },
+   {
+    "id": "id1000002371945598",
+    "t": "2027-01-23T17:00:00.000Z",
+    "h": [
+     "Inter Milano",
+     "Inter"
+    ],
+    "a": [
+     "Venezia FC",
+     "Venezia"
+    ]
+   },
+   {
+    "id": "id1000002371945606",
+    "t": "2027-01-23T19:45:00.000Z",
+    "h": [
+     "AS Roma",
+     "Roma"
+    ],
+    "a": [
+     "Udinese Calcio",
+     "Udinese"
+    ]
+   },
+   {
+    "id": "id1000002371945592",
+    "t": "2027-01-24T11:30:00.000Z",
+    "h": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ],
+    "a": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ]
+   },
+   {
+    "id": "id1000002371945590",
+    "t": "2027-01-24T14:00:00.000Z",
+    "h": [
+     "Como 1907",
+     "Como"
+    ],
+    "a": [
+     "SSC Napoli",
+     "Napoli"
+    ]
+   },
+   {
+    "id": "id1000002371945594",
+    "t": "2027-01-24T17:00:00.000Z",
+    "h": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ],
+    "a": [
+     "AC Milan",
+     "Milan"
+    ]
+   },
+   {
+    "id": "id1000002371945600",
+    "t": "2027-01-24T19:45:00.000Z",
+    "h": [
+     "Juventus Turin",
+     "Juventus"
+    ],
+    "a": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ]
+   },
+   {
+    "id": "id1000002371945604",
+    "t": "2027-01-25T19:45:00.000Z",
+    "h": [
+     "AC Monza",
+     "Monza"
+    ],
+    "a": [
+     "Lazio Rome",
+     "Lazio"
+    ]
+   },
+   {
+    "id": "id1000002371945608",
+    "t": "2027-01-31T13:00:00.000Z",
+    "h": [
+     "Atalanta BC",
+     "Atalanta"
+    ],
+    "a": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ]
+   },
+   {
+    "id": "id1000002371945610",
+    "t": "2027-01-31T13:00:00.000Z",
+    "h": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ],
+    "a": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ]
+   },
+   {
+    "id": "id1000002371945612",
+    "t": "2027-01-31T13:00:00.000Z",
+    "h": [
+     "Genoa CFC",
+     "Genoa"
+    ],
+    "a": [
+     "US Lecce",
+     "Lecce"
+    ]
+   },
+   {
+    "id": "id1000002371945614",
+    "t": "2027-01-31T13:00:00.000Z",
+    "h": [
+     "Lazio Rome",
+     "Lazio"
+    ],
+    "a": [
+     "Venezia FC",
+     "Venezia"
+    ]
+   },
+   {
+    "id": "id1000002371945616",
+    "t": "2027-01-31T13:00:00.000Z",
+    "h": [
+     "AC Milan",
+     "Milan"
+    ],
+    "a": [
+     "Juventus Turin",
+     "Juventus"
+    ]
+   },
+   {
+    "id": "id1000002371945618",
+    "t": "2027-01-31T13:00:00.000Z",
+    "h": [
+     "AC Monza",
+     "Monza"
+    ],
+    "a": [
+     "AS Roma",
+     "Roma"
+    ]
+   },
+   {
+    "id": "id1000002371945620",
+    "t": "2027-01-31T13:00:00.000Z",
+    "h": [
+     "SSC Napoli",
+     "Napoli"
+    ],
+    "a": [
+     "Inter Milano",
+     "Inter"
+    ]
+   },
+   {
+    "id": "id1000002371945622",
+    "t": "2027-01-31T13:00:00.000Z",
+    "h": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ],
+    "a": [
+     "Como 1907",
+     "Como"
+    ]
+   },
+   {
+    "id": "id1000002371945624",
+    "t": "2027-01-31T13:00:00.000Z",
+    "h": [
+     "Torino FC",
+     "Torino"
+    ],
+    "a": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ]
+   },
+   {
+    "id": "id1000002371945626",
+    "t": "2027-01-31T13:00:00.000Z",
+    "h": [
+     "Udinese Calcio",
+     "Udinese"
+    ],
+    "a": [
+     "Bologna FC",
+     "Bologna"
+    ]
+   },
+   {
+    "id": "id1000002371945628",
+    "t": "2027-02-07T13:00:00.000Z",
+    "h": [
+     "Atalanta BC",
+     "Atalanta"
+    ],
+    "a": [
+     "Lazio Rome",
+     "Lazio"
+    ]
+   },
+   {
+    "id": "id1000002371945630",
+    "t": "2027-02-07T13:00:00.000Z",
+    "h": [
+     "Bologna FC",
+     "Bologna"
+    ],
+    "a": [
+     "AC Milan",
+     "Milan"
+    ]
+   },
+   {
+    "id": "id1000002371945632",
+    "t": "2027-02-07T13:00:00.000Z",
+    "h": [
+     "Como 1907",
+     "Como"
+    ],
+    "a": [
+     "AC Monza",
+     "Monza"
+    ]
+   },
+   {
+    "id": "id1000002371945634",
+    "t": "2027-02-07T13:00:00.000Z",
+    "h": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ],
+    "a": [
+     "Udinese Calcio",
+     "Udinese"
+    ]
+   },
+   {
+    "id": "id1000002371945636",
+    "t": "2027-02-07T13:00:00.000Z",
+    "h": [
+     "Inter Milano",
+     "Inter"
+    ],
+    "a": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ]
+   },
+   {
+    "id": "id1000002371945638",
+    "t": "2027-02-07T13:00:00.000Z",
+    "h": [
+     "Juventus Turin",
+     "Juventus"
+    ],
+    "a": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ]
+   },
+   {
+    "id": "id1000002371945640",
+    "t": "2027-02-07T13:00:00.000Z",
+    "h": [
+     "US Lecce",
+     "Lecce"
+    ],
+    "a": [
+     "SSC Napoli",
+     "Napoli"
+    ]
+   },
+   {
+    "id": "id1000002371945642",
+    "t": "2027-02-07T13:00:00.000Z",
+    "h": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ],
+    "a": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ]
+   },
+   {
+    "id": "id1000002371945644",
+    "t": "2027-02-07T13:00:00.000Z",
+    "h": [
+     "AS Roma",
+     "Roma"
+    ],
+    "a": [
+     "Torino FC",
+     "Torino"
+    ]
+   },
+   {
+    "id": "id1000002371945646",
+    "t": "2027-02-07T13:00:00.000Z",
+    "h": [
+     "Venezia FC",
+     "Venezia"
+    ],
+    "a": [
+     "Genoa CFC",
+     "Genoa"
+    ]
+   },
+   {
+    "id": "id1000002371945648",
+    "t": "2027-02-14T13:00:00.000Z",
+    "h": [
+     "Bologna FC",
+     "Bologna"
+    ],
+    "a": [
+     "Como 1907",
+     "Como"
+    ]
+   },
+   {
+    "id": "id1000002371945650",
+    "t": "2027-02-14T13:00:00.000Z",
+    "h": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ],
+    "a": [
+     "Lazio Rome",
+     "Lazio"
+    ]
+   },
+   {
+    "id": "id1000002371945652",
+    "t": "2027-02-14T13:00:00.000Z",
+    "h": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ],
+    "a": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ]
+   },
+   {
+    "id": "id1000002371945654",
+    "t": "2027-02-14T13:00:00.000Z",
+    "h": [
+     "Genoa CFC",
+     "Genoa"
+    ],
+    "a": [
+     "Atalanta BC",
+     "Atalanta"
+    ]
+   },
+   {
+    "id": "id1000002371945656",
+    "t": "2027-02-14T13:00:00.000Z",
+    "h": [
+     "Inter Milano",
+     "Inter"
+    ],
+    "a": [
+     "AC Milan",
+     "Milan"
+    ]
+   },
+   {
+    "id": "id1000002371945658",
+    "t": "2027-02-14T13:00:00.000Z",
+    "h": [
+     "AC Monza",
+     "Monza"
+    ],
+    "a": [
+     "US Lecce",
+     "Lecce"
+    ]
+   },
+   {
+    "id": "id1000002371945660",
+    "t": "2027-02-14T13:00:00.000Z",
+    "h": [
+     "SSC Napoli",
+     "Napoli"
+    ],
+    "a": [
+     "Juventus Turin",
+     "Juventus"
+    ]
+   },
+   {
+    "id": "id1000002371945662",
+    "t": "2027-02-14T13:00:00.000Z",
+    "h": [
+     "AS Roma",
+     "Roma"
+    ],
+    "a": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ]
+   },
+   {
+    "id": "id1000002371945664",
+    "t": "2027-02-14T13:00:00.000Z",
+    "h": [
+     "Torino FC",
+     "Torino"
+    ],
+    "a": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ]
+   },
+   {
+    "id": "id1000002371945666",
+    "t": "2027-02-14T13:00:00.000Z",
+    "h": [
+     "Udinese Calcio",
+     "Udinese"
+    ],
+    "a": [
+     "Venezia FC",
+     "Venezia"
+    ]
+   },
+   {
+    "id": "id1000002371945668",
+    "t": "2027-02-21T13:00:00.000Z",
+    "h": [
+     "Atalanta BC",
+     "Atalanta"
+    ],
+    "a": [
+     "AC Monza",
+     "Monza"
+    ]
+   },
+   {
+    "id": "id1000002371945670",
+    "t": "2027-02-21T13:00:00.000Z",
+    "h": [
+     "Como 1907",
+     "Como"
+    ],
+    "a": [
+     "Torino FC",
+     "Torino"
+    ]
+   },
+   {
+    "id": "id1000002371945672",
+    "t": "2027-02-21T13:00:00.000Z",
+    "h": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ],
+    "a": [
+     "Inter Milano",
+     "Inter"
+    ]
+   },
+   {
+    "id": "id1000002371945674",
+    "t": "2027-02-21T13:00:00.000Z",
+    "h": [
+     "Juventus Turin",
+     "Juventus"
+    ],
+    "a": [
+     "Bologna FC",
+     "Bologna"
+    ]
+   },
+   {
+    "id": "id1000002371945676",
+    "t": "2027-02-21T13:00:00.000Z",
+    "h": [
+     "Lazio Rome",
+     "Lazio"
+    ],
+    "a": [
+     "SSC Napoli",
+     "Napoli"
+    ]
+   },
+   {
+    "id": "id1000002371945678",
+    "t": "2027-02-21T13:00:00.000Z",
+    "h": [
+     "US Lecce",
+     "Lecce"
+    ],
+    "a": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ]
+   },
+   {
+    "id": "id1000002371945680",
+    "t": "2027-02-21T13:00:00.000Z",
+    "h": [
+     "AC Milan",
+     "Milan"
+    ],
+    "a": [
+     "Genoa CFC",
+     "Genoa"
+    ]
+   },
+   {
+    "id": "id1000002371945682",
+    "t": "2027-02-21T13:00:00.000Z",
+    "h": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ],
+    "a": [
+     "AS Roma",
+     "Roma"
+    ]
+   },
+   {
+    "id": "id1000002371945684",
+    "t": "2027-02-21T13:00:00.000Z",
+    "h": [
+     "Udinese Calcio",
+     "Udinese"
+    ],
+    "a": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ]
+   },
+   {
+    "id": "id1000002371945686",
+    "t": "2027-02-21T13:00:00.000Z",
+    "h": [
+     "Venezia FC",
+     "Venezia"
+    ],
+    "a": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ]
+   },
+   {
+    "id": "id1000002371945688",
+    "t": "2027-02-28T13:00:00.000Z",
+    "h": [
+     "Bologna FC",
+     "Bologna"
+    ],
+    "a": [
+     "US Lecce",
+     "Lecce"
+    ]
+   },
+   {
+    "id": "id1000002371945690",
+    "t": "2027-02-28T13:00:00.000Z",
+    "h": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ],
+    "a": [
+     "Udinese Calcio",
+     "Udinese"
+    ]
+   },
+   {
+    "id": "id1000002371945692",
+    "t": "2027-02-28T13:00:00.000Z",
+    "h": [
+     "Como 1907",
+     "Como"
+    ],
+    "a": [
+     "AC Milan",
+     "Milan"
+    ]
+   },
+   {
+    "id": "id1000002371945694",
+    "t": "2027-02-28T13:00:00.000Z",
+    "h": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ],
+    "a": [
+     "SSC Napoli",
+     "Napoli"
+    ]
+   },
+   {
+    "id": "id1000002371945696",
+    "t": "2027-02-28T13:00:00.000Z",
+    "h": [
+     "Genoa CFC",
+     "Genoa"
+    ],
+    "a": [
+     "Lazio Rome",
+     "Lazio"
+    ]
+   },
+   {
+    "id": "id1000002371945698",
+    "t": "2027-02-28T13:00:00.000Z",
+    "h": [
+     "Inter Milano",
+     "Inter"
+    ],
+    "a": [
+     "Atalanta BC",
+     "Atalanta"
+    ]
+   },
+   {
+    "id": "id1000002371945700",
+    "t": "2027-02-28T13:00:00.000Z",
+    "h": [
+     "AC Monza",
+     "Monza"
+    ],
+    "a": [
+     "Juventus Turin",
+     "Juventus"
+    ]
+   },
+   {
+    "id": "id1000002371945702",
+    "t": "2027-02-28T13:00:00.000Z",
+    "h": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ],
+    "a": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ]
+   },
+   {
+    "id": "id1000002371945704",
+    "t": "2027-02-28T13:00:00.000Z",
+    "h": [
+     "AS Roma",
+     "Roma"
+    ],
+    "a": [
+     "Venezia FC",
+     "Venezia"
+    ]
+   },
+   {
+    "id": "id1000002371945706",
+    "t": "2027-02-28T13:00:00.000Z",
+    "h": [
+     "Torino FC",
+     "Torino"
+    ],
+    "a": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ]
+   },
+   {
+    "id": "id1000002371945708",
+    "t": "2027-03-07T13:00:00.000Z",
+    "h": [
+     "Atalanta BC",
+     "Atalanta"
+    ],
+    "a": [
+     "Torino FC",
+     "Torino"
+    ]
+   },
+   {
+    "id": "id1000002371945710",
+    "t": "2027-03-07T13:00:00.000Z",
+    "h": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ],
+    "a": [
+     "Venezia FC",
+     "Venezia"
+    ]
+   },
+   {
+    "id": "id1000002371945712",
+    "t": "2027-03-07T13:00:00.000Z",
+    "h": [
+     "Juventus Turin",
+     "Juventus"
+    ],
+    "a": [
+     "AS Roma",
+     "Roma"
+    ]
+   },
+   {
+    "id": "id1000002371945714",
+    "t": "2027-03-07T13:00:00.000Z",
+    "h": [
+     "Lazio Rome",
+     "Lazio"
+    ],
+    "a": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ]
+   },
+   {
+    "id": "id1000002371945716",
+    "t": "2027-03-07T13:00:00.000Z",
+    "h": [
+     "US Lecce",
+     "Lecce"
+    ],
+    "a": [
+     "Como 1907",
+     "Como"
+    ]
+   },
+   {
+    "id": "id1000002371945718",
+    "t": "2027-03-07T13:00:00.000Z",
+    "h": [
+     "AC Milan",
+     "Milan"
+    ],
+    "a": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ]
+   },
+   {
+    "id": "id1000002371945720",
+    "t": "2027-03-07T13:00:00.000Z",
+    "h": [
+     "AC Monza",
+     "Monza"
+    ],
+    "a": [
+     "Genoa CFC",
+     "Genoa"
+    ]
+   },
+   {
+    "id": "id1000002371945722",
+    "t": "2027-03-07T13:00:00.000Z",
+    "h": [
+     "SSC Napoli",
+     "Napoli"
+    ],
+    "a": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ]
+   },
+   {
+    "id": "id1000002371945724",
+    "t": "2027-03-07T13:00:00.000Z",
+    "h": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ],
+    "a": [
+     "Bologna FC",
+     "Bologna"
+    ]
+   },
+   {
+    "id": "id1000002371945726",
+    "t": "2027-03-07T13:00:00.000Z",
+    "h": [
+     "Udinese Calcio",
+     "Udinese"
+    ],
+    "a": [
+     "Inter Milano",
+     "Inter"
+    ]
+   },
+   {
+    "id": "id1000002371945728",
+    "t": "2027-03-14T13:00:00.000Z",
+    "h": [
+     "Bologna FC",
+     "Bologna"
+    ],
+    "a": [
+     "SSC Napoli",
+     "Napoli"
+    ]
+   },
+   {
+    "id": "id1000002371945730",
+    "t": "2027-03-14T13:00:00.000Z",
+    "h": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ],
+    "a": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ]
+   },
+   {
+    "id": "id1000002371945732",
+    "t": "2027-03-14T13:00:00.000Z",
+    "h": [
+     "Como 1907",
+     "Como"
+    ],
+    "a": [
+     "Udinese Calcio",
+     "Udinese"
+    ]
+   },
+   {
+    "id": "id1000002371945734",
+    "t": "2027-03-14T13:00:00.000Z",
+    "h": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ],
+    "a": [
+     "AC Monza",
+     "Monza"
+    ]
+   },
+   {
+    "id": "id1000002371945736",
+    "t": "2027-03-14T13:00:00.000Z",
+    "h": [
+     "Genoa CFC",
+     "Genoa"
+    ],
+    "a": [
+     "AS Roma",
+     "Roma"
+    ]
+   },
+   {
+    "id": "id1000002371945738",
+    "t": "2027-03-14T13:00:00.000Z",
+    "h": [
+     "Lazio Rome",
+     "Lazio"
+    ],
+    "a": [
+     "Juventus Turin",
+     "Juventus"
+    ]
+   },
+   {
+    "id": "id1000002371945740",
+    "t": "2027-03-14T13:00:00.000Z",
+    "h": [
+     "AC Milan",
+     "Milan"
+    ],
+    "a": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ]
+   },
+   {
+    "id": "id1000002371945742",
+    "t": "2027-03-14T13:00:00.000Z",
+    "h": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ],
+    "a": [
+     "US Lecce",
+     "Lecce"
+    ]
+   },
+   {
+    "id": "id1000002371945744",
+    "t": "2027-03-14T13:00:00.000Z",
+    "h": [
+     "Torino FC",
+     "Torino"
+    ],
+    "a": [
+     "Inter Milano",
+     "Inter"
+    ]
+   },
+   {
+    "id": "id1000002371945746",
+    "t": "2027-03-14T13:00:00.000Z",
+    "h": [
+     "Venezia FC",
+     "Venezia"
+    ],
+    "a": [
+     "Atalanta BC",
+     "Atalanta"
+    ]
+   },
+   {
+    "id": "id1000002371945748",
+    "t": "2027-03-21T13:00:00.000Z",
+    "h": [
+     "Atalanta BC",
+     "Atalanta"
+    ],
+    "a": [
+     "AC Milan",
+     "Milan"
+    ]
+   },
+   {
+    "id": "id1000002371945750",
+    "t": "2027-03-21T13:00:00.000Z",
+    "h": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ],
+    "a": [
+     "Genoa CFC",
+     "Genoa"
+    ]
+   },
+   {
+    "id": "id1000002371945752",
+    "t": "2027-03-21T13:00:00.000Z",
+    "h": [
+     "Inter Milano",
+     "Inter"
+    ],
+    "a": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ]
+   },
+   {
+    "id": "id1000002371945754",
+    "t": "2027-03-21T13:00:00.000Z",
+    "h": [
+     "Juventus Turin",
+     "Juventus"
+    ],
+    "a": [
+     "Como 1907",
+     "Como"
+    ]
+   },
+   {
+    "id": "id1000002371945756",
+    "t": "2027-03-21T13:00:00.000Z",
+    "h": [
+     "AC Monza",
+     "Monza"
+    ],
+    "a": [
+     "Bologna FC",
+     "Bologna"
+    ]
+   },
+   {
+    "id": "id1000002371945758",
+    "t": "2027-03-21T13:00:00.000Z",
+    "h": [
+     "SSC Napoli",
+     "Napoli"
+    ],
+    "a": [
+     "Venezia FC",
+     "Venezia"
+    ]
+   },
+   {
+    "id": "id1000002371945760",
+    "t": "2027-03-21T13:00:00.000Z",
+    "h": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ],
+    "a": [
+     "Lazio Rome",
+     "Lazio"
+    ]
+   },
+   {
+    "id": "id1000002371945762",
+    "t": "2027-03-21T13:00:00.000Z",
+    "h": [
+     "AS Roma",
+     "Roma"
+    ],
+    "a": [
+     "US Lecce",
+     "Lecce"
+    ]
+   },
+   {
+    "id": "id1000002371945764",
+    "t": "2027-03-21T13:00:00.000Z",
+    "h": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ],
+    "a": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ]
+   },
+   {
+    "id": "id1000002371945766",
+    "t": "2027-03-21T13:00:00.000Z",
+    "h": [
+     "Udinese Calcio",
+     "Udinese"
+    ],
+    "a": [
+     "Torino FC",
+     "Torino"
+    ]
+   },
+   {
+    "id": "id1000002371945768",
+    "t": "2027-04-04T13:00:00.000Z",
+    "h": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ],
+    "a": [
+     "SSC Napoli",
+     "Napoli"
+    ]
+   },
+   {
+    "id": "id1000002371945770",
+    "t": "2027-04-04T13:00:00.000Z",
+    "h": [
+     "Como 1907",
+     "Como"
+    ],
+    "a": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ]
+   },
+   {
+    "id": "id1000002371945772",
+    "t": "2027-04-04T13:00:00.000Z",
+    "h": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ],
+    "a": [
+     "Udinese Calcio",
+     "Udinese"
+    ]
+   },
+   {
+    "id": "id1000002371945774",
+    "t": "2027-04-04T13:00:00.000Z",
+    "h": [
+     "Genoa CFC",
+     "Genoa"
+    ],
+    "a": [
+     "Inter Milano",
+     "Inter"
+    ]
+   },
+   {
+    "id": "id1000002371945776",
+    "t": "2027-04-04T13:00:00.000Z",
+    "h": [
+     "US Lecce",
+     "Lecce"
+    ],
+    "a": [
+     "Lazio Rome",
+     "Lazio"
+    ]
+   },
+   {
+    "id": "id1000002371945778",
+    "t": "2027-04-04T13:00:00.000Z",
+    "h": [
+     "AC Milan",
+     "Milan"
+    ],
+    "a": [
+     "AC Monza",
+     "Monza"
+    ]
+   },
+   {
+    "id": "id1000002371945780",
+    "t": "2027-04-04T13:00:00.000Z",
+    "h": [
+     "AS Roma",
+     "Roma"
+    ],
+    "a": [
+     "Bologna FC",
+     "Bologna"
+    ]
+   },
+   {
+    "id": "id1000002371945782",
+    "t": "2027-04-04T13:00:00.000Z",
+    "h": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ],
+    "a": [
+     "Atalanta BC",
+     "Atalanta"
+    ]
+   },
+   {
+    "id": "id1000002371945784",
+    "t": "2027-04-04T13:00:00.000Z",
+    "h": [
+     "Torino FC",
+     "Torino"
+    ],
+    "a": [
+     "Juventus Turin",
+     "Juventus"
+    ]
+   },
+   {
+    "id": "id1000002371945786",
+    "t": "2027-04-04T13:00:00.000Z",
+    "h": [
+     "Venezia FC",
+     "Venezia"
+    ],
+    "a": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ]
+   },
+   {
+    "id": "id1000002371945788",
+    "t": "2027-04-11T13:00:00.000Z",
+    "h": [
+     "Bologna FC",
+     "Bologna"
+    ],
+    "a": [
+     "Venezia FC",
+     "Venezia"
+    ]
+   },
+   {
+    "id": "id1000002371945790",
+    "t": "2027-04-11T13:00:00.000Z",
+    "h": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ],
+    "a": [
+     "Atalanta BC",
+     "Atalanta"
+    ]
+   },
+   {
+    "id": "id1000002371945792",
+    "t": "2027-04-11T13:00:00.000Z",
+    "h": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ],
+    "a": [
+     "AC Milan",
+     "Milan"
+    ]
+   },
+   {
+    "id": "id1000002371945794",
+    "t": "2027-04-11T13:00:00.000Z",
+    "h": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ],
+    "a": [
+     "Genoa CFC",
+     "Genoa"
+    ]
+   },
+   {
+    "id": "id1000002371945796",
+    "t": "2027-04-11T13:00:00.000Z",
+    "h": [
+     "Inter Milano",
+     "Inter"
+    ],
+    "a": [
+     "AS Roma",
+     "Roma"
+    ]
+   },
+   {
+    "id": "id1000002371945798",
+    "t": "2027-04-11T13:00:00.000Z",
+    "h": [
+     "Juventus Turin",
+     "Juventus"
+    ],
+    "a": [
+     "US Lecce",
+     "Lecce"
+    ]
+   },
+   {
+    "id": "id1000002371945800",
+    "t": "2027-04-11T13:00:00.000Z",
+    "h": [
+     "Lazio Rome",
+     "Lazio"
+    ],
+    "a": [
+     "Torino FC",
+     "Torino"
+    ]
+   },
+   {
+    "id": "id1000002371945802",
+    "t": "2027-04-11T13:00:00.000Z",
+    "h": [
+     "SSC Napoli",
+     "Napoli"
+    ],
+    "a": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ]
+   },
+   {
+    "id": "id1000002371945804",
+    "t": "2027-04-11T13:00:00.000Z",
+    "h": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ],
+    "a": [
+     "Como 1907",
+     "Como"
+    ]
+   },
+   {
+    "id": "id1000002371945806",
+    "t": "2027-04-11T13:00:00.000Z",
+    "h": [
+     "Udinese Calcio",
+     "Udinese"
+    ],
+    "a": [
+     "AC Monza",
+     "Monza"
+    ]
+   },
+   {
+    "id": "id1000002371945808",
+    "t": "2027-04-18T13:00:00.000Z",
+    "h": [
+     "Atalanta BC",
+     "Atalanta"
+    ],
+    "a": [
+     "Udinese Calcio",
+     "Udinese"
+    ]
+   },
+   {
+    "id": "id1000002371945810",
+    "t": "2027-04-18T13:00:00.000Z",
+    "h": [
+     "Bologna FC",
+     "Bologna"
+    ],
+    "a": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ]
+   },
+   {
+    "id": "id1000002371945812",
+    "t": "2027-04-18T13:00:00.000Z",
+    "h": [
+     "Como 1907",
+     "Como"
+    ],
+    "a": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ]
+   },
+   {
+    "id": "id1000002371945814",
+    "t": "2027-04-18T13:00:00.000Z",
+    "h": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ],
+    "a": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ]
+   },
+   {
+    "id": "id1000002371945816",
+    "t": "2027-04-18T13:00:00.000Z",
+    "h": [
+     "AC Milan",
+     "Milan"
+    ],
+    "a": [
+     "SSC Napoli",
+     "Napoli"
+    ]
+   },
+   {
+    "id": "id1000002371945818",
+    "t": "2027-04-18T13:00:00.000Z",
+    "h": [
+     "AC Monza",
+     "Monza"
+    ],
+    "a": [
+     "Inter Milano",
+     "Inter"
+    ]
+   },
+   {
+    "id": "id1000002371945820",
+    "t": "2027-04-18T13:00:00.000Z",
+    "h": [
+     "AS Roma",
+     "Roma"
+    ],
+    "a": [
+     "Lazio Rome",
+     "Lazio"
+    ]
+   },
+   {
+    "id": "id1000002371945822",
+    "t": "2027-04-18T13:00:00.000Z",
+    "h": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ],
+    "a": [
+     "US Lecce",
+     "Lecce"
+    ]
+   },
+   {
+    "id": "id1000002371945824",
+    "t": "2027-04-18T13:00:00.000Z",
+    "h": [
+     "Torino FC",
+     "Torino"
+    ],
+    "a": [
+     "Genoa CFC",
+     "Genoa"
+    ]
+   },
+   {
+    "id": "id1000002371945826",
+    "t": "2027-04-18T13:00:00.000Z",
+    "h": [
+     "Venezia FC",
+     "Venezia"
+    ],
+    "a": [
+     "Juventus Turin",
+     "Juventus"
+    ]
+   },
+   {
+    "id": "id1000002371945828",
+    "t": "2027-04-25T13:00:00.000Z",
+    "h": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ],
+    "a": [
+     "AC Monza",
+     "Monza"
+    ]
+   },
+   {
+    "id": "id1000002371945830",
+    "t": "2027-04-25T13:00:00.000Z",
+    "h": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ],
+    "a": [
+     "AS Roma",
+     "Roma"
+    ]
+   },
+   {
+    "id": "id1000002371945832",
+    "t": "2027-04-25T13:00:00.000Z",
+    "h": [
+     "Genoa CFC",
+     "Genoa"
+    ],
+    "a": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ]
+   },
+   {
+    "id": "id1000002371945834",
+    "t": "2027-04-25T13:00:00.000Z",
+    "h": [
+     "Inter Milano",
+     "Inter"
+    ],
+    "a": [
+     "Bologna FC",
+     "Bologna"
+    ]
+   },
+   {
+    "id": "id1000002371945836",
+    "t": "2027-04-25T13:00:00.000Z",
+    "h": [
+     "Juventus Turin",
+     "Juventus"
+    ],
+    "a": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ]
+   },
+   {
+    "id": "id1000002371945838",
+    "t": "2027-04-25T13:00:00.000Z",
+    "h": [
+     "Lazio Rome",
+     "Lazio"
+    ],
+    "a": [
+     "Como 1907",
+     "Como"
+    ]
+   },
+   {
+    "id": "id1000002371945840",
+    "t": "2027-04-25T13:00:00.000Z",
+    "h": [
+     "US Lecce",
+     "Lecce"
+    ],
+    "a": [
+     "AC Milan",
+     "Milan"
+    ]
+   },
+   {
+    "id": "id1000002371945842",
+    "t": "2027-04-25T13:00:00.000Z",
+    "h": [
+     "SSC Napoli",
+     "Napoli"
+    ],
+    "a": [
+     "Udinese Calcio",
+     "Udinese"
+    ]
+   },
+   {
+    "id": "id1000002371945844",
+    "t": "2027-04-25T13:00:00.000Z",
+    "h": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ],
+    "a": [
+     "Atalanta BC",
+     "Atalanta"
+    ]
+   },
+   {
+    "id": "id1000002371945846",
+    "t": "2027-04-25T13:00:00.000Z",
+    "h": [
+     "Venezia FC",
+     "Venezia"
+    ],
+    "a": [
+     "Torino FC",
+     "Torino"
+    ]
+   },
+   {
+    "id": "id1000002371945848",
+    "t": "2027-05-02T13:00:00.000Z",
+    "h": [
+     "Atalanta BC",
+     "Atalanta"
+    ],
+    "a": [
+     "Juventus Turin",
+     "Juventus"
+    ]
+   },
+   {
+    "id": "id1000002371945850",
+    "t": "2027-05-02T13:00:00.000Z",
+    "h": [
+     "Bologna FC",
+     "Bologna"
+    ],
+    "a": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ]
+   },
+   {
+    "id": "id1000002371945852",
+    "t": "2027-05-02T13:00:00.000Z",
+    "h": [
+     "Como 1907",
+     "Como"
+    ],
+    "a": [
+     "Inter Milano",
+     "Inter"
+    ]
+   },
+   {
+    "id": "id1000002371945854",
+    "t": "2027-05-02T13:00:00.000Z",
+    "h": [
+     "US Lecce",
+     "Lecce"
+    ],
+    "a": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ]
+   },
+   {
+    "id": "id1000002371945856",
+    "t": "2027-05-02T13:00:00.000Z",
+    "h": [
+     "AC Milan",
+     "Milan"
+    ],
+    "a": [
+     "Lazio Rome",
+     "Lazio"
+    ]
+   },
+   {
+    "id": "id1000002371945858",
+    "t": "2027-05-02T13:00:00.000Z",
+    "h": [
+     "AC Monza",
+     "Monza"
+    ],
+    "a": [
+     "Venezia FC",
+     "Venezia"
+    ]
+   },
+   {
+    "id": "id1000002371945860",
+    "t": "2027-05-02T13:00:00.000Z",
+    "h": [
+     "AS Roma",
+     "Roma"
+    ],
+    "a": [
+     "SSC Napoli",
+     "Napoli"
+    ]
+   },
+   {
+    "id": "id1000002371945862",
+    "t": "2027-05-02T13:00:00.000Z",
+    "h": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ],
+    "a": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ]
+   },
+   {
+    "id": "id1000002371945864",
+    "t": "2027-05-02T13:00:00.000Z",
+    "h": [
+     "Torino FC",
+     "Torino"
+    ],
+    "a": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ]
+   },
+   {
+    "id": "id1000002371945866",
+    "t": "2027-05-02T13:00:00.000Z",
+    "h": [
+     "Udinese Calcio",
+     "Udinese"
+    ],
+    "a": [
+     "Genoa CFC",
+     "Genoa"
+    ]
+   },
+   {
+    "id": "id1000002371945868",
+    "t": "2027-05-09T13:00:00.000Z",
+    "h": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ],
+    "a": [
+     "AS Roma",
+     "Roma"
+    ]
+   },
+   {
+    "id": "id1000002371945870",
+    "t": "2027-05-09T13:00:00.000Z",
+    "h": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ],
+    "a": [
+     "Atalanta BC",
+     "Atalanta"
+    ]
+   },
+   {
+    "id": "id1000002371945872",
+    "t": "2027-05-09T13:00:00.000Z",
+    "h": [
+     "Genoa CFC",
+     "Genoa"
+    ],
+    "a": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ]
+   },
+   {
+    "id": "id1000002371945874",
+    "t": "2027-05-09T13:00:00.000Z",
+    "h": [
+     "Inter Milano",
+     "Inter"
+    ],
+    "a": [
+     "US Lecce",
+     "Lecce"
+    ]
+   },
+   {
+    "id": "id1000002371945876",
+    "t": "2027-05-09T13:00:00.000Z",
+    "h": [
+     "Lazio Rome",
+     "Lazio"
+    ],
+    "a": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ]
+   },
+   {
+    "id": "id1000002371945878",
+    "t": "2027-05-09T13:00:00.000Z",
+    "h": [
+     "SSC Napoli",
+     "Napoli"
+    ],
+    "a": [
+     "AC Monza",
+     "Monza"
+    ]
+   },
+   {
+    "id": "id1000002371945880",
+    "t": "2027-05-09T13:00:00.000Z",
+    "h": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ],
+    "a": [
+     "AC Milan",
+     "Milan"
+    ]
+   },
+   {
+    "id": "id1000002371945882",
+    "t": "2027-05-09T13:00:00.000Z",
+    "h": [
+     "Torino FC",
+     "Torino"
+    ],
+    "a": [
+     "Bologna FC",
+     "Bologna"
+    ]
+   },
+   {
+    "id": "id1000002371945884",
+    "t": "2027-05-09T13:00:00.000Z",
+    "h": [
+     "Udinese Calcio",
+     "Udinese"
+    ],
+    "a": [
+     "Juventus Turin",
+     "Juventus"
+    ]
+   },
+   {
+    "id": "id1000002371945886",
+    "t": "2027-05-09T13:00:00.000Z",
+    "h": [
+     "Venezia FC",
+     "Venezia"
+    ],
+    "a": [
+     "Como 1907",
+     "Como"
+    ]
+   },
+   {
+    "id": "id1000002371945888",
+    "t": "2027-05-16T13:00:00.000Z",
+    "h": [
+     "Bologna FC",
+     "Bologna"
+    ],
+    "a": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ]
+   },
+   {
+    "id": "id1000002371945890",
+    "t": "2027-05-16T13:00:00.000Z",
+    "h": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ],
+    "a": [
+     "Torino FC",
+     "Torino"
+    ]
+   },
+   {
+    "id": "id1000002371945892",
+    "t": "2027-05-16T13:00:00.000Z",
+    "h": [
+     "Como 1907",
+     "Como"
+    ],
+    "a": [
+     "Atalanta BC",
+     "Atalanta"
+    ]
+   },
+   {
+    "id": "id1000002371945894",
+    "t": "2027-05-16T13:00:00.000Z",
+    "h": [
+     "Juventus Turin",
+     "Juventus"
+    ],
+    "a": [
+     "Inter Milano",
+     "Inter"
+    ]
+   },
+   {
+    "id": "id1000002371945896",
+    "t": "2027-05-16T13:00:00.000Z",
+    "h": [
+     "Lazio Rome",
+     "Lazio"
+    ],
+    "a": [
+     "Udinese Calcio",
+     "Udinese"
+    ]
+   },
+   {
+    "id": "id1000002371945898",
+    "t": "2027-05-16T13:00:00.000Z",
+    "h": [
+     "US Lecce",
+     "Lecce"
+    ],
+    "a": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ]
+   },
+   {
+    "id": "id1000002371945900",
+    "t": "2027-05-16T13:00:00.000Z",
+    "h": [
+     "AC Milan",
+     "Milan"
+    ],
+    "a": [
+     "AS Roma",
+     "Roma"
+    ]
+   },
+   {
+    "id": "id1000002371945902",
+    "t": "2027-05-16T13:00:00.000Z",
+    "h": [
+     "AC Monza",
+     "Monza"
+    ],
+    "a": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ]
+   },
+   {
+    "id": "id1000002371945904",
+    "t": "2027-05-16T13:00:00.000Z",
+    "h": [
+     "SSC Napoli",
+     "Napoli"
+    ],
+    "a": [
+     "Genoa CFC",
+     "Genoa"
+    ]
+   },
+   {
+    "id": "id1000002371945906",
+    "t": "2027-05-16T13:00:00.000Z",
+    "h": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ],
+    "a": [
+     "Venezia FC",
+     "Venezia"
+    ]
+   },
+   {
+    "id": "id1000002371945908",
+    "t": "2027-05-23T13:00:00.000Z",
+    "h": [
+     "Atalanta BC",
+     "Atalanta"
+    ],
+    "a": [
+     "US Lecce",
+     "Lecce"
+    ]
+   },
+   {
+    "id": "id1000002371945910",
+    "t": "2027-05-23T13:00:00.000Z",
+    "h": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ],
+    "a": [
+     "AC Monza",
+     "Monza"
+    ]
+   },
+   {
+    "id": "id1000002371945912",
+    "t": "2027-05-23T13:00:00.000Z",
+    "h": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ],
+    "a": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ]
+   },
+   {
+    "id": "id1000002371945914",
+    "t": "2027-05-23T13:00:00.000Z",
+    "h": [
+     "Genoa CFC",
+     "Genoa"
+    ],
+    "a": [
+     "Bologna FC",
+     "Bologna"
+    ]
+   },
+   {
+    "id": "id1000002371945916",
+    "t": "2027-05-23T13:00:00.000Z",
+    "h": [
+     "Inter Milano",
+     "Inter"
+    ],
+    "a": [
+     "Lazio Rome",
+     "Lazio"
+    ]
+   },
+   {
+    "id": "id1000002371945918",
+    "t": "2027-05-23T13:00:00.000Z",
+    "h": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ],
+    "a": [
+     "Juventus Turin",
+     "Juventus"
+    ]
+   },
+   {
+    "id": "id1000002371945920",
+    "t": "2027-05-23T13:00:00.000Z",
+    "h": [
+     "AS Roma",
+     "Roma"
+    ],
+    "a": [
+     "Como 1907",
+     "Como"
+    ]
+   },
+   {
+    "id": "id1000002371945922",
+    "t": "2027-05-23T13:00:00.000Z",
+    "h": [
+     "Torino FC",
+     "Torino"
+    ],
+    "a": [
+     "SSC Napoli",
+     "Napoli"
+    ]
+   },
+   {
+    "id": "id1000002371945924",
+    "t": "2027-05-23T13:00:00.000Z",
+    "h": [
+     "Udinese Calcio",
+     "Udinese"
+    ],
+    "a": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ]
+   },
+   {
+    "id": "id1000002371945926",
+    "t": "2027-05-23T13:00:00.000Z",
+    "h": [
+     "Venezia FC",
+     "Venezia"
+    ],
+    "a": [
+     "AC Milan",
+     "Milan"
+    ]
+   },
+   {
+    "id": "id1000002371945928",
+    "t": "2027-05-30T13:00:00.000Z",
+    "h": [
+     "Bologna FC",
+     "Bologna"
+    ],
+    "a": [
+     "Parma Calcio",
+     "Parma Calcio"
+    ]
+   },
+   {
+    "id": "id1000002371945930",
+    "t": "2027-05-30T13:00:00.000Z",
+    "h": [
+     "Cagliari Calcio",
+     "Cagliari"
+    ],
+    "a": [
+     "AS Roma",
+     "Roma"
+    ]
+   },
+   {
+    "id": "id1000002371945932",
+    "t": "2027-05-30T13:00:00.000Z",
+    "h": [
+     "Como 1907",
+     "Como"
+    ],
+    "a": [
+     "Genoa CFC",
+     "Genoa"
+    ]
+   },
+   {
+    "id": "id1000002371945934",
+    "t": "2027-05-30T13:00:00.000Z",
+    "h": [
+     "Juventus Turin",
+     "Juventus"
+    ],
+    "a": [
+     "Frosinone Calcio",
+     "Frosinone"
+    ]
+   },
+   {
+    "id": "id1000002371945936",
+    "t": "2027-05-30T13:00:00.000Z",
+    "h": [
+     "Lazio Rome",
+     "Lazio"
+    ],
+    "a": [
+     "ACF Fiorentina",
+     "Fiorentina"
+    ]
+   },
+   {
+    "id": "id1000002371945938",
+    "t": "2027-05-30T13:00:00.000Z",
+    "h": [
+     "US Lecce",
+     "Lecce"
+    ],
+    "a": [
+     "Venezia FC",
+     "Venezia"
+    ]
+   },
+   {
+    "id": "id1000002371945940",
+    "t": "2027-05-30T13:00:00.000Z",
+    "h": [
+     "AC Milan",
+     "Milan"
+    ],
+    "a": [
+     "Udinese Calcio",
+     "Udinese"
+    ]
+   },
+   {
+    "id": "id1000002371945942",
+    "t": "2027-05-30T13:00:00.000Z",
+    "h": [
+     "AC Monza",
+     "Monza"
+    ],
+    "a": [
+     "Torino FC",
+     "Torino"
+    ]
+   },
+   {
+    "id": "id1000002371945944",
+    "t": "2027-05-30T13:00:00.000Z",
+    "h": [
+     "SSC Napoli",
+     "Napoli"
+    ],
+    "a": [
+     "Atalanta BC",
+     "Atalanta"
+    ]
+   },
+   {
+    "id": "id1000002371945946",
+    "t": "2027-05-30T13:00:00.000Z",
+    "h": [
+     "Sassuolo Calcio",
+     "Sassuolo"
+    ],
+    "a": [
+     "Inter Milano",
+     "Inter"
+    ]
+   }
+  ]
+ },
+ "fx_sa": {
+  "5749793": {
+   "tries": 1,
+   "last": "2026-12-20T10:53:03Z",
+   "fid": "id1000002371945490",
+   "n_ok": 1
+  },
+  "5749798": {
+   "tries": 1,
+   "last": "2026-12-20T10:53:06Z",
+   "fid": "id1000002371945504",
+   "n_ok": 1
+  },
+  "5749799": {
+   "tries": 1,
+   "last": "2026-12-20T10:53:09Z",
+   "fid": "id1000002371945506",
+   "n_ok": 1
+  },
+  "5749795": {
+   "tries": 1,
+   "last": "2026-12-20T10:53:12Z",
+   "fid": "id1000002371945494",
+   "n_ok": 1
+  },
+  "5749792": {
+   "tries": 1,
+   "last": "2026-12-20T10:53:15Z",
+   "fid": "id1000002371945488",
+   "n_ok": 1
+  }
+ },
+ "month_sa": {
+  "2026-12": 0
+ }
+}
