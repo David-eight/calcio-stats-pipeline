@@ -3,6 +3,14 @@
 set -e
 export JAVA_HOME=/workspace/jdk ANDROID_HOME=/workspace/android-sdk PATH=/workspace/jdk/bin:$PATH
 A=/workspace/football-app/android
+W=/workspace/football-app/webapp
+if [ ! -f "$W/data/archive/index.json" ]; then
+  TA=$(mktemp -d)
+  if git clone -q --depth 1 "${FA_PUSH_URL:-https://github.com/David-eight/calcio-stats-data.git}" "$TA/r" >/dev/null 2>&1 && [ -f "$TA/r/archive/index.json" ]; then
+    mkdir -p "$W/data/archive" && cp -a "$TA/r/archive/." "$W/data/archive/" && echo "APK_ARCHIVE_RESTORED: archivio recuperato per APK e cache"
+  fi
+  rm -rf "$TA"
+fi
 rm -rf $A/app/src/main/assets/www && mkdir -p $A/app/src/main/assets/www
 cp -r /workspace/football-app/webapp/index.html /workspace/football-app/webapp/*.js /workspace/football-app/webapp/style.css /workspace/football-app/webapp/data $A/app/src/main/assets/www/
 rm -f $A/app/src/main/assets/www/data/app_data.json $A/app/src/main/assets/www/data/matches.json $A/app/src/main/assets/www/data/fanta.json $A/app/src/main/assets/www/data/bets.json $A/app/src/main/assets/www/data/combo.json $A/app/src/main/assets/www/data/odds_live.json   # nell'APK basta app_data.js

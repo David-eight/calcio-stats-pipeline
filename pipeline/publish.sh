@@ -21,7 +21,7 @@ if [ -f $W/data/archive/index.json ]; then
 else
   TA=$(mktemp -d)
   if git clone -q --depth 1 ${FA_PUSH_URL:-https://github.com/$OWNER/$REPO.git} $TA/r >/dev/null 2>&1 && [ -f $TA/r/archive/index.json ]; then
-    cp -a $TA/r/archive $P/archive && echo "ARCHIVE_KEPT: archivio recuperato dal sito pubblicato"
+    cp -a $TA/r/archive $P/archive && mkdir -p $W/data/archive && cp -a $TA/r/archive/. $W/data/archive/ && echo "ARCHIVE_KEPT: archivio recuperato dal sito pubblicato"
   fi
   rm -rf $TA
 fi
