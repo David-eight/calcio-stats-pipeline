@@ -102,9 +102,11 @@ def team_stat_json(lg, name):
     return {}
 
 def main():
+    fetch.probe()
     leagues = []; players = {}; cov = {}
     for lid, (lname, lcountry) in LEAGUE_META.items():
-        lg = json.load(open(f"{RAW}/league_{lid}.json"))
+        try: lg = json.load(open(f"{RAW}/league_{lid}.json"))
+        except Exception: continue
         poss = team_stat_json(lg, "possession_percentage_team")
         xga = team_stat_json(lg, "expected_goals_conceded_team")
         teams = []
@@ -150,6 +152,8 @@ def main():
     meta = {"agg": datetime.datetime.fromtimestamp(os.path.getmtime(f"{RAW}/league_55.json")).strftime("%Y-%m-%d %H:%M"), "stagione": SEASON, "fonte": "FotMob (fotmob.com), dati Opta", "copertura": cov,
             "groups": [[t, [list(x) for x in items]] for t, items in SM.G], "nd": SM.ND, "radar": {k: [l for _, l in v] for k, v in RADAR.items()}, "radarK": {k: [x for x, _ in v] for k, v in RADAR.items()}, "radarNote": SM.RADAR_NOTE, "minR": MINR}
     packed = {str(k): pack(v) for k, v in players.items()}
+    if not players:
+        raise SystemExit("ERRORE: nessun giocatore costruito, non sovrascrivo app_data.json")
     data = {"meta": meta, "keys": KEYS, "S": strs, "L": leagues, "P": packed}
     json.dump(data, open(OUTF, "w"), separators=(",", ":"), ensure_ascii=False)
     # versione leggera per la Page: storico solo stagioni dal 2019, senza giocatori mai scesi in campo nelle ultime stagioni

@@ -25,6 +25,10 @@ def job(a):
     pid, eid, sn, tid = a
     fetch.get(f"https://www.fotmob.com/api/data/playerStats?playerId={pid}&seasonId={eid}&isFirstSeason=false", f"{H}/{pid}_{sn.replace('/','-')}_{tid}.json")
 if __name__ == "__main__":
+    fetch.probe()
+    if fetch._api_off[0]:
+        print("API FotMob chiusa: salto playerStats storico (mantengo cache esistente)", flush=True)
+        sys.exit(0)
     js = jobs(); print("richieste storico", len(js), flush=True)
     with ThreadPoolExecutor(4) as ex:
         for i, _ in enumerate(ex.map(job, js)):

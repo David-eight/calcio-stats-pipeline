@@ -21,13 +21,14 @@ def team(tid):
     return fetch.get(f"https://www.fotmob.com/api/data/teams?id={tid}", f"{fetch.OUT}/team_{tid}.json")
 def table_rows(lg):
     td = (lg.get("table") or [{}])[0].get("data") or {}
-    if "table" in td: return td["table"]["all"]
+    if "table" in td: return (td["table"] or {}).get("all") or []
     rows = {}
     for t in td.get("tables") or []:
-        for r in t["table"]["all"]: rows[r["id"]] = r
+        for r in ((t.get("table") or {}).get("all") or []): rows[r["id"]] = r
     return list(rows.values())
 
 def main():
+    fetch.probe()
     t0 = time.time(); squads = {}; todo_m = []
     for lid in ONLY:
         lg = league(lid)
@@ -76,6 +77,8 @@ def main():
     def hj(a):
         pid, eid, f = a
         if not fetch.get(f"https://www.fotmob.com/api/data/playerStats?playerId={pid}&seasonId={eid}&isFirstSeason=false", f): open(f + ".none", "w").write("")
+    if fetch._api_off[0]:
+        jobs = []
     with ThreadPoolExecutor(4) as ex: list(ex.map(hj, jobs))
     json.dump({str(k): v for k, v in squads.items()}, open(f"{fetch.OUT}/xl_squads.json", "w"))
     print("storico trasferiti", len(jobs), "FATTO", f"{time.time()-t0:.0f}s", flush=True)

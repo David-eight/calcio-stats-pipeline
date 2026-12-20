@@ -3,6 +3,8 @@ Fonti: SOS Fanta (probabili formazioni), Fantacalcio.it (probabili, voti per gio
 quotazioni, rigoristi), FotMob (arbitri prossima giornata)."""
 import os, re, sys, time, json, datetime, glob
 from curl_cffi import requests as R
+sys.path.insert(0, os.path.dirname(__file__))
+import fetch
 
 ROOT = "/workspace/football-app/data/fanta"
 DAY = datetime.date.today().isoformat()
@@ -57,12 +59,24 @@ def main():
         F = M["F"]["55"]; up = [f for f in F if f[7] == 0]
         ref = {}
         if up:
+            fetch.probe()
             rnd = min(f[1] for f in up)
             for f in [f for f in up if f[1] == rnd]:
                 p = f"{RAW}/fm_match_{f[0]}.json"
-                txt = get(f"https://www.fotmob.com/api/data/matchDetails?matchId={f[0]}", p, force=stale(p, 6), minlen=1000)
+                j = None
+                if not stale(p, 6) and os.path.exists(p):
+                    try: j = json.load(open(p))
+                    except Exception: j = None
+                if j is None:
+                    tmp = p + ".new"
+                    if os.path.exists(tmp): os.remove(tmp)
+                    j = fetch.get(f"https://www.fotmob.com/api/data/matchDetails?matchId={f[0]}", tmp)
+                    if j: os.replace(tmp, p)
+                    elif os.path.exists(p):
+                        try: j = json.load(open(p))
+                        except Exception: j = None
                 try:
-                    r_ = json.loads(txt)["content"]["matchFacts"]["infoBox"].get("Referee") or {}
+                    r_ = ((j or {}).get("content") or {}).get("matchFacts", {}).get("infoBox", {}).get("Referee") or {}
                     ref[f[0]] = r_.get("text") or None
                 except Exception:
                     ref[f[0]] = None

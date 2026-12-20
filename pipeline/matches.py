@@ -71,11 +71,13 @@ def compact(j):
     return out
 
 def main():
+    fetch.probe()
     RAW = raw_dir(); fixtures = {}; todo = []
     for lid in LEAGUES:
-        lg = json.load(open(f"{RAW}/league_{lid}.json"))
+        try: lg = json.load(open(f"{RAW}/league_{lid}.json"))
+        except Exception: continue
         rows = []
-        for m in lg["fixtures"]["allMatches"]:
+        for m in (lg.get("fixtures") or {}).get("allMatches") or []:
             st = m["status"]; fin = st.get("finished") and not st.get("cancelled")
             hs = as_ = None
             if st.get("scoreStr") and (fin or st.get("started")):
@@ -93,6 +95,9 @@ def main():
         f = f"{MD}/{mid}.json"
         try: det[str(mid)] = compact(json.load(open(f)))
         except Exception as e: print("dettaglio mancante", mid, e)
+    if sum(len(v) for v in fixtures.values()) == 0:
+        print("ATTENZIONE: nessuna partita trovata, mantengo matches precedenti", file=sys.stderr)
+        return
     data = {"F": fixtures, "M": det}
     txt = json.dumps(data, separators=(",", ":"), ensure_ascii=False)
     wd = "/workspace/football-app/webapp/data"

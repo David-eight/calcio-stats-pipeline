@@ -1,6 +1,6 @@
 """Scarica dati FotMob (classifica, rose, schede giocatore) per i top 5 campionati.
 Cache giornaliera in /workspace/football-app/data/raw/<data>/ ; rerun idempotente."""
-import json, os, sys, time, datetime, threading
+import json, os, sys, time, datetime, threading, glob, shutil
 from concurrent.futures import ThreadPoolExecutor
 from curl_cffi import requests as cr
 
@@ -13,9 +13,9 @@ _lock = threading.Lock(); _last = [0.0]
 MIN_GAP = float(os.environ.get("FA_GAP", "0.25"))  # ~4 req/s max, uso personale
 
 import re
-# Da dicembre 2026 le API JSON di FotMob rispondono 401 senza l'header firmato del loro client web (x-mas).
-# Non lo falsifichiamo: in quel caso leggiamo la pagina pubblica equivalente, che contiene gli stessi dati
-# (JSON __NEXT_DATA__ renderizzato dal server), con un ritmo più lento.
+# Da dicembre 2026 le API JSON di FotMob rispondono 401 (x-mas) o 403 (TURNSTILE_SILENT).
+# Non falsifichiamo header né aggiriamo controlli: in quei casi leggiamo la pagina pubblica equivalente,
+# che contiene gli stessi dati (JSON __NEXT_DATA__ renderizzato dal server), con un ritmo più lento.
 PAGE_GAP = float(os.environ.get("FA_PAGE_GAP", "0.6"))
 _api_off = [os.environ.get("FA_PAGES") == "1"]
 _PAGES = [(re.compile(r"/api/data/matchDetails\?matchId=(\d+)$"), "https://www.fotmob.com/match/{0}", lambda pp, i: pp if pp.get("content") else None),
@@ -23,11 +23,26 @@ _PAGES = [(re.compile(r"/api/data/matchDetails\?matchId=(\d+)$"), "https://www.f
           (re.compile(r"/api/data/teams\?id=(\d+)$"), "https://www.fotmob.com/teams/{0}/overview/x", lambda pp, i: (pp.get("fallback") or {}).get(f"team-{i}")),
           (re.compile(r"/api/data/playerData\?id=(\d+)$"), "https://www.fotmob.com/players/{0}/x", lambda pp, i: pp.get("data"))]
 _ND = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.S)
+
+def _api_blocked_reason(r, url):
+    if r.status_code == 401 and r.headers.get("x-mas-rejected"):
+        return "401 (x-mas)"
+    if r.status_code == 403 and "fotmob.com/api/" in url:
+        return "403 (TURNSTILE_SILENT)" if "TURNSTILE" in (r.text or "") else "403"
+    return None
+
+def _write_json(path, obj):
+    tmp = f"{path}.tmp.{threading.get_ident()}"
+    with open(tmp, "w") as f:
+        json.dump(obj, f)
+    os.replace(tmp, path)
+
 def page_for(url):
     for rx, tpl, pick in _PAGES:
         m = rx.search(url)
         if m: return tpl.format(m.group(1)), pick, m.group(1)
     return None
+
 def get_page(url, path):
     pf = page_for(url)
     if not pf: return None
@@ -47,7 +62,7 @@ def get_page(url, path):
                     pp.pop("appFallback", None)
                     j = pick(pp, ident)
                     if j:
-                        json.dump(j, open(path, "w")); return j
+                        _write_json(path, j); return j
                 return None
         except Exception as e:
             print("err pagina", purl, e, file=sys.stderr)
@@ -69,11 +84,12 @@ def get(url, path):
         try:
             r = cr.get(url, impersonate="chrome", timeout=30)
             if r.status_code == 200:
-                j = r.json(); json.dump(j, open(path, "w")); return j
+                j = r.json(); _write_json(path, j); return j
             if r.status_code in (404,):
                 return None
-            if r.status_code == 401 and r.headers.get("x-mas-rejected"):
-                _api_off[0] = True; print("API FotMob: 401 (x-mas), passo alle pagine pubbliche", file=sys.stderr)
+            reason = _api_blocked_reason(r, url)
+            if reason:
+                _api_off[0] = True; print(f"API FotMob: {reason}, passo alle pagine pubbliche", file=sys.stderr)
                 return get_page(url, path) if page_for(url) else None
         except Exception as e:
             print("err", url, e, file=sys.stderr)
@@ -82,13 +98,27 @@ def get(url, path):
 
 XPC = "/workspace/football-app/data/raw_x/players"; MDIR = "/workspace/football-app/data/matches"
 def probe():
-    """una richiesta di prova: se le API rispondono 401 (x-mas) si passa subito alle pagine"""
+    """una richiesta di prova: se le API rispondono 401 (x-mas) o 403 (Turnstile) si passa subito alle pagine"""
+    if _api_off[0]: return
     try:
-        r = cr.get("https://www.fotmob.com/api/data/leagues?id=55", impersonate="chrome", timeout=30)
-        if r.status_code == 401 and r.headers.get("x-mas-rejected"): _api_off[0] = True; print("API FotMob: 401 (x-mas), uso le pagine pubbliche", flush=True)
+        url = "https://www.fotmob.com/api/data/leagues?id=55"
+        r = cr.get(url, impersonate="chrome", timeout=30)
+        reason = _api_blocked_reason(r, url)
+        if reason: _api_off[0] = True; print(f"API FotMob: {reason}, uso le pagine pubbliche", flush=True)
     except Exception: pass
+
+def _reuse_cached(filename, dst, extra_paths=()):
+    cands = [f for f in list(extra_paths) + sorted(glob.glob(f"{BASE}/*/{filename}")) if os.path.exists(f) and os.path.abspath(f) != os.path.abspath(dst)]
+    if not cands: return None
+    best = max(cands, key=os.path.getmtime)
+    try:
+        j = json.load(open(best))
+        shutil.copy2(best, dst)
+        return j
+    except Exception:
+        return None
+
 def smart_players(players):
-    import glob as _g
     os.makedirs(XPC, exist_ok=True)
     # partite finite dei Top 5 (dettagli in cache permanente; scaricati qui se mancano, matches.py li ritrova)
     fin = []
@@ -108,7 +138,7 @@ def smart_players(players):
             last_play[int(pid)] = max(last_play.get(int(pid), 0), t + 3 * 3600)
     todo = []; reuse = 0
     for pid in players:
-        cands = [f for f in [f"{XPC}/player_{pid}.json"] + sorted(_g.glob(f"{BASE}/*/player_{pid}.json")) if os.path.exists(f)]
+        cands = [f for f in [f"{XPC}/player_{pid}.json"] + sorted(glob.glob(f"{BASE}/*/player_{pid}.json")) if os.path.exists(f)]
         best = max(cands, key=os.path.getmtime) if cands else None
         if best is None: todo.append(pid); continue
         mt = os.path.getmtime(best)
@@ -117,24 +147,39 @@ def smart_players(players):
         if not os.path.exists(dst):
             try: os.link(best, dst)
             except Exception:
-                import shutil; shutil.copy(best, dst)
+                shutil.copy(best, dst)
         reuse += 1
     print("schede giocatore: da scaricare", len(todo), "riusate", reuse, flush=True)
     return todo
 
 def main():
+    probe()
     players = []
+    ok_leagues = 0
     for lid in LEAGUES:
-        lg = get(f"https://www.fotmob.com/api/data/leagues?id={lid}", f"{OUT}/league_{lid}.json")
-        table = lg["table"][0]["data"]["table"]["all"]
+        lg_path = f"{OUT}/league_{lid}.json"
+        lg = get(f"https://www.fotmob.com/api/data/leagues?id={lid}", lg_path)
+        if not lg:
+            lg = _reuse_cached(f"league_{lid}.json", lg_path)
+            if lg: print(f"ATTENZIONE: {LEAGUES[lid]} non scaricata, riuso cache precedente", file=sys.stderr)
+        table = (((lg or {}).get("table") or [{}])[0].get("data") or {}).get("table", {}).get("all") or []
+        if not table:
+            print(f"ATTENZIONE: {LEAGUES[lid]} classifica assente, salto", file=sys.stderr)
+            continue
+        ok_leagues += 1
         for t in table:
-            tm = get(f"https://www.fotmob.com/api/data/teams?id={t['id']}", f"{OUT}/team_{t['id']}.json")
+            tm_path = f"{OUT}/team_{t['id']}.json"
+            tm = get(f"https://www.fotmob.com/api/data/teams?id={t['id']}", tm_path)
+            if not tm:
+                tm = _reuse_cached(f"team_{t['id']}.json", tm_path)
             if not tm: continue
-            for grp in tm["squad"]["squad"]:
-                if grp["title"] == "coach": continue
-                for m in grp["members"]:
-                    players.append(m["id"])
+            for grp in (tm.get("squad") or {}).get("squad") or []:
+                if grp.get("title") == "coach": continue
+                for m in grp.get("members") or []:
+                    if m.get("id"): players.append(m["id"])
         print(LEAGUES[lid], "squadre", len(table), "giocatori cumulati", len(players), flush=True)
+    if ok_leagues == 0:
+        raise SystemExit("ERRORE: nessuna classifica scaricata da FotMob")
     players = sorted(set(players))
     # Con le API chiuse (pagine pubbliche, più lente) non riscarichiamo ogni giorno tutte le schede:
     # solo chi ha giocato una partita finita dopo la sua ultima copia, chi non ha copia e chi ha una copia di oltre 6 giorni.
@@ -144,13 +189,16 @@ def main():
         players = smart_players(players)
     done = [0]
     def job(pid):
-        j = get(f"https://www.fotmob.com/api/data/playerData?id={pid}", f"{OUT}/player_{pid}.json")
-        if j and os.path.exists(f"{OUT}/player_{pid}.json"):
+        dst = f"{OUT}/player_{pid}.json"
+        j = get(f"https://www.fotmob.com/api/data/playerData?id={pid}", dst)
+        if j and os.path.exists(dst):
             try:
                 c = f"{XPC}/player_{pid}.json"
                 if os.path.exists(c): os.remove(c)
-                os.link(f"{OUT}/player_{pid}.json", c)
+                os.link(dst, c)
             except Exception: pass
+        elif not j:
+            _reuse_cached(f"player_{pid}.json", dst, extra_paths=(f"{XPC}/player_{pid}.json",))
         done[0] += 1
         if done[0] % 200 == 0: print("giocatori", done[0], "/", len(players), flush=True)
     with ThreadPoolExecutor(4) as ex: list(ex.map(job, players))
