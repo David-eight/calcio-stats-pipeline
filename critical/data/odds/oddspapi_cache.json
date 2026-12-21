@@ -3273,12 +3273,13 @@
  "5795569": {
   "fid": "id1000001772221504",
   "t": "2026-12-21T20:00:00Z",
-  "at": "2026-12-20T10:52:59Z",
+  "at": "2026-12-21T07:33:46Z",
   "h": "Chelsea",
   "a": "Aston Villa",
   "books": [
    "sisal.it",
    "snai.it",
+   "eurobet.it",
    "goldbet.it",
    "lottomatica.it",
    "planetwin365.it",
@@ -3303,20 +3304,24 @@
       1.18
      ],
      [
-      "goldbet.it",
+      "eurobet.it",
       1.16
+     ],
+     [
+      "goldbet.it",
+      1.15
      ],
      [
       "lottomatica.it",
-      1.16
+      1.15
      ],
      [
       "planetwin365.it",
-      1.16
+      1.15
      ],
      [
       "betflag.it",
-      1.16
+      1.15
      ],
      [
       "bet365.it",
@@ -3328,7 +3333,7 @@
      ],
      [
       "admiralbet.it",
-      1.14
+      1.13
      ],
      [
       "netbet.it",
@@ -3336,11 +3341,11 @@
      ],
      [
       "888sport.it",
-      1.2
+      1.17
      ],
      [
       "leovegas.it",
-      1.18
+      1.14
      ]
     ],
     "under": [
@@ -3353,20 +3358,24 @@
       4.0
      ],
      [
+      "eurobet.it",
+      4.1
+     ],
+     [
       "goldbet.it",
-      4.35
+      4.5
      ],
      [
       "lottomatica.it",
-      4.35
+      4.5
      ],
      [
       "planetwin365.it",
-      4.35
+      4.5
      ],
      [
       "betflag.it",
-      4.35
+      4.5
      ],
      [
       "bet365.it",
@@ -3378,19 +3387,19 @@
      ],
      [
       "admiralbet.it",
-      3.97
+      4.03
      ],
      [
       "netbet.it",
-      4.8
+      4.9
      ],
      [
       "888sport.it",
-      3.6
+      3.9
      ],
      [
       "leovegas.it",
-      3.5
+      3.85
      ]
     ]
    },
@@ -3405,20 +3414,24 @@
       1.36
      ],
      [
+      "eurobet.it",
+      1.3
+     ],
+     [
       "goldbet.it",
-      1.32
+      1.3
      ],
      [
       "lottomatica.it",
-      1.32
+      1.3
      ],
      [
       "planetwin365.it",
-      1.32
+      1.3
      ],
      [
       "betflag.it",
-      1.32
+      1.3
      ],
      [
       "bet365.it",
@@ -3434,19 +3447,19 @@
      ],
      [
       "netbet.it",
-      1.28
+      1.27
      ],
      [
       "888sport.it",
-      1.38
+      1.33
      ],
      [
       "leovegas.it",
-      1.35
+      1.3
      ],
      [
       "quigioco.it",
-      1.28
+      1.26
      ]
     ],
     "under": [
@@ -3459,20 +3472,24 @@
       2.9
      ],
      [
+      "eurobet.it",
+      2.95
+     ],
+     [
       "goldbet.it",
-      3.0
+      3.1
      ],
      [
       "lottomatica.it",
-      3.0
+      3.1
      ],
      [
       "planetwin365.it",
-      3.0
+      3.1
      ],
      [
       "betflag.it",
-      3.0
+      3.1
      ],
      [
       "bet365.it",
@@ -3484,23 +3501,23 @@
      ],
      [
       "admiralbet.it",
-      2.8
+      2.83
      ],
      [
       "netbet.it",
-      3.15
+      3.2
      ],
      [
       "888sport.it",
-      2.6
+      2.75
      ],
      [
       "leovegas.it",
-      2.5
+      2.7
      ],
      [
       "quigioco.it",
-      2.69
+      2.75
      ]
     ]
    },
@@ -3515,20 +3532,24 @@
       1.62
      ],
      [
+      "eurobet.it",
+      1.53
+     ],
+     [
       "goldbet.it",
-      1.58
+      1.55
      ],
      [
       "lottomatica.it",
-      1.58
+      1.55
      ],
      [
       "planetwin365.it",
-      1.58
+      1.55
      ],
      [
       "betflag.it",
-      1.58
+      1.55
      ],
      [
       "bet365.it",
@@ -3540,23 +3561,23 @@
      ],
      [
       "admiralbet.it",
-      1.54
-     ],
-     [
-      "netbet.it",
       1.52
      ],
      [
+      "netbet.it",
+      1.51
+     ],
+     [
       "888sport.it",
-      1.66
+      1.58
      ],
      [
       "leovegas.it",
-      1.62
+      1.54
      ],
      [
       "quigioco.it",
-      1.51
+      1.49
      ]
     ],
     "under": [
@@ -3569,20 +3590,24 @@
       2.1
      ],
      [
-      "goldbet.it",
+      "eurobet.it",
       2.2
+     ],
+     [
+      "goldbet.it",
+      2.25
      ],
      [
       "lottomatica.it",
-      2.2
+      2.25
      ],
      [
       "planetwin365.it",
-      2.2
+      2.25
      ],
      [
       "betflag.it",
-      2.2
+      2.25
      ],
      [
       "bet365.it",
@@ -3594,23 +3619,23 @@
      ],
      [
       "admiralbet.it",
-      2.09
+      2.11
      ],
      [
       "netbet.it",
-      2.27
+      2.3
      ],
      [
       "888sport.it",
-      1.96
+      2.1
      ],
      [
       "leovegas.it",
-      1.92
+      2.05
      ],
      [
       "quigioco.it",
-      2.02
+      2.07
      ]
     ]
    },
@@ -3625,20 +3650,24 @@
       1.95
      ],
      [
+      "eurobet.it",
+      1.88
+     ],
+     [
       "goldbet.it",
-      1.95
+      1.9
      ],
      [
       "lottomatica.it",
-      1.95
+      1.9
      ],
      [
       "planetwin365.it",
-      1.95
+      1.9
      ],
      [
       "betflag.it",
-      1.95
+      1.9
      ],
      [
       "bet365.it",
@@ -3650,19 +3679,19 @@
      ],
      [
       "netbet.it",
-      1.9
+      1.88
      ],
      [
       "888sport.it",
-      2.07
+      1.95
      ],
      [
       "leovegas.it",
-      2.02
+      1.91
      ],
      [
       "quigioco.it",
-      1.88
+      1.84
      ]
     ],
     "under": [
@@ -3675,20 +3704,24 @@
       1.72
      ],
      [
-      "goldbet.it",
+      "eurobet.it",
       1.73
+     ],
+     [
+      "goldbet.it",
+      1.75
      ],
      [
       "lottomatica.it",
-      1.73
+      1.75
      ],
      [
       "planetwin365.it",
-      1.73
+      1.75
      ],
      [
       "betflag.it",
-      1.73
+      1.75
      ],
      [
       "bet365.it",
@@ -3700,23 +3733,23 @@
      ],
      [
       "admiralbet.it",
-      1.66
+      1.68
      ],
      [
       "netbet.it",
-      1.74
+      1.76
      ],
      [
       "888sport.it",
-      1.6
+      1.67
      ],
      [
       "leovegas.it",
-      1.56
+      1.64
      ],
      [
       "quigioco.it",
-      1.65
+      1.67
      ]
     ]
    },
@@ -3731,20 +3764,24 @@
       2.5
      ],
      [
+      "eurobet.it",
+      2.4
+     ],
+     [
       "goldbet.it",
-      2.55
+      2.5
      ],
      [
       "lottomatica.it",
-      2.55
+      2.5
      ],
      [
       "planetwin365.it",
-      2.55
+      2.5
      ],
      [
       "betflag.it",
-      2.55
+      2.5
      ],
      [
       "bet365.it",
@@ -3756,23 +3793,23 @@
      ],
      [
       "admiralbet.it",
-      2.43
+      2.4
      ],
      [
       "netbet.it",
-      2.5
+      2.48
      ],
      [
       "888sport.it",
-      2.7
+      2.48
      ],
      [
       "leovegas.it",
-      2.63
+      2.4
      ],
      [
       "quigioco.it",
-      2.38
+      2.32
      ]
     ],
     "under": [
@@ -3785,20 +3822,24 @@
       1.45
      ],
      [
+      "eurobet.it",
+      1.45
+     ],
+     [
       "goldbet.it",
-      1.43
+      1.45
      ],
      [
       "lottomatica.it",
-      1.43
+      1.45
      ],
      [
       "planetwin365.it",
-      1.43
+      1.45
      ],
      [
       "betflag.it",
-      1.43
+      1.45
      ],
      [
       "bet365.it",
@@ -3810,23 +3851,23 @@
      ],
      [
       "admiralbet.it",
-      1.39
+      1.4
      ],
      [
       "netbet.it",
-      1.43
+      1.44
      ],
      [
       "888sport.it",
-      1.36
+      1.42
      ],
      [
       "leovegas.it",
-      1.33
+      1.38
      ],
      [
       "quigioco.it",
-      1.36
+      1.38
      ]
     ]
    },
@@ -3841,20 +3882,24 @@
       3.25
      ],
      [
+      "eurobet.it",
+      3.1
+     ],
+     [
       "goldbet.it",
-      3.4
+      3.3
      ],
      [
       "lottomatica.it",
-      3.4
+      3.3
      ],
      [
       "planetwin365.it",
-      3.4
+      3.3
      ],
      [
       "betflag.it",
-      3.4
+      3.3
      ],
      [
       "bet365.it",
@@ -3866,19 +3911,23 @@
      ],
      [
       "admiralbet.it",
-      3.23
+      3.17
      ],
      [
       "netbet.it",
-      3.45
+      3.4
      ],
      [
       "888sport.it",
-      3.6
+      3.25
      ],
      [
       "leovegas.it",
-      3.5
+      3.15
+     ],
+     [
+      "quigioco.it",
+      3.05
      ]
     ],
     "under": [
@@ -3891,20 +3940,24 @@
       1.27
      ],
      [
+      "eurobet.it",
+      1.28
+     ],
+     [
       "goldbet.it",
-      1.25
+      1.27
      ],
      [
       "lottomatica.it",
-      1.25
+      1.27
      ],
      [
       "planetwin365.it",
-      1.25
+      1.27
      ],
      [
       "betflag.it",
-      1.25
+      1.27
      ],
      [
       "bet365.it",
@@ -3916,19 +3969,23 @@
      ],
      [
       "admiralbet.it",
-      1.22
-     ],
-     [
-      "netbet.it",
       1.23
      ],
      [
+      "netbet.it",
+      1.24
+     ],
+     [
       "888sport.it",
-      1.2
+      1.25
      ],
      [
       "leovegas.it",
-      1.18
+      1.22
+     ],
+     [
+      "quigioco.it",
+      1.21
      ]
     ]
    },
@@ -3943,20 +4000,24 @@
       4.5
      ],
      [
+      "eurobet.it",
+      4.1
+     ],
+     [
       "goldbet.it",
-      4.8
+      4.65
      ],
      [
       "lottomatica.it",
-      4.8
+      4.65
      ],
      [
       "planetwin365.it",
-      4.8
+      4.65
      ],
      [
       "betflag.it",
-      4.8
+      4.65
      ],
      [
       "bet365.it",
@@ -3968,19 +4029,19 @@
      ],
      [
       "admiralbet.it",
-      4.41
+      4.3
      ],
      [
       "netbet.it",
-      5.0
+      4.9
      ],
      [
       "888sport.it",
-      4.8
+      4.3
      ],
      [
       "leovegas.it",
-      4.8
+      4.25
      ]
     ],
     "under": [
@@ -3991,6 +4052,10 @@
      [
       "snai.it",
       1.15
+     ],
+     [
+      "eurobet.it",
+      1.16
      ],
      [
       "goldbet.it",
@@ -4022,15 +4087,15 @@
      ],
      [
       "netbet.it",
-      1.11
+      1.12
      ],
      [
       "888sport.it",
-      1.1
+      1.14
      ],
      [
       "leovegas.it",
-      1.08
+      1.11
      ]
     ]
    },
@@ -4042,15 +4107,15 @@
      ],
      [
       "netbet.it",
-      1.03
+      1.02
      ],
      [
       "888sport.it",
-      1.08
+      1.06
      ],
      [
       "leovegas.it",
-      1.06
+      1.04
      ]
     ],
     "under": [
@@ -4060,15 +4125,15 @@
      ],
      [
       "netbet.it",
-      8.0
+      8.25
      ],
      [
       "888sport.it",
-      5.2
+      5.75
      ],
      [
       "leovegas.it",
-      5.2
+      5.75
      ]
     ]
    }

@@ -115,6 +115,7 @@
   "books": [
    "Sisal",
    "SNAI",
+   "Eurobet",
    "GoldBet",
    "Lottomatica",
    "Planetwin365",
@@ -135,8 +136,8 @@
    "11.5",
    "12.5"
   ],
-  "at": "2026-12-20T10:52:59Z",
-  "used_month": 12,
+  "at": "2026-12-21T07:33:46Z",
+  "used_month": 14,
   "limit": 250
  }
 }
