@@ -3,23 +3,11 @@
   "2026-12": 22
  },
  "month": {
-  "2026-12": 14
+  "2026-12": 20
  },
  "fixtures": {
-  "at": "2026-12-21T07:33:44Z",
+  "at": "2026-12-23T21:34:52Z",
   "items": [
-   {
-    "id": "id1000001772221504",
-    "t": "2026-12-21T20:00:00.000Z",
-    "h": [
-     "Chelsea FC",
-     "Chelsea"
-    ],
-    "a": [
-     "Aston Villa",
-     "Aston Villa"
-    ]
-   },
    {
     "id": "id1000001772221516",
     "t": "2026-12-26T12:30:00.000Z",
@@ -861,15 +849,27 @@
     ]
    },
    {
-    "id": "id1000001772221656",
-    "t": "2027-02-06T15:00:00.000Z",
+    "id": "id1000001772221668",
+    "t": "2027-02-05T20:00:00.000Z",
     "h": [
-     "Arsenal FC",
-     "Arsenal"
+     "Leeds United",
+     "Leeds United"
     ],
     "a": [
-     "Liverpool FC",
-     "Liverpool"
+     "AFC Bournemouth",
+     "Bournemouth"
+    ]
+   },
+   {
+    "id": "id1000001772221666",
+    "t": "2027-02-06T12:30:00.000Z",
+    "h": [
+     "Ipswich Town",
+     "Ipswich"
+    ],
+    "a": [
+     "Tottenham Hotspur",
+     "Tottenham"
     ]
    },
    {
@@ -897,66 +897,6 @@
     ]
    },
    {
-    "id": "id1000001772221662",
-    "t": "2027-02-06T15:00:00.000Z",
-    "h": [
-     "Everton FC",
-     "Everton"
-    ],
-    "a": [
-     "Newcastle United",
-     "Newcastle"
-    ]
-   },
-   {
-    "id": "id1000001772221664",
-    "t": "2027-02-06T15:00:00.000Z",
-    "h": [
-     "Fulham FC",
-     "Fulham"
-    ],
-    "a": [
-     "Manchester City",
-     "Manchester City"
-    ]
-   },
-   {
-    "id": "id1000001772221666",
-    "t": "2027-02-06T15:00:00.000Z",
-    "h": [
-     "Ipswich Town",
-     "Ipswich"
-    ],
-    "a": [
-     "Tottenham Hotspur",
-     "Tottenham"
-    ]
-   },
-   {
-    "id": "id1000001772221668",
-    "t": "2027-02-06T15:00:00.000Z",
-    "h": [
-     "Leeds United",
-     "Leeds United"
-    ],
-    "a": [
-     "AFC Bournemouth",
-     "Bournemouth"
-    ]
-   },
-   {
-    "id": "id1000001772221670",
-    "t": "2027-02-06T15:00:00.000Z",
-    "h": [
-     "Manchester United",
-     "Manchester United"
-    ],
-    "a": [
-     "Chelsea FC",
-     "Chelsea"
-    ]
-   },
-   {
     "id": "id1000001772221672",
     "t": "2027-02-06T15:00:00.000Z",
     "h": [
@@ -981,8 +921,56 @@
     ]
    },
    {
+    "id": "id1000001772221670",
+    "t": "2027-02-06T17:30:00.000Z",
+    "h": [
+     "Manchester United",
+     "Manchester United"
+    ],
+    "a": [
+     "Chelsea FC",
+     "Chelsea"
+    ]
+   },
+   {
+    "id": "id1000001772221662",
+    "t": "2027-02-07T14:00:00.000Z",
+    "h": [
+     "Everton FC",
+     "Everton"
+    ],
+    "a": [
+     "Newcastle United",
+     "Newcastle"
+    ]
+   },
+   {
+    "id": "id1000001772221664",
+    "t": "2027-02-07T14:00:00.000Z",
+    "h": [
+     "Fulham FC",
+     "Fulham"
+    ],
+    "a": [
+     "Manchester City",
+     "Manchester City"
+    ]
+   },
+   {
+    "id": "id1000001772221656",
+    "t": "2027-02-07T16:30:00.000Z",
+    "h": [
+     "Arsenal FC",
+     "Arsenal"
+    ],
+    "a": [
+     "Liverpool FC",
+     "Liverpool"
+    ]
+   },
+   {
     "id": "id1000001772221676",
-    "t": "2027-02-10T20:00:00.000Z",
+    "t": "2027-02-09T19:30:00.000Z",
     "h": [
      "Aston Villa",
      "Aston Villa"
@@ -993,20 +981,8 @@
     ]
    },
    {
-    "id": "id1000001772221678",
-    "t": "2027-02-10T20:00:00.000Z",
-    "h": [
-     "Coventry City",
-     "Coventry"
-    ],
-    "a": [
-     "Liverpool FC",
-     "Liverpool"
-    ]
-   },
-   {
     "id": "id1000001772221680",
-    "t": "2027-02-10T20:00:00.000Z",
+    "t": "2027-02-09T19:30:00.000Z",
     "h": [
      "Crystal Palace",
      "Crystal Palace"
@@ -1017,8 +993,44 @@
     ]
    },
    {
+    "id": "id1000001772221686",
+    "t": "2027-02-09T19:30:00.000Z",
+    "h": [
+     "Hull City",
+     "Hull"
+    ],
+    "a": [
+     "Sunderland AFC",
+     "Sunderland"
+    ]
+   },
+   {
+    "id": "id1000001772221690",
+    "t": "2027-02-09T20:15:00.000Z",
+    "h": [
+     "Manchester United",
+     "Manchester United"
+    ],
+    "a": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ]
+   },
+   {
+    "id": "id1000001772221678",
+    "t": "2027-02-10T19:30:00.000Z",
+    "h": [
+     "Coventry City",
+     "Coventry"
+    ],
+    "a": [
+     "Liverpool FC",
+     "Liverpool"
+    ]
+   },
+   {
     "id": "id1000001772221682",
-    "t": "2027-02-10T20:00:00.000Z",
+    "t": "2027-02-10T19:30:00.000Z",
     "h": [
      "Everton FC",
      "Everton"
@@ -1030,7 +1042,7 @@
    },
    {
     "id": "id1000001772221684",
-    "t": "2027-02-10T20:00:00.000Z",
+    "t": "2027-02-10T19:30:00.000Z",
     "h": [
      "Fulham FC",
      "Fulham"
@@ -1041,44 +1053,8 @@
     ]
    },
    {
-    "id": "id1000001772221686",
-    "t": "2027-02-10T20:00:00.000Z",
-    "h": [
-     "Hull City",
-     "Hull"
-    ],
-    "a": [
-     "Sunderland AFC",
-     "Sunderland"
-    ]
-   },
-   {
-    "id": "id1000001772221688",
-    "t": "2027-02-10T20:00:00.000Z",
-    "h": [
-     "Ipswich Town",
-     "Ipswich"
-    ],
-    "a": [
-     "Arsenal FC",
-     "Arsenal"
-    ]
-   },
-   {
-    "id": "id1000001772221690",
-    "t": "2027-02-10T20:00:00.000Z",
-    "h": [
-     "Manchester United",
-     "Manchester United"
-    ],
-    "a": [
-     "Brighton & Hove Albion",
-     "Brighton"
-    ]
-   },
-   {
     "id": "id1000001772221692",
-    "t": "2027-02-10T20:00:00.000Z",
+    "t": "2027-02-10T19:30:00.000Z",
     "h": [
      "Newcastle United",
      "Newcastle"
@@ -1090,7 +1066,7 @@
    },
    {
     "id": "id1000001772221694",
-    "t": "2027-02-10T20:00:00.000Z",
+    "t": "2027-02-10T20:15:00.000Z",
     "h": [
      "Tottenham Hotspur",
      "Tottenham"
@@ -1101,8 +1077,20 @@
     ]
    },
    {
+    "id": "id1000001772221688",
+    "t": "2027-02-11T20:00:00.000Z",
+    "h": [
+     "Ipswich Town",
+     "Ipswich"
+    ],
+    "a": [
+     "Arsenal FC",
+     "Arsenal"
+    ]
+   },
+   {
     "id": "id1000001772221696",
-    "t": "2027-02-20T15:00:00.000Z",
+    "t": "2027-02-20T12:30:00.000Z",
     "h": [
      "Arsenal FC",
      "Arsenal"
@@ -1137,18 +1125,6 @@
     ]
    },
    {
-    "id": "id1000001772221702",
-    "t": "2027-02-20T15:00:00.000Z",
-    "h": [
-     "Brighton & Hove Albion",
-     "Brighton"
-    ],
-    "a": [
-     "Tottenham Hotspur",
-     "Tottenham"
-    ]
-   },
-   {
     "id": "id1000001772221704",
     "t": "2027-02-20T15:00:00.000Z",
     "h": [
@@ -1173,42 +1149,6 @@
     ]
    },
    {
-    "id": "id1000001772221708",
-    "t": "2027-02-20T15:00:00.000Z",
-    "h": [
-     "Liverpool FC",
-     "Liverpool"
-    ],
-    "a": [
-     "Hull City",
-     "Hull"
-    ]
-   },
-   {
-    "id": "id1000001772221710",
-    "t": "2027-02-20T15:00:00.000Z",
-    "h": [
-     "Manchester City",
-     "Manchester City"
-    ],
-    "a": [
-     "Newcastle United",
-     "Newcastle"
-    ]
-   },
-   {
-    "id": "id1000001772221712",
-    "t": "2027-02-20T15:00:00.000Z",
-    "h": [
-     "Nottingham Forest",
-     "Nottingham"
-    ],
-    "a": [
-     "Manchester United",
-     "Manchester United"
-    ]
-   },
-   {
     "id": "id1000001772221714",
     "t": "2027-02-20T15:00:00.000Z",
     "h": [
@@ -1221,15 +1161,75 @@
     ]
    },
    {
-    "id": "id1000001772221716",
-    "t": "2027-02-27T15:00:00.000Z",
+    "id": "id1000001772221710",
+    "t": "2027-02-20T17:30:00.000Z",
     "h": [
-     "Aston Villa",
-     "Aston Villa"
+     "Manchester City",
+     "Manchester City"
     ],
     "a": [
-     "Chelsea FC",
-     "Chelsea"
+     "Newcastle United",
+     "Newcastle"
+    ]
+   },
+   {
+    "id": "id1000001772221708",
+    "t": "2027-02-21T14:00:00.000Z",
+    "h": [
+     "Liverpool FC",
+     "Liverpool"
+    ],
+    "a": [
+     "Hull City",
+     "Hull"
+    ]
+   },
+   {
+    "id": "id1000001772221712",
+    "t": "2027-02-21T16:30:00.000Z",
+    "h": [
+     "Nottingham Forest",
+     "Nottingham"
+    ],
+    "a": [
+     "Manchester United",
+     "Manchester United"
+    ]
+   },
+   {
+    "id": "id1000001772221702",
+    "t": "2027-02-22T20:00:00.000Z",
+    "h": [
+     "Brighton & Hove Albion",
+     "Brighton"
+    ],
+    "a": [
+     "Tottenham Hotspur",
+     "Tottenham"
+    ]
+   },
+   {
+    "id": "id1000001772221724",
+    "t": "2027-02-26T20:00:00.000Z",
+    "h": [
+     "Fulham FC",
+     "Fulham"
+    ],
+    "a": [
+     "Leeds United",
+     "Leeds United"
+    ]
+   },
+   {
+    "id": "id1000001772221726",
+    "t": "2027-02-27T12:30:00.000Z",
+    "h": [
+     "Hull City",
+     "Hull"
+    ],
+    "a": [
+     "Manchester City",
+     "Manchester City"
     ]
    },
    {
@@ -1269,30 +1269,6 @@
     ]
    },
    {
-    "id": "id1000001772221724",
-    "t": "2027-02-27T15:00:00.000Z",
-    "h": [
-     "Fulham FC",
-     "Fulham"
-    ],
-    "a": [
-     "Leeds United",
-     "Leeds United"
-    ]
-   },
-   {
-    "id": "id1000001772221726",
-    "t": "2027-02-27T15:00:00.000Z",
-    "h": [
-     "Hull City",
-     "Hull"
-    ],
-    "a": [
-     "Manchester City",
-     "Manchester City"
-    ]
-   },
-   {
     "id": "id1000001772221728",
     "t": "2027-02-27T15:00:00.000Z",
     "h": [
@@ -1302,18 +1278,6 @@
     "a": [
      "Brighton & Hove Albion",
      "Brighton"
-    ]
-   },
-   {
-    "id": "id1000001772221730",
-    "t": "2027-02-27T15:00:00.000Z",
-    "h": [
-     "Manchester United",
-     "Manchester United"
-    ],
-    "a": [
-     "Arsenal FC",
-     "Arsenal"
     ]
    },
    {
@@ -1330,7 +1294,7 @@
    },
    {
     "id": "id1000001772221734",
-    "t": "2027-02-27T15:00:00.000Z",
+    "t": "2027-02-27T17:30:00.000Z",
     "h": [
      "Tottenham Hotspur",
      "Tottenham"
@@ -1338,6 +1302,30 @@
     "a": [
      "Liverpool FC",
      "Liverpool"
+    ]
+   },
+   {
+    "id": "id1000001772221716",
+    "t": "2027-02-28T14:00:00.000Z",
+    "h": [
+     "Aston Villa",
+     "Aston Villa"
+    ],
+    "a": [
+     "Chelsea FC",
+     "Chelsea"
+    ]
+   },
+   {
+    "id": "id1000001772221730",
+    "t": "2027-02-28T16:30:00.000Z",
+    "h": [
+     "Manchester United",
+     "Manchester United"
+    ],
+    "a": [
+     "Arsenal FC",
+     "Arsenal"
     ]
    },
    {
@@ -2693,9 +2681,39 @@
    "fid": "id1000001772221504",
    "n_ok": 2,
    "refreshed": true
+  },
+  "5795575": {
+   "tries": 1,
+   "last": "2026-12-23T21:34:53Z",
+   "fid": "id1000001772221516",
+   "n_ok": 1
+  },
+  "5795578": {
+   "tries": 1,
+   "last": "2026-12-23T21:34:56Z",
+   "fid": "id1000001772221522",
+   "n_ok": 1
+  },
+  "5795579": {
+   "tries": 1,
+   "last": "2026-12-23T21:34:58Z",
+   "fid": "id1000001772221524",
+   "n_ok": 1
+  },
+  "5795581": {
+   "tries": 1,
+   "last": "2026-12-23T21:35:01Z",
+   "fid": "id1000001772221528",
+   "n_ok": 1
+  },
+  "5795584": {
+   "tries": 1,
+   "last": "2026-12-23T21:35:03Z",
+   "fid": "id1000001772221534",
+   "n_ok": 1
   }
  },
- "last_run": "2026-12-23T02:35:16Z",
+ "last_run": "2026-12-23T21:35:04Z",
  "fixtures_sa": {
   "at": "2026-12-20T10:53:01Z",
   "items": [

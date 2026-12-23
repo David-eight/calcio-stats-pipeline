@@ -111,11 +111,28 @@
  },
  "it": {
   "src": "OddsPapi (oddspapi.io) · bookmaker italiani · Over/Under corner",
-  "ok": 0,
-  "books": [],
-  "lines": [],
-  "at": null,
-  "used_month": 14,
+  "ok": 5,
+  "books": [
+   "Sisal",
+   "SNAI",
+   "bet365",
+   "PokerStars",
+   "AdmiralBet",
+   "NetBet",
+   "888sport",
+   "LeoVegas",
+   "QuiGioco"
+  ],
+  "lines": [
+   "7.5",
+   "8.5",
+   "9.5",
+   "10.5",
+   "11.5",
+   "12.5"
+  ],
+  "at": "2026-12-23T21:35:03Z",
+  "used_month": 20,
   "limit": 250
  }
 }
