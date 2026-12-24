@@ -5306,5 +5306,889 @@
     ]
    }
   }
+ },
+ "5795576": {
+  "lid": 47,
+  "t": "2026-12-27T14:00:00Z",
+  "h": "Coventry City",
+  "a": "Chelsea",
+  "fid": "id1000001772221518",
+  "at": "2026-12-24T21:30:55Z",
+  "x": {
+   "sisal.it": [
+    4.5,
+    4.0,
+    1.65
+   ],
+   "snai.it": [
+    4.5,
+    4.0,
+    1.65
+   ],
+   "eurobet.it": [
+    4.6,
+    4.1,
+    1.67
+   ],
+   "goldbet.it": [
+    4.5,
+    4.25,
+    1.65
+   ],
+   "lottomatica.it": [
+    4.5,
+    4.25,
+    1.65
+   ],
+   "planetwin365.it": [
+    4.5,
+    4.25,
+    1.65
+   ],
+   "betflag.it": [
+    4.5,
+    4.25,
+    1.65
+   ],
+   "bet365.it": [
+    4.5,
+    4.5,
+    1.65
+   ],
+   "pokerstars.it": [
+    4.5,
+    4.0,
+    1.65
+   ],
+   "admiralbet.it": [
+    4.7,
+    4.3,
+    1.63
+   ],
+   "netbet.it": [
+    4.7,
+    4.3,
+    1.63
+   ],
+   "888sport.it": [
+    4.6,
+    4.2,
+    1.58
+   ],
+   "leovegas.it": [
+    4.4,
+    4.1,
+    1.56
+   ],
+   "quigioco.it": [
+    4.65,
+    4.25,
+    1.64
+   ]
+  },
+  "gg": {
+   "sisal.it": [
+    1.52,
+    2.4
+   ],
+   "snai.it": [
+    1.52,
+    2.4
+   ],
+   "eurobet.it": [
+    1.5,
+    2.45
+   ],
+   "goldbet.it": [
+    1.53,
+    2.35
+   ],
+   "lottomatica.it": [
+    1.53,
+    2.35
+   ],
+   "planetwin365.it": [
+    1.53,
+    2.35
+   ],
+   "betflag.it": [
+    1.53,
+    2.35
+   ],
+   "bet365.it": [
+    1.61,
+    2.2
+   ],
+   "pokerstars.it": [
+    1.52,
+    2.4
+   ],
+   "admiralbet.it": [
+    1.58,
+    2.25
+   ],
+   "netbet.it": [
+    1.58,
+    2.24
+   ],
+   "888sport.it": [
+    1.5,
+    2.35
+   ],
+   "leovegas.it": [
+    1.5,
+    2.35
+   ],
+   "quigioco.it": [
+    1.56,
+    2.27
+   ]
+  },
+  "dc": {
+   "sisal.it": [
+    2.2,
+    1.2,
+    1.17
+   ],
+   "snai.it": [
+    2.2,
+    1.2,
+    1.17
+   ],
+   "eurobet.it": [
+    2.1,
+    1.21,
+    1.17
+   ],
+   "goldbet.it": [
+    2.2,
+    1.2,
+    1.19
+   ],
+   "lottomatica.it": [
+    2.2,
+    1.2,
+    1.19
+   ],
+   "planetwin365.it": [
+    2.2,
+    1.2,
+    1.19
+   ],
+   "betflag.it": [
+    2.2,
+    1.2,
+    1.19
+   ],
+   "bet365.it": [
+    2.2,
+    1.18,
+    1.18
+   ],
+   "pokerstars.it": [
+    2.2,
+    1.2,
+    1.17
+   ],
+   "admiralbet.it": [
+    2.25,
+    1.21,
+    1.18
+   ],
+   "netbet.it": [
+    2.13,
+    1.2,
+    1.17
+   ],
+   "888sport.it": [
+    2.25,
+    1.19,
+    1.17
+   ],
+   "leovegas.it": [
+    2.17,
+    1.15,
+    1.13
+   ],
+   "quigioco.it": [
+    2.2,
+    1.2,
+    1.17
+   ]
+  },
+  "ou": {
+   "0.5": {
+    "sisal.it": [
+     null,
+     12.0
+    ],
+    "snai.it": [
+     null,
+     12.0
+    ],
+    "eurobet.it": [
+     null,
+     14.5
+    ],
+    "goldbet.it": [
+     null,
+     14.0
+    ],
+    "lottomatica.it": [
+     null,
+     14.0
+    ],
+    "planetwin365.it": [
+     null,
+     14.0
+    ],
+    "betflag.it": [
+     null,
+     14.0
+    ],
+    "bet365.it": [
+     1.02,
+     19.0
+    ],
+    "pokerstars.it": [
+     null,
+     12.0
+    ],
+    "admiralbet.it": [
+     1.02,
+     10.25
+    ],
+    "netbet.it": [
+     1.02,
+     10.0
+    ],
+    "888sport.it": [
+     null,
+     16.0
+    ],
+    "leovegas.it": [
+     null,
+     16.0
+    ],
+    "quigioco.it": [
+     null,
+     14.75
+    ]
+   },
+   "1.5": {
+    "sisal.it": [
+     1.14,
+     4.75
+    ],
+    "snai.it": [
+     1.14,
+     4.75
+    ],
+    "eurobet.it": [
+     1.15,
+     4.8
+    ],
+    "goldbet.it": [
+     1.13,
+     5.25
+    ],
+    "lottomatica.it": [
+     1.13,
+     5.25
+    ],
+    "planetwin365.it": [
+     1.13,
+     5.25
+    ],
+    "betflag.it": [
+     1.13,
+     5.25
+    ],
+    "bet365.it": [
+     1.16,
+     5.0
+    ],
+    "pokerstars.it": [
+     1.14,
+     4.75
+    ],
+    "admiralbet.it": [
+     1.15,
+     4.75
+    ],
+    "netbet.it": [
+     1.15,
+     4.65
+    ],
+    "888sport.it": [
+     1.13,
+     5.6
+    ],
+    "leovegas.it": [
+     1.1,
+     5.4
+    ],
+    "quigioco.it": [
+     1.12,
+     4.95
+    ]
+   },
+   "2.5": {
+    "sisal.it": [
+     1.52,
+     2.4
+    ],
+    "snai.it": [
+     1.52,
+     2.4
+    ],
+    "eurobet.it": [
+     1.5,
+     2.4
+    ],
+    "goldbet.it": [
+     1.5,
+     2.45
+    ],
+    "lottomatica.it": [
+     1.5,
+     2.45
+    ],
+    "planetwin365.it": [
+     1.5,
+     2.45
+    ],
+    "betflag.it": [
+     1.5,
+     2.45
+    ],
+    "bet365.it": [
+     1.53,
+     2.5
+    ],
+    "pokerstars.it": [
+     1.52,
+     2.4
+    ],
+    "admiralbet.it": [
+     1.5,
+     2.4
+    ],
+    "netbet.it": [
+     1.51,
+     2.38
+    ],
+    "888sport.it": [
+     1.48,
+     2.6
+    ],
+    "leovegas.it": [
+     1.44,
+     2.5
+    ],
+    "quigioco.it": [
+     1.52,
+     2.41
+    ]
+   },
+   "3.5": {
+    "sisal.it": [
+     2.2,
+     1.57
+    ],
+    "snai.it": [
+     2.2,
+     1.57
+    ],
+    "eurobet.it": [
+     2.2,
+     1.55
+    ],
+    "goldbet.it": [
+     2.25,
+     1.55
+    ],
+    "lottomatica.it": [
+     2.25,
+     1.55
+    ],
+    "planetwin365.it": [
+     2.25,
+     1.55
+    ],
+    "betflag.it": [
+     2.25,
+     1.55
+    ],
+    "bet365.it": [
+     2.37,
+     1.57
+    ],
+    "pokerstars.it": [
+     2.2,
+     1.57
+    ],
+    "admiralbet.it": [
+     2.25,
+     1.58
+    ],
+    "netbet.it": [
+     2.26,
+     1.57
+    ],
+    "888sport.it": [
+     2.23,
+     1.63
+    ],
+    "leovegas.it": [
+     2.17,
+     1.58
+    ],
+    "quigioco.it": [
+     2.25,
+     1.54
+    ]
+   },
+   "4.5": {
+    "sisal.it": [
+     3.6,
+     1.22
+    ],
+    "snai.it": [
+     3.6,
+     1.22
+    ],
+    "eurobet.it": [
+     3.65,
+     1.22
+    ],
+    "goldbet.it": [
+     3.9,
+     1.2
+    ],
+    "lottomatica.it": [
+     3.9,
+     1.2
+    ],
+    "planetwin365.it": [
+     3.9,
+     1.2
+    ],
+    "betflag.it": [
+     3.9,
+     1.2
+    ],
+    "bet365.it": [
+     4.0,
+     1.25
+    ],
+    "pokerstars.it": [
+     3.6,
+     1.22
+    ],
+    "admiralbet.it": [
+     3.75,
+     1.23
+    ],
+    "netbet.it": [
+     3.8,
+     1.23
+    ],
+    "888sport.it": [
+     3.85,
+     1.24
+    ],
+    "leovegas.it": [
+     3.75,
+     1.21
+    ],
+    "quigioco.it": [
+     3.85,
+     1.2
+    ]
+   }
+  },
+  "cor": {
+   "6.5": {
+    "sisal.it": [
+     1.11,
+     5.25
+    ],
+    "snai.it": [
+     1.11,
+     5.25
+    ],
+    "bet365.it": [
+     1.12,
+     6.0
+    ],
+    "pokerstars.it": [
+     1.11,
+     5.25
+    ],
+    "netbet.it": [
+     1.05,
+     6.4
+    ],
+    "888sport.it": [
+     1.08,
+     5.3
+    ],
+    "leovegas.it": [
+     1.06,
+     5.3
+    ]
+   },
+   "7.5": {
+    "sisal.it": [
+     1.25,
+     3.5
+    ],
+    "snai.it": [
+     1.25,
+     3.5
+    ],
+    "goldbet.it": [
+     1.2,
+     3.8
+    ],
+    "lottomatica.it": [
+     1.2,
+     3.8
+    ],
+    "planetwin365.it": [
+     1.2,
+     3.8
+    ],
+    "betflag.it": [
+     1.2,
+     3.8
+    ],
+    "bet365.it": [
+     1.25,
+     3.75
+    ],
+    "pokerstars.it": [
+     1.25,
+     3.5
+    ],
+    "admiralbet.it": [
+     1.16,
+     3.7
+    ],
+    "netbet.it": [
+     1.17,
+     3.9
+    ],
+    "888sport.it": [
+     1.19,
+     3.65
+    ],
+    "leovegas.it": [
+     1.17,
+     3.6
+    ]
+   },
+   "8.5": {
+    "sisal.it": [
+     1.45,
+     2.5
+    ],
+    "snai.it": [
+     1.45,
+     2.5
+    ],
+    "goldbet.it": [
+     1.38,
+     2.75
+    ],
+    "lottomatica.it": [
+     1.38,
+     2.75
+    ],
+    "planetwin365.it": [
+     1.38,
+     2.75
+    ],
+    "betflag.it": [
+     1.38,
+     2.75
+    ],
+    "bet365.it": [
+     1.44,
+     2.62
+    ],
+    "pokerstars.it": [
+     1.45,
+     2.5
+    ],
+    "admiralbet.it": [
+     1.33,
+     2.64
+    ],
+    "netbet.it": [
+     1.37,
+     2.65
+    ],
+    "888sport.it": [
+     1.37,
+     2.63
+    ],
+    "leovegas.it": [
+     1.34,
+     2.55
+    ],
+    "quigioco.it": [
+     1.34,
+     2.44
+    ]
+   },
+   "9.5": {
+    "sisal.it": [
+     1.72,
+     1.95
+    ],
+    "snai.it": [
+     1.72,
+     1.95
+    ],
+    "goldbet.it": [
+     1.65,
+     1.95
+    ],
+    "lottomatica.it": [
+     1.65,
+     1.95
+    ],
+    "planetwin365.it": [
+     1.65,
+     1.95
+    ],
+    "betflag.it": [
+     1.65,
+     1.95
+    ],
+    "bet365.it": [
+     1.72,
+     2.0
+    ],
+    "pokerstars.it": [
+     1.72,
+     1.95
+    ],
+    "admiralbet.it": [
+     1.59,
+     2.0
+    ],
+    "netbet.it": [
+     1.68,
+     1.94
+    ],
+    "888sport.it": [
+     1.64,
+     2.0
+    ],
+    "leovegas.it": [
+     1.6,
+     1.95
+    ],
+    "quigioco.it": [
+     1.63,
+     1.9
+    ]
+   },
+   "10.5": {
+    "sisal.it": [
+     2.2,
+     1.57
+    ],
+    "snai.it": [
+     2.2,
+     1.57
+    ],
+    "goldbet.it": [
+     2.1,
+     1.63
+    ],
+    "lottomatica.it": [
+     2.1,
+     1.63
+    ],
+    "planetwin365.it": [
+     2.1,
+     1.63
+    ],
+    "betflag.it": [
+     2.1,
+     1.63
+    ],
+    "bet365.it": [
+     2.2,
+     1.61
+    ],
+    "pokerstars.it": [
+     2.2,
+     1.57
+    ],
+    "admiralbet.it": [
+     1.98,
+     1.6
+    ],
+    "netbet.it": [
+     2.17,
+     1.54
+    ],
+    "888sport.it": [
+     2.02,
+     1.62
+    ],
+    "leovegas.it": [
+     1.98,
+     1.58
+    ],
+    "quigioco.it": [
+     2.02,
+     1.51
+    ]
+   },
+   "11.5": {
+    "sisal.it": [
+     2.9,
+     1.36
+    ],
+    "snai.it": [
+     2.9,
+     1.36
+    ],
+    "goldbet.it": [
+     2.85,
+     1.35
+    ],
+    "lottomatica.it": [
+     2.85,
+     1.35
+    ],
+    "planetwin365.it": [
+     2.85,
+     1.35
+    ],
+    "betflag.it": [
+     2.85,
+     1.35
+    ],
+    "bet365.it": [
+     2.75,
+     1.4
+    ],
+    "pokerstars.it": [
+     2.9,
+     1.36
+    ],
+    "admiralbet.it": [
+     2.57,
+     1.35
+    ],
+    "netbet.it": [
+     2.95,
+     1.3
+    ],
+    "888sport.it": [
+     2.6,
+     1.37
+    ],
+    "leovegas.it": [
+     2.55,
+     1.34
+    ],
+    "quigioco.it": [
+     2.63,
+     1.29
+    ]
+   },
+   "12.5": {
+    "sisal.it": [
+     3.75,
+     1.2
+    ],
+    "snai.it": [
+     3.75,
+     1.2
+    ],
+    "goldbet.it": [
+     3.8,
+     1.2
+    ],
+    "lottomatica.it": [
+     3.8,
+     1.2
+    ],
+    "planetwin365.it": [
+     3.8,
+     1.2
+    ],
+    "betflag.it": [
+     3.8,
+     1.2
+    ],
+    "bet365.it": [
+     4.0,
+     1.22
+    ],
+    "pokerstars.it": [
+     3.75,
+     1.2
+    ],
+    "admiralbet.it": [
+     3.42,
+     1.19
+    ],
+    "netbet.it": [
+     4.2,
+     1.15
+    ],
+    "888sport.it": [
+     3.5,
+     1.22
+    ],
+    "leovegas.it": [
+     3.4,
+     1.19
+    ]
+   },
+   "13.5": {
+    "sisal.it": [
+     5.25,
+     1.11
+    ],
+    "snai.it": [
+     5.25,
+     1.11
+    ],
+    "bet365.it": [
+     5.5,
+     1.14
+    ],
+    "pokerstars.it": [
+     5.25,
+     1.11
+    ],
+    "admiralbet.it": [
+     4.58,
+     1.1
+    ],
+    "netbet.it": [
+     6.25,
+     1.05
+    ],
+    "888sport.it": [
+     4.6,
+     1.11
+    ],
+    "leovegas.it": [
+     4.6,
+     1.09
+    ]
+   }
+  }
  }
 }
