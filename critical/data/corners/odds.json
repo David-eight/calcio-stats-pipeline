@@ -1,17 +1,19 @@
 {
- "agg": "2026-12-21T00:50:50Z",
+ "agg": "2026-12-25T03:00:17Z",
  "src": "The Odds API (the-odds-api.com) · regione eu · alternate_totals_corners",
- "round": 16,
- "cost": 1,
- "remaining": 356,
- "ok": 1,
- "n_matches": 1,
+ "round": 17,
+ "cost": 10,
+ "remaining": 338,
+ "ok": 10,
+ "n_matches": 10,
  "books": [
   "MyBookie.ag",
   "Pinnacle"
  ],
  "n_books": 2,
  "lines_seen": [
+  "8.5",
+  "9.0",
   "9.5",
   "10.0",
   "10.5",
@@ -22,42 +24,724 @@
  "force": false,
  "official": true,
  "M": {
-  "5795569": {
+  "5795575": {
    "bk": [
     "MyBookie.ag",
     "Pinnacle"
    ],
    "n": 2,
    "lines": {
-    "10.5": {
+    "9.5": {
      "over": {
-      "max": 2.0,
-      "mb": "Pinnacle",
-      "avg": 1.985,
+      "max": 1.86,
+      "mb": "MyBookie.ag",
+      "avg": 1.84,
       "n": 2
      },
      "under": {
-      "max": 1.83,
+      "max": 2.01,
       "mb": "Pinnacle",
-      "avg": 1.79,
+      "avg": 1.93,
       "n": 2
      }
     },
+    "8.5": {
+     "over": {
+      "max": 1.47,
+      "mb": "Pinnacle",
+      "avg": 1.47,
+      "n": 1
+     },
+     "under": {
+      "max": 2.59,
+      "mb": "Pinnacle",
+      "avg": 2.59,
+      "n": 1
+     }
+    },
+    "9.0": {
+     "over": {
+      "max": 1.6,
+      "mb": "Pinnacle",
+      "avg": 1.6,
+      "n": 1
+     },
+     "under": {
+      "max": 2.32,
+      "mb": "Pinnacle",
+      "avg": 2.32,
+      "n": 1
+     }
+    },
+    "10.0": {
+     "over": {
+      "max": 2.03,
+      "mb": "Pinnacle",
+      "avg": 2.03,
+      "n": 1
+     },
+     "under": {
+      "max": 1.78,
+      "mb": "Pinnacle",
+      "avg": 1.78,
+      "n": 1
+     }
+    },
+    "10.5": {
+     "over": {
+      "max": 2.26,
+      "mb": "Pinnacle",
+      "avg": 2.26,
+      "n": 1
+     },
+     "under": {
+      "max": 1.62,
+      "mb": "Pinnacle",
+      "avg": 1.62,
+      "n": 1
+     }
+    }
+   },
+   "ev_id": "9b2b8f1670af8c1e03edf1e9f5e2e2f7",
+   "ev": [
+    "Aston Villa",
+    "Leeds United"
+   ],
+   "t": "2026-12-26T12:30:00Z",
+   "at": "2026-12-25T03:00:17Z"
+  },
+  "5795578": {
+   "bk": [
+    "MyBookie.ag",
+    "Pinnacle"
+   ],
+   "n": 2,
+   "lines": {
     "9.5": {
      "over": {
-      "max": 1.61,
+      "max": 1.85,
       "mb": "Pinnacle",
-      "avg": 1.61,
+      "avg": 1.835,
       "n": 2
+     },
+     "under": {
+      "max": 1.98,
+      "mb": "Pinnacle",
+      "avg": 1.93,
+      "n": 2
+     }
+    },
+    "8.5": {
+     "over": {
+      "max": 1.49,
+      "mb": "Pinnacle",
+      "avg": 1.49,
+      "n": 1
+     },
+     "under": {
+      "max": 2.55,
+      "mb": "Pinnacle",
+      "avg": 2.55,
+      "n": 1
+     }
+    },
+    "9.0": {
+     "over": {
+      "max": 1.62,
+      "mb": "Pinnacle",
+      "avg": 1.62,
+      "n": 1
      },
      "under": {
       "max": 2.27,
       "mb": "Pinnacle",
-      "avg": 2.225,
+      "avg": 2.27,
+      "n": 1
+     }
+    },
+    "10.0": {
+     "over": {
+      "max": 2.07,
+      "mb": "Pinnacle",
+      "avg": 2.07,
+      "n": 1
+     },
+     "under": {
+      "max": 1.75,
+      "mb": "Pinnacle",
+      "avg": 1.75,
+      "n": 1
+     }
+    },
+    "10.5": {
+     "over": {
+      "max": 2.3,
+      "mb": "Pinnacle",
+      "avg": 2.3,
+      "n": 1
+     },
+     "under": {
+      "max": 1.59,
+      "mb": "Pinnacle",
+      "avg": 1.59,
+      "n": 1
+     }
+    }
+   },
+   "ev_id": "7064340b123ba9c9621fc6e531258efa",
+   "ev": [
+    "Everton",
+    "Sunderland"
+   ],
+   "t": "2026-12-26T15:00:00Z",
+   "at": "2026-12-25T03:00:17Z"
+  },
+  "5795579": {
+   "bk": [
+    "MyBookie.ag",
+    "Pinnacle"
+   ],
+   "n": 2,
+   "lines": {
+    "9.5": {
+     "over": {
+      "max": 1.84,
+      "mb": "MyBookie.ag",
+      "avg": 1.81,
+      "n": 2
+     },
+     "under": {
+      "max": 2.03,
+      "mb": "Pinnacle",
+      "avg": 1.95,
       "n": 2
      }
     },
     "10.0": {
+     "over": {
+      "max": 2.0,
+      "mb": "Pinnacle",
+      "avg": 2.0,
+      "n": 1
+     },
+     "under": {
+      "max": 1.83,
+      "mb": "Pinnacle",
+      "avg": 1.83,
+      "n": 1
+     }
+    },
+    "9.0": {
+     "over": {
+      "max": 1.57,
+      "mb": "Pinnacle",
+      "avg": 1.57,
+      "n": 1
+     },
+     "under": {
+      "max": 2.35,
+      "mb": "Pinnacle",
+      "avg": 2.35,
+      "n": 1
+     }
+    },
+    "10.5": {
+     "over": {
+      "max": 2.22,
+      "mb": "Pinnacle",
+      "avg": 2.22,
+      "n": 1
+     },
+     "under": {
+      "max": 1.65,
+      "mb": "Pinnacle",
+      "avg": 1.65,
+      "n": 1
+     }
+    },
+    "11.0": {
+     "over": {
+      "max": 2.57,
+      "mb": "Pinnacle",
+      "avg": 2.57,
+      "n": 1
+     },
+     "under": {
+      "max": 1.48,
+      "mb": "Pinnacle",
+      "avg": 1.48,
+      "n": 1
+     }
+    }
+   },
+   "ev_id": "e2a2fa09d2bd02cdc67c863c701b4d39",
+   "ev": [
+    "Fulham",
+    "Brighton and Hove Albion"
+   ],
+   "t": "2026-12-26T15:00:00Z",
+   "at": "2026-12-25T03:00:17Z"
+  },
+  "5795581": {
+   "bk": [
+    "Pinnacle"
+   ],
+   "n": 1,
+   "lines": {
+    "10.0": {
+     "over": {
+      "max": 2.01,
+      "mb": "Pinnacle",
+      "avg": 2.01,
+      "n": 1
+     },
+     "under": {
+      "max": 1.82,
+      "mb": "Pinnacle",
+      "avg": 1.82,
+      "n": 1
+     }
+    },
+    "9.0": {
+     "over": {
+      "max": 1.58,
+      "mb": "Pinnacle",
+      "avg": 1.58,
+      "n": 1
+     },
+     "under": {
+      "max": 2.33,
+      "mb": "Pinnacle",
+      "avg": 2.33,
+      "n": 1
+     }
+    },
+    "9.5": {
+     "over": {
+      "max": 1.79,
+      "mb": "Pinnacle",
+      "avg": 1.79,
+      "n": 1
+     },
+     "under": {
+      "max": 2.03,
+      "mb": "Pinnacle",
+      "avg": 2.03,
+      "n": 1
+     }
+    },
+    "10.5": {
+     "over": {
+      "max": 2.23,
+      "mb": "Pinnacle",
+      "avg": 2.23,
+      "n": 1
+     },
+     "under": {
+      "max": 1.65,
+      "mb": "Pinnacle",
+      "avg": 1.65,
+      "n": 1
+     }
+    },
+    "11.0": {
+     "over": {
+      "max": 2.58,
+      "mb": "Pinnacle",
+      "avg": 2.58,
+      "n": 1
+     },
+     "under": {
+      "max": 1.48,
+      "mb": "Pinnacle",
+      "avg": 1.48,
+      "n": 1
+     }
+    }
+   },
+   "ev_id": "a9308d139486c3c9767c76add61aada4",
+   "ev": [
+    "Ipswich Town",
+    "Brentford"
+   ],
+   "t": "2026-12-26T15:00:00Z",
+   "at": "2026-12-25T03:00:17Z"
+  },
+  "5795584": {
+   "bk": [
+    "Pinnacle"
+   ],
+   "n": 1,
+   "lines": {
+    "10.5": {
+     "over": {
+      "max": 1.98,
+      "mb": "Pinnacle",
+      "avg": 1.98,
+      "n": 1
+     },
+     "under": {
+      "max": 1.85,
+      "mb": "Pinnacle",
+      "avg": 1.85,
+      "n": 1
+     }
+    },
+    "9.5": {
+     "over": {
+      "max": 1.59,
+      "mb": "Pinnacle",
+      "avg": 1.59,
+      "n": 1
+     },
+     "under": {
+      "max": 2.31,
+      "mb": "Pinnacle",
+      "avg": 2.31,
+      "n": 1
+     }
+    },
+    "10.0": {
+     "over": {
+      "max": 1.75,
+      "mb": "Pinnacle",
+      "avg": 1.75,
+      "n": 1
+     },
+     "under": {
+      "max": 2.07,
+      "mb": "Pinnacle",
+      "avg": 2.07,
+      "n": 1
+     }
+    },
+    "11.0": {
+     "over": {
+      "max": 2.24,
+      "mb": "Pinnacle",
+      "avg": 2.24,
+      "n": 1
+     },
+     "under": {
+      "max": 1.64,
+      "mb": "Pinnacle",
+      "avg": 1.64,
+      "n": 1
+     }
+    },
+    "11.5": {
+     "over": {
+      "max": 2.48,
+      "mb": "Pinnacle",
+      "avg": 2.48,
+      "n": 1
+     },
+     "under": {
+      "max": 1.52,
+      "mb": "Pinnacle",
+      "avg": 1.52,
+      "n": 1
+     }
+    }
+   },
+   "ev_id": "0b8ecdf8f5e3a8d2aed9fb8c890c0f25",
+   "ev": [
+    "Tottenham Hotspur",
+    "Bournemouth"
+   ],
+   "t": "2026-12-26T15:00:00Z",
+   "at": "2026-12-25T03:00:17Z"
+  },
+  "5795580": {
+   "bk": [
+    "Pinnacle"
+   ],
+   "n": 1,
+   "lines": {
+    "10.5": {
+     "over": {
+      "max": 1.83,
+      "mb": "Pinnacle",
+      "avg": 1.83,
+      "n": 1
+     },
+     "under": {
+      "max": 2.0,
+      "mb": "Pinnacle",
+      "avg": 2.0,
+      "n": 1
+     }
+    },
+    "9.5": {
+     "over": {
+      "max": 1.5,
+      "mb": "Pinnacle",
+      "avg": 1.5,
+      "n": 1
+     },
+     "under": {
+      "max": 2.51,
+      "mb": "Pinnacle",
+      "avg": 2.51,
+      "n": 1
+     }
+    },
+    "10.0": {
+     "over": {
+      "max": 1.62,
+      "mb": "Pinnacle",
+      "avg": 1.62,
+      "n": 1
+     },
+     "under": {
+      "max": 2.27,
+      "mb": "Pinnacle",
+      "avg": 2.27,
+      "n": 1
+     }
+    },
+    "11.0": {
+     "over": {
+      "max": 2.02,
+      "mb": "Pinnacle",
+      "avg": 2.02,
+      "n": 1
+     },
+     "under": {
+      "max": 1.79,
+      "mb": "Pinnacle",
+      "avg": 1.79,
+      "n": 1
+     }
+    },
+    "11.5": {
+     "over": {
+      "max": 2.23,
+      "mb": "Pinnacle",
+      "avg": 2.23,
+      "n": 1
+     },
+     "under": {
+      "max": 1.63,
+      "mb": "Pinnacle",
+      "avg": 1.63,
+      "n": 1
+     }
+    }
+   },
+   "ev_id": "680ffa7384c1137e4ff2049506e55af2",
+   "ev": [
+    "Hull City",
+    "Liverpool"
+   ],
+   "t": "2026-12-26T17:30:00Z",
+   "at": "2026-12-25T03:00:17Z"
+  },
+  "5795583": {
+   "bk": [
+    "Pinnacle"
+   ],
+   "n": 1,
+   "lines": {
+    "10.0": {
+     "over": {
+      "max": 1.81,
+      "mb": "Pinnacle",
+      "avg": 1.81,
+      "n": 1
+     },
+     "under": {
+      "max": 2.02,
+      "mb": "Pinnacle",
+      "avg": 2.02,
+      "n": 1
+     }
+    },
+    "9.0": {
+     "over": {
+      "max": 1.46,
+      "mb": "Pinnacle",
+      "avg": 1.46,
+      "n": 1
+     },
+     "under": {
+      "max": 2.64,
+      "mb": "Pinnacle",
+      "avg": 2.64,
+      "n": 1
+     }
+    },
+    "9.5": {
+     "over": {
+      "max": 1.64,
+      "mb": "Pinnacle",
+      "avg": 1.64,
+      "n": 1
+     },
+     "under": {
+      "max": 2.24,
+      "mb": "Pinnacle",
+      "avg": 2.24,
+      "n": 1
+     }
+    },
+    "10.5": {
+     "over": {
+      "max": 2.02,
+      "mb": "Pinnacle",
+      "avg": 2.02,
+      "n": 1
+     },
+     "under": {
+      "max": 1.79,
+      "mb": "Pinnacle",
+      "avg": 1.79,
+      "n": 1
+     }
+    },
+    "11.0": {
+     "over": {
+      "max": 2.29,
+      "mb": "Pinnacle",
+      "avg": 2.29,
+      "n": 1
+     },
+     "under": {
+      "max": 1.6,
+      "mb": "Pinnacle",
+      "avg": 1.6,
+      "n": 1
+     }
+    }
+   },
+   "ev_id": "ea74062cacb8d0c5b9267b578f2c63db",
+   "ev": [
+    "Newcastle United",
+    "Manchester City"
+   ],
+   "t": "2026-12-26T20:00:00Z",
+   "at": "2026-12-25T03:00:17Z"
+  },
+  "5795576": {
+   "bk": [
+    "Pinnacle"
+   ],
+   "n": 1,
+   "lines": {
+    "10.0": {
+     "over": {
+      "max": 1.88,
+      "mb": "Pinnacle",
+      "avg": 1.88,
+      "n": 1
+     },
+     "under": {
+      "max": 1.94,
+      "mb": "Pinnacle",
+      "avg": 1.94,
+      "n": 1
+     }
+    },
+    "9.0": {
+     "over": {
+      "max": 1.5,
+      "mb": "Pinnacle",
+      "avg": 1.5,
+      "n": 1
+     },
+     "under": {
+      "max": 2.51,
+      "mb": "Pinnacle",
+      "avg": 2.51,
+      "n": 1
+     }
+    },
+    "9.5": {
+     "over": {
+      "max": 1.69,
+      "mb": "Pinnacle",
+      "avg": 1.69,
+      "n": 1
+     },
+     "under": {
+      "max": 2.16,
+      "mb": "Pinnacle",
+      "avg": 2.16,
+      "n": 1
+     }
+    },
+    "10.5": {
+     "over": {
+      "max": 2.09,
+      "mb": "Pinnacle",
+      "avg": 2.09,
+      "n": 1
+     },
+     "under": {
+      "max": 1.74,
+      "mb": "Pinnacle",
+      "avg": 1.74,
+      "n": 1
+     }
+    },
+    "11.0": {
+     "over": {
+      "max": 2.38,
+      "mb": "Pinnacle",
+      "avg": 2.38,
+      "n": 1
+     },
+     "under": {
+      "max": 1.55,
+      "mb": "Pinnacle",
+      "avg": 1.55,
+      "n": 1
+     }
+    }
+   },
+   "ev_id": "35e5fdddd98872b3c4efe4a58ce46563",
+   "ev": [
+    "Coventry City",
+    "Chelsea"
+   ],
+   "t": "2026-12-27T14:00:00Z",
+   "at": "2026-12-25T03:00:17Z"
+  },
+  "5795582": {
+   "bk": [
+    "Pinnacle"
+   ],
+   "n": 1,
+   "lines": {
+    "10.0": {
+     "over": {
+      "max": 2.01,
+      "mb": "Pinnacle",
+      "avg": 2.01,
+      "n": 1
+     },
+     "under": {
+      "max": 1.82,
+      "mb": "Pinnacle",
+      "avg": 1.82,
+      "n": 1
+     }
+    },
+    "9.0": {
+     "over": {
+      "max": 1.56,
+      "mb": "Pinnacle",
+      "avg": 1.56,
+      "n": 1
+     },
+     "under": {
+      "max": 2.37,
+      "mb": "Pinnacle",
+      "avg": 2.37,
+      "n": 1
+     }
+    },
+    "9.5": {
      "over": {
       "max": 1.78,
       "mb": "Pinnacle",
@@ -71,47 +755,132 @@
       "n": 1
      }
     },
-    "11.0": {
+    "10.5": {
      "over": {
-      "max": 2.28,
+      "max": 2.23,
       "mb": "Pinnacle",
-      "avg": 2.28,
+      "avg": 2.23,
       "n": 1
      },
      "under": {
-      "max": 1.62,
+      "max": 1.64,
       "mb": "Pinnacle",
-      "avg": 1.62,
+      "avg": 1.64,
       "n": 1
      }
     },
-    "11.5": {
+    "11.0": {
      "over": {
-      "max": 2.52,
+      "max": 2.61,
       "mb": "Pinnacle",
-      "avg": 2.5,
-      "n": 2
+      "avg": 2.61,
+      "n": 1
+     },
+     "under": {
+      "max": 1.47,
+      "mb": "Pinnacle",
+      "avg": 1.47,
+      "n": 1
+     }
+    }
+   },
+   "ev_id": "5b74cd66d034e40568553b0e702b69f1",
+   "ev": [
+    "Manchester United",
+    "Nottingham Forest"
+   ],
+   "t": "2026-12-27T16:30:00Z",
+   "at": "2026-12-25T03:00:17Z"
+  },
+  "5795577": {
+   "bk": [
+    "Pinnacle"
+   ],
+   "n": 1,
+   "lines": {
+    "10.0": {
+     "over": {
+      "max": 1.99,
+      "mb": "Pinnacle",
+      "avg": 1.99,
+      "n": 1
+     },
+     "under": {
+      "max": 1.84,
+      "mb": "Pinnacle",
+      "avg": 1.84,
+      "n": 1
+     }
+    },
+    "9.0": {
+     "over": {
+      "max": 1.57,
+      "mb": "Pinnacle",
+      "avg": 1.57,
+      "n": 1
+     },
+     "under": {
+      "max": 2.35,
+      "mb": "Pinnacle",
+      "avg": 2.35,
+      "n": 1
+     }
+    },
+    "9.5": {
+     "over": {
+      "max": 1.78,
+      "mb": "Pinnacle",
+      "avg": 1.78,
+      "n": 1
+     },
+     "under": {
+      "max": 2.04,
+      "mb": "Pinnacle",
+      "avg": 2.04,
+      "n": 1
+     }
+    },
+    "10.5": {
+     "over": {
+      "max": 2.19,
+      "mb": "Pinnacle",
+      "avg": 2.19,
+      "n": 1
+     },
+     "under": {
+      "max": 1.67,
+      "mb": "Pinnacle",
+      "avg": 1.67,
+      "n": 1
+     }
+    },
+    "11.0": {
+     "over": {
+      "max": 2.53,
+      "mb": "Pinnacle",
+      "avg": 2.53,
+      "n": 1
      },
      "under": {
       "max": 1.5,
       "mb": "Pinnacle",
-      "avg": 1.49,
-      "n": 2
+      "avg": 1.5,
+      "n": 1
      }
     }
    },
-   "ev_id": "99bda48fd8bed04e7157ac15a1b50a9a",
+   "ev_id": "66cb0f1b125af7ca4659af3183762b24",
    "ev": [
-    "Chelsea",
-    "Aston Villa"
+    "Crystal Palace",
+    "Arsenal"
    ],
-   "t": "2026-12-21T20:00:00Z",
-   "at": "2026-12-21T00:50:50Z"
+   "t": "2026-12-27T19:00:00Z",
+   "at": "2026-12-25T03:00:17Z"
   }
  },
  "it": {
   "src": "OddsPapi (oddspapi.io) · bookmaker italiani · Over/Under corner",
-  "ok": 8,
+  "ok": 10,
   "books": [
    "Sisal",
    "SNAI",
@@ -135,8 +904,8 @@
    "11.5",
    "12.5"
   ],
-  "at": "2026-12-24T21:30:55Z",
-  "used_month": 24,
+  "at": "2026-12-25T03:00:33Z",
+  "used_month": 26,
   "limit": 250
  }
 }
