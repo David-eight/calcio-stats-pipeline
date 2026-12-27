@@ -880,7 +880,7 @@
  },
  "it": {
   "src": "OddsPapi (oddspapi.io) · bookmaker italiani · Over/Under corner",
-  "ok": 10,
+  "ok": 3,
   "books": [
    "Sisal",
    "SNAI",
@@ -904,8 +904,8 @@
    "11.5",
    "12.5"
   ],
-  "at": "2026-12-26T02:35:49Z",
-  "used_month": 33,
+  "at": "2026-12-27T01:30:04Z",
+  "used_month": 34,
   "limit": 250
  }
 }
