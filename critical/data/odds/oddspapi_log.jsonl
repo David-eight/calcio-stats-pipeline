@@ -64,3 +64,7 @@
 {"t": "2026-12-27T01:30:02Z", "path": "/v4/account", "status": 200, "billable": false}
 {"t": "2026-12-27T01:30:04Z", "path": "/v4/odds", "status": 200, "billable": true}
 {"t": "2026-12-27T01:30:05Z", "path": "/v4/account", "status": 200, "billable": false}
+{"t": "2026-12-27T07:28:11Z", "path": "/v4/account", "status": 200, "billable": false}
+{"t": "2026-12-27T07:28:14Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2026-12-27T07:28:17Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2026-12-27T07:28:18Z", "path": "/v4/account", "status": 200, "billable": false}
