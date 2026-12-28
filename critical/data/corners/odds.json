@@ -880,15 +880,10 @@
  },
  "it": {
   "src": "OddsPapi (oddspapi.io) · bookmaker italiani · Over/Under corner",
-  "ok": 3,
+  "ok": 8,
   "books": [
    "Sisal",
    "SNAI",
-   "Eurobet",
-   "GoldBet",
-   "Lottomatica",
-   "Planetwin365",
-   "Betflag",
    "bet365",
    "PokerStars",
    "AdmiralBet",
@@ -905,8 +900,8 @@
    "11.5",
    "12.5"
   ],
-  "at": "2026-12-27T07:28:17Z",
-  "used_month": 36,
+  "at": "2026-12-28T01:37:07Z",
+  "used_month": 45,
   "limit": 250
  }
 }
