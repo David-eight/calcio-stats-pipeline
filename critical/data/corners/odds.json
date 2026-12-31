@@ -1,9 +1,9 @@
 {
- "agg": "2026-12-29T00:55:05Z",
+ "agg": "2026-12-31T08:18:09Z",
  "src": "The Odds API (the-odds-api.com) · regione eu · alternate_totals_corners",
- "round": 18,
+ "round": 19,
  "cost": 10,
- "remaining": 304,
+ "remaining": 286,
  "ok": 10,
  "n_matches": 10,
  "books": [
@@ -14,6 +14,7 @@
  "n_books": 3,
  "lines_seen": [
   "7.5",
+  "8.0",
   "8.5",
   "9.0",
   "9.5",
@@ -27,7 +28,7 @@
  "force": false,
  "official": true,
  "M": {
-  "5795590": {
+  "5795600": {
    "bk": [
     "LeoVegas (SE)",
     "MyBookie.ag",
@@ -37,43 +38,43 @@
    "lines": {
     "9.5": {
      "over": {
-      "max": 1.83,
+      "max": 1.82,
       "mb": "Pinnacle",
-      "avg": 1.76,
+      "avg": 1.777,
       "n": 3
      },
      "under": {
-      "max": 2.0,
+      "max": 2.01,
       "mb": "Pinnacle",
-      "avg": 1.96,
+      "avg": 1.947,
       "n": 3
      }
     },
     "8.5": {
      "over": {
-      "max": 1.49,
+      "max": 1.47,
       "mb": "Pinnacle",
-      "avg": 1.457,
-      "n": 3
+      "avg": 1.455,
+      "n": 2
      },
      "under": {
-      "max": 2.54,
+      "max": 2.59,
       "mb": "Pinnacle",
-      "avg": 2.507,
-      "n": 3
+      "avg": 2.52,
+      "n": 2
      }
     },
     "9.0": {
      "over": {
-      "max": 1.61,
+      "max": 1.6,
       "mb": "Pinnacle",
-      "avg": 1.61,
+      "avg": 1.6,
       "n": 1
      },
      "under": {
-      "max": 2.29,
+      "max": 2.32,
       "mb": "Pinnacle",
-      "avg": 2.29,
+      "avg": 2.32,
       "n": 1
      }
     },
@@ -93,16 +94,131 @@
     },
     "10.5": {
      "over": {
-      "max": 2.26,
+      "max": 2.27,
       "mb": "Pinnacle",
-      "avg": 2.18,
-      "n": 3
+      "avg": 2.195,
+      "n": 2
      },
      "under": {
       "max": 1.61,
       "mb": "Pinnacle",
-      "avg": 1.6,
+      "avg": 1.58,
+      "n": 2
+     }
+    },
+    "7.5": {
+     "over": {
+      "max": 1.24,
+      "mb": "LeoVegas (SE)",
+      "avg": 1.24,
+      "n": 1
+     },
+     "under": {
+      "max": 3.3,
+      "mb": "LeoVegas (SE)",
+      "avg": 3.3,
+      "n": 1
+     }
+    },
+    "11.5": {
+     "over": {
+      "max": 2.7,
+      "mb": "LeoVegas (SE)",
+      "avg": 2.7,
+      "n": 1
+     },
+     "under": {
+      "max": 1.35,
+      "mb": "LeoVegas (SE)",
+      "avg": 1.35,
+      "n": 1
+     }
+    }
+   },
+   "ev_id": "13207f9928ae7f8b9c7649a7cd22d9db",
+   "ev": [
+    "Leeds United",
+    "Everton"
+   ],
+   "t": "2027-01-01T20:00:00Z",
+   "at": "2026-12-31T08:18:09Z"
+  },
+  "5795598": {
+   "bk": [
+    "LeoVegas (SE)",
+    "MyBookie.ag",
+    "Pinnacle"
+   ],
+   "n": 3,
+   "lines": {
+    "9.5": {
+     "over": {
+      "max": 1.84,
+      "mb": "Pinnacle",
+      "avg": 1.763,
       "n": 3
+     },
+     "under": {
+      "max": 1.99,
+      "mb": "Pinnacle",
+      "avg": 1.957,
+      "n": 3
+     }
+    },
+    "8.5": {
+     "over": {
+      "max": 1.49,
+      "mb": "Pinnacle",
+      "avg": 1.455,
+      "n": 2
+     },
+     "under": {
+      "max": 2.55,
+      "mb": "Pinnacle",
+      "avg": 2.5,
+      "n": 2
+     }
+    },
+    "9.0": {
+     "over": {
+      "max": 1.62,
+      "mb": "Pinnacle",
+      "avg": 1.62,
+      "n": 1
+     },
+     "under": {
+      "max": 2.28,
+      "mb": "Pinnacle",
+      "avg": 2.28,
+      "n": 1
+     }
+    },
+    "10.0": {
+     "over": {
+      "max": 2.06,
+      "mb": "Pinnacle",
+      "avg": 2.06,
+      "n": 1
+     },
+     "under": {
+      "max": 1.76,
+      "mb": "Pinnacle",
+      "avg": 1.76,
+      "n": 1
+     }
+    },
+    "10.5": {
+     "over": {
+      "max": 2.3,
+      "mb": "Pinnacle",
+      "avg": 2.2,
+      "n": 2
+     },
+     "under": {
+      "max": 1.6,
+      "mb": "Pinnacle",
+      "avg": 1.59,
+      "n": 2
      }
     },
     "7.5": {
@@ -121,9 +237,9 @@
     },
     "11.5": {
      "over": {
-      "max": 2.65,
+      "max": 2.7,
       "mb": "LeoVegas (SE)",
-      "avg": 2.65,
+      "avg": 2.7,
       "n": 1
      },
      "under": {
@@ -134,15 +250,15 @@
      }
     }
    },
-   "ev_id": "11f8dde7b5944d106be79aee8c88f4db",
+   "ev_id": "463e4b62d1ce56e5db8c960ad4543782",
    "ev": [
-    "Hull City",
-    "Leeds United"
+    "Brighton and Hove Albion",
+    "Manchester United"
    ],
-   "t": "2026-12-29T19:30:00Z",
-   "at": "2026-12-29T00:55:05Z"
+   "t": "2027-01-02T12:30:00Z",
+   "at": "2026-12-31T08:18:09Z"
   },
-  "5795594": {
+  "5795596": {
    "bk": [
     "LeoVegas (SE)",
     "MyBookie.ag",
@@ -152,258 +268,15 @@
    "lines": {
     "10.0": {
      "over": {
-      "max": 1.86,
+      "max": 1.98,
       "mb": "Pinnacle",
-      "avg": 1.86,
+      "avg": 1.98,
       "n": 1
      },
      "under": {
-      "max": 1.97,
+      "max": 1.84,
       "mb": "Pinnacle",
-      "avg": 1.97,
-      "n": 1
-     }
-    },
-    "9.0": {
-     "over": {
-      "max": 1.48,
-      "mb": "Pinnacle",
-      "avg": 1.48,
-      "n": 1
-     },
-     "under": {
-      "max": 2.58,
-      "mb": "Pinnacle",
-      "avg": 2.58,
-      "n": 1
-     }
-    },
-    "9.5": {
-     "over": {
-      "max": 1.69,
-      "mb": "MyBookie.ag",
-      "avg": 1.667,
-      "n": 3
-     },
-     "under": {
-      "max": 2.18,
-      "mb": "Pinnacle",
-      "avg": 2.073,
-      "n": 3
-     }
-    },
-    "10.5": {
-     "over": {
-      "max": 2.09,
-      "mb": "MyBookie.ag",
-      "avg": 2.05,
-      "n": 3
-     },
-     "under": {
-      "max": 1.75,
-      "mb": "Pinnacle",
-      "avg": 1.683,
-      "n": 3
-     }
-    },
-    "11.0": {
-     "over": {
-      "max": 2.36,
-      "mb": "Pinnacle",
-      "avg": 2.36,
-      "n": 1
-     },
-     "under": {
-      "max": 1.57,
-      "mb": "Pinnacle",
-      "avg": 1.57,
-      "n": 1
-     }
-    },
-    "8.5": {
-     "over": {
-      "max": 1.42,
-      "mb": "MyBookie.ag",
-      "avg": 1.4,
-      "n": 2
-     },
-     "under": {
-      "max": 2.65,
-      "mb": "MyBookie.ag",
-      "avg": 2.625,
-      "n": 2
-     }
-    },
-    "7.5": {
-     "over": {
-      "max": 1.21,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.21,
-      "n": 1
-     },
-     "under": {
-      "max": 3.55,
-      "mb": "LeoVegas (SE)",
-      "avg": 3.55,
-      "n": 1
-     }
-    },
-    "11.5": {
-     "over": {
-      "max": 2.55,
-      "mb": "LeoVegas (SE)",
-      "avg": 2.55,
-      "n": 1
-     },
-     "under": {
-      "max": 1.4,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.4,
-      "n": 1
-     }
-    }
-   },
-   "ev_id": "7b8e9fbe2e01f6d226912da50200056b",
-   "ev": [
-    "Tottenham Hotspur",
-    "Brighton and Hove Albion"
-   ],
-   "t": "2026-12-29T19:30:00Z",
-   "at": "2026-12-29T00:55:05Z"
-  },
-  "5795588": {
-   "bk": [
-    "LeoVegas (SE)",
-    "Pinnacle"
-   ],
-   "n": 2,
-   "lines": {
-    "10.5": {
-     "over": {
-      "max": 1.93,
-      "mb": "Pinnacle",
-      "avg": 1.865,
-      "n": 2
-     },
-     "under": {
-      "max": 1.91,
-      "mb": "Pinnacle",
-      "avg": 1.855,
-      "n": 2
-     }
-    },
-    "9.5": {
-     "over": {
-      "max": 1.56,
-      "mb": "Pinnacle",
-      "avg": 1.53,
-      "n": 2
-     },
-     "under": {
-      "max": 2.38,
-      "mb": "Pinnacle",
-      "avg": 2.315,
-      "n": 2
-     }
-    },
-    "10.0": {
-     "over": {
-      "max": 1.7,
-      "mb": "Pinnacle",
-      "avg": 1.7,
-      "n": 1
-     },
-     "under": {
-      "max": 2.14,
-      "mb": "Pinnacle",
-      "avg": 2.14,
-      "n": 1
-     }
-    },
-    "11.0": {
-     "over": {
-      "max": 2.16,
-      "mb": "Pinnacle",
-      "avg": 2.16,
-      "n": 1
-     },
-     "under": {
-      "max": 1.68,
-      "mb": "Pinnacle",
-      "avg": 1.68,
-      "n": 1
-     }
-    },
-    "11.5": {
-     "over": {
-      "max": 2.4,
-      "mb": "Pinnacle",
-      "avg": 2.325,
-      "n": 2
-     },
-     "under": {
-      "max": 1.55,
-      "mb": "Pinnacle",
-      "avg": 1.525,
-      "n": 2
-     }
-    },
-    "8.5": {
-     "over": {
-      "max": 1.3,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.3,
-      "n": 1
-     },
-     "under": {
-      "max": 2.95,
-      "mb": "LeoVegas (SE)",
-      "avg": 2.95,
-      "n": 1
-     }
-    },
-    "12.5": {
-     "over": {
-      "max": 2.85,
-      "mb": "LeoVegas (SE)",
-      "avg": 2.85,
-      "n": 1
-     },
-     "under": {
-      "max": 1.32,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.32,
-      "n": 1
-     }
-    }
-   },
-   "ev_id": "bcbe960e6a5b39536305f784e72be6c9",
-   "ev": [
-    "Everton",
-    "Manchester City"
-   ],
-   "t": "2026-12-29T20:15:00Z",
-   "at": "2026-12-29T00:55:05Z"
-  },
-  "5795586": {
-   "bk": [
-    "LeoVegas (SE)",
-    "MyBookie.ag",
-    "Pinnacle"
-   ],
-   "n": 3,
-   "lines": {
-    "10.0": {
-     "over": {
-      "max": 1.95,
-      "mb": "Pinnacle",
-      "avg": 1.95,
-      "n": 1
-     },
-     "under": {
-      "max": 1.88,
-      "mb": "Pinnacle",
-      "avg": 1.88,
+      "avg": 1.84,
       "n": 1
      }
     },
@@ -425,55 +298,55 @@
      "over": {
       "max": 1.78,
       "mb": "MyBookie.ag",
-      "avg": 1.74,
+      "avg": 1.747,
       "n": 3
      },
      "under": {
-      "max": 2.08,
+      "max": 2.06,
       "mb": "Pinnacle",
-      "avg": 1.97,
+      "avg": 1.967,
       "n": 3
      }
     },
     "10.5": {
      "over": {
-      "max": 2.16,
+      "max": 2.21,
       "mb": "Pinnacle",
-      "avg": 2.14,
+      "avg": 2.155,
       "n": 2
      },
      "under": {
-      "max": 1.68,
+      "max": 1.65,
       "mb": "Pinnacle",
-      "avg": 1.625,
+      "avg": 1.61,
       "n": 2
      }
     },
     "11.0": {
      "over": {
-      "max": 2.49,
+      "max": 2.62,
       "mb": "Pinnacle",
-      "avg": 2.49,
+      "avg": 2.62,
       "n": 1
      },
      "under": {
-      "max": 1.51,
+      "max": 1.47,
       "mb": "Pinnacle",
-      "avg": 1.51,
+      "avg": 1.47,
       "n": 1
      }
     },
     "7.5": {
      "over": {
-      "max": 1.24,
+      "max": 1.23,
       "mb": "LeoVegas (SE)",
-      "avg": 1.24,
+      "avg": 1.23,
       "n": 1
      },
      "under": {
-      "max": 3.3,
+      "max": 3.35,
       "mb": "LeoVegas (SE)",
-      "avg": 3.3,
+      "avg": 3.35,
       "n": 1
      }
     },
@@ -506,15 +379,503 @@
      }
     }
    },
-   "ev_id": "59173e89b34c91bdb63264dfe7bc8d44",
+   "ev_id": "b8a1f873d3951ef7d81eac51e422e5e3",
    "ev": [
-    "Coventry City",
-    "Brentford"
+    "Arsenal",
+    "Ipswich Town"
    ],
-   "t": "2026-12-30T19:30:00Z",
-   "at": "2026-12-29T00:55:05Z"
+   "t": "2027-01-02T15:00:00Z",
+   "at": "2026-12-31T08:18:09Z"
   },
-  "5795587": {
+  "5795597": {
+   "bk": [
+    "LeoVegas (SE)",
+    "MyBookie.ag",
+    "Pinnacle"
+   ],
+   "n": 3,
+   "lines": {
+    "10.0": {
+     "over": {
+      "max": 1.91,
+      "mb": "Pinnacle",
+      "avg": 1.91,
+      "n": 1
+     },
+     "under": {
+      "max": 1.93,
+      "mb": "Pinnacle",
+      "avg": 1.93,
+      "n": 1
+     }
+    },
+    "9.0": {
+     "over": {
+      "max": 1.5,
+      "mb": "Pinnacle",
+      "avg": 1.5,
+      "n": 1
+     },
+     "under": {
+      "max": 2.52,
+      "mb": "Pinnacle",
+      "avg": 2.52,
+      "n": 1
+     }
+    },
+    "9.5": {
+     "over": {
+      "max": 1.7,
+      "mb": "Pinnacle",
+      "avg": 1.65,
+      "n": 2
+     },
+     "under": {
+      "max": 2.14,
+      "mb": "Pinnacle",
+      "avg": 2.11,
+      "n": 2
+     }
+    },
+    "10.5": {
+     "over": {
+      "max": 2.13,
+      "mb": "Pinnacle",
+      "avg": 2.03,
+      "n": 3
+     },
+     "under": {
+      "max": 1.72,
+      "mb": "MyBookie.ag",
+      "avg": 1.703,
+      "n": 3
+     }
+    },
+    "11.0": {
+     "over": {
+      "max": 2.47,
+      "mb": "Pinnacle",
+      "avg": 2.47,
+      "n": 1
+     },
+     "under": {
+      "max": 1.52,
+      "mb": "Pinnacle",
+      "avg": 1.52,
+      "n": 1
+     }
+    },
+    "8.5": {
+     "over": {
+      "max": 1.35,
+      "mb": "LeoVegas (SE)",
+      "avg": 1.35,
+      "n": 1
+     },
+     "under": {
+      "max": 2.7,
+      "mb": "LeoVegas (SE)",
+      "avg": 2.7,
+      "n": 1
+     }
+    },
+    "11.5": {
+     "over": {
+      "max": 2.45,
+      "mb": "LeoVegas (SE)",
+      "avg": 2.45,
+      "n": 1
+     },
+     "under": {
+      "max": 1.42,
+      "mb": "LeoVegas (SE)",
+      "avg": 1.42,
+      "n": 1
+     }
+    },
+    "12.5": {
+     "over": {
+      "max": 3.15,
+      "mb": "LeoVegas (SE)",
+      "avg": 3.15,
+      "n": 1
+     },
+     "under": {
+      "max": 1.26,
+      "mb": "LeoVegas (SE)",
+      "avg": 1.26,
+      "n": 1
+     }
+    }
+   },
+   "ev_id": "65fb374c9824e5fc73c075002d5bf2d9",
+   "ev": [
+    "Brentford",
+    "Crystal Palace"
+   ],
+   "t": "2027-01-02T15:00:00Z",
+   "at": "2026-12-31T08:18:09Z"
+  },
+  "5795601": {
+   "bk": [
+    "LeoVegas (SE)",
+    "MyBookie.ag",
+    "Pinnacle"
+   ],
+   "n": 3,
+   "lines": {
+    "10.5": {
+     "over": {
+      "max": 1.94,
+      "mb": "Pinnacle",
+      "avg": 1.873,
+      "n": 3
+     },
+     "under": {
+      "max": 1.89,
+      "mb": "Pinnacle",
+      "avg": 1.84,
+      "n": 3
+     }
+    },
+    "9.5": {
+     "over": {
+      "max": 1.56,
+      "mb": "Pinnacle",
+      "avg": 1.53,
+      "n": 2
+     },
+     "under": {
+      "max": 2.37,
+      "mb": "Pinnacle",
+      "avg": 2.31,
+      "n": 2
+     }
+    },
+    "10.0": {
+     "over": {
+      "max": 1.71,
+      "mb": "Pinnacle",
+      "avg": 1.71,
+      "n": 1
+     },
+     "under": {
+      "max": 2.12,
+      "mb": "Pinnacle",
+      "avg": 2.12,
+      "n": 1
+     }
+    },
+    "11.0": {
+     "over": {
+      "max": 2.2,
+      "mb": "Pinnacle",
+      "avg": 2.2,
+      "n": 1
+     },
+     "under": {
+      "max": 1.66,
+      "mb": "Pinnacle",
+      "avg": 1.66,
+      "n": 1
+     }
+    },
+    "11.5": {
+     "over": {
+      "max": 2.45,
+      "mb": "Pinnacle",
+      "avg": 2.35,
+      "n": 2
+     },
+     "under": {
+      "max": 1.52,
+      "mb": "Pinnacle",
+      "avg": 1.51,
+      "n": 2
+     }
+    },
+    "8.5": {
+     "over": {
+      "max": 1.3,
+      "mb": "LeoVegas (SE)",
+      "avg": 1.3,
+      "n": 1
+     },
+     "under": {
+      "max": 2.95,
+      "mb": "LeoVegas (SE)",
+      "avg": 2.95,
+      "n": 1
+     }
+    },
+    "12.5": {
+     "over": {
+      "max": 2.85,
+      "mb": "LeoVegas (SE)",
+      "avg": 2.85,
+      "n": 1
+     },
+     "under": {
+      "max": 1.32,
+      "mb": "LeoVegas (SE)",
+      "avg": 1.32,
+      "n": 1
+     }
+    }
+   },
+   "ev_id": "0adfaae378e6b3c226a470a9b771409e",
+   "ev": [
+    "Liverpool",
+    "Coventry City"
+   ],
+   "t": "2027-01-02T15:00:00Z",
+   "at": "2026-12-31T08:18:09Z"
+  },
+  "5795603": {
+   "bk": [
+    "LeoVegas (SE)",
+    "MyBookie.ag",
+    "Pinnacle"
+   ],
+   "n": 3,
+   "lines": {
+    "9.0": {
+     "over": {
+      "max": 1.83,
+      "mb": "Pinnacle",
+      "avg": 1.83,
+      "n": 1
+     },
+     "under": {
+      "max": 2.0,
+      "mb": "Pinnacle",
+      "avg": 2.0,
+      "n": 1
+     }
+    },
+    "8.0": {
+     "over": {
+      "max": 1.45,
+      "mb": "Pinnacle",
+      "avg": 1.45,
+      "n": 1
+     },
+     "under": {
+      "max": 2.67,
+      "mb": "Pinnacle",
+      "avg": 2.67,
+      "n": 1
+     }
+    },
+    "8.5": {
+     "over": {
+      "max": 1.64,
+      "mb": "Pinnacle",
+      "avg": 1.62,
+      "n": 2
+     },
+     "under": {
+      "max": 2.24,
+      "mb": "Pinnacle",
+      "avg": 2.16,
+      "n": 2
+     }
+    },
+    "9.5": {
+     "over": {
+      "max": 2.06,
+      "mb": "MyBookie.ag",
+      "avg": 2.027,
+      "n": 3
+     },
+     "under": {
+      "max": 1.78,
+      "mb": "Pinnacle",
+      "avg": 1.71,
+      "n": 3
+     }
+    },
+    "10.0": {
+     "over": {
+      "max": 2.36,
+      "mb": "Pinnacle",
+      "avg": 2.36,
+      "n": 1
+     },
+     "under": {
+      "max": 1.57,
+      "mb": "Pinnacle",
+      "avg": 1.57,
+      "n": 1
+     }
+    },
+    "7.5": {
+     "over": {
+      "max": 1.35,
+      "mb": "LeoVegas (SE)",
+      "avg": 1.35,
+      "n": 1
+     },
+     "under": {
+      "max": 2.75,
+      "mb": "LeoVegas (SE)",
+      "avg": 2.75,
+      "n": 1
+     }
+    },
+    "10.5": {
+     "over": {
+      "max": 2.5,
+      "mb": "LeoVegas (SE)",
+      "avg": 2.5,
+      "n": 1
+     },
+     "under": {
+      "max": 1.4,
+      "mb": "LeoVegas (SE)",
+      "avg": 1.4,
+      "n": 1
+     }
+    },
+    "11.5": {
+     "over": {
+      "max": 3.3,
+      "mb": "LeoVegas (SE)",
+      "avg": 3.3,
+      "n": 1
+     },
+     "under": {
+      "max": 1.24,
+      "mb": "LeoVegas (SE)",
+      "avg": 1.24,
+      "n": 1
+     }
+    }
+   },
+   "ev_id": "cada5c8a52a62c6c13d3afe23ca1b4c5",
+   "ev": [
+    "Nottingham Forest",
+    "Fulham"
+   ],
+   "t": "2027-01-02T15:00:00Z",
+   "at": "2026-12-31T08:18:09Z"
+  },
+  "5795604": {
+   "bk": [
+    "LeoVegas (SE)",
+    "MyBookie.ag",
+    "Pinnacle"
+   ],
+   "n": 3,
+   "lines": {
+    "9.5": {
+     "over": {
+      "max": 1.92,
+      "mb": "Pinnacle",
+      "avg": 1.863,
+      "n": 3
+     },
+     "under": {
+      "max": 1.92,
+      "mb": "Pinnacle",
+      "avg": 1.853,
+      "n": 3
+     }
+    },
+    "8.5": {
+     "over": {
+      "max": 1.53,
+      "mb": "Pinnacle",
+      "avg": 1.505,
+      "n": 2
+     },
+     "under": {
+      "max": 2.43,
+      "mb": "Pinnacle",
+      "avg": 2.365,
+      "n": 2
+     }
+    },
+    "9.0": {
+     "over": {
+      "max": 1.68,
+      "mb": "Pinnacle",
+      "avg": 1.68,
+      "n": 1
+     },
+     "under": {
+      "max": 2.17,
+      "mb": "Pinnacle",
+      "avg": 2.17,
+      "n": 1
+     }
+    },
+    "10.0": {
+     "over": {
+      "max": 2.16,
+      "mb": "Pinnacle",
+      "avg": 2.16,
+      "n": 1
+     },
+     "under": {
+      "max": 1.68,
+      "mb": "Pinnacle",
+      "avg": 1.68,
+      "n": 1
+     }
+    },
+    "10.5": {
+     "over": {
+      "max": 2.41,
+      "mb": "Pinnacle",
+      "avg": 2.33,
+      "n": 2
+     },
+     "under": {
+      "max": 1.54,
+      "mb": "Pinnacle",
+      "avg": 1.52,
+      "n": 2
+     }
+    },
+    "7.5": {
+     "over": {
+      "max": 1.27,
+      "mb": "LeoVegas (SE)",
+      "avg": 1.27,
+      "n": 1
+     },
+     "under": {
+      "max": 3.1,
+      "mb": "LeoVegas (SE)",
+      "avg": 3.1,
+      "n": 1
+     }
+    },
+    "11.5": {
+     "over": {
+      "max": 2.9,
+      "mb": "LeoVegas (SE)",
+      "avg": 2.9,
+      "n": 1
+     },
+     "under": {
+      "max": 1.31,
+      "mb": "LeoVegas (SE)",
+      "avg": 1.31,
+      "n": 1
+     }
+    }
+   },
+   "ev_id": "ffc65ae8ead9100f9beb4b2f1733b70f",
+   "ev": [
+    "Sunderland",
+    "Hull City"
+   ],
+   "t": "2027-01-02T15:00:00Z",
+   "at": "2026-12-31T08:18:09Z"
+  },
+  "5795595": {
    "bk": [
     "LeoVegas (SE)",
     "Pinnacle"
@@ -523,368 +884,9 @@
    "lines": {
     "10.0": {
      "over": {
-      "max": 1.93,
+      "max": 2.01,
       "mb": "Pinnacle",
-      "avg": 1.93,
-      "n": 1
-     },
-     "under": {
-      "max": 1.91,
-      "mb": "Pinnacle",
-      "avg": 1.91,
-      "n": 1
-     }
-    },
-    "9.0": {
-     "over": {
-      "max": 1.52,
-      "mb": "Pinnacle",
-      "avg": 1.52,
-      "n": 1
-     },
-     "under": {
-      "max": 2.45,
-      "mb": "Pinnacle",
-      "avg": 2.45,
-      "n": 1
-     }
-    },
-    "9.5": {
-     "over": {
-      "max": 1.73,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.725,
-      "n": 2
-     },
-     "under": {
-      "max": 2.11,
-      "mb": "Pinnacle",
-      "avg": 1.995,
-      "n": 2
-     }
-    },
-    "10.5": {
-     "over": {
-      "max": 2.15,
-      "mb": "LeoVegas (SE)",
-      "avg": 2.14,
-      "n": 2
-     },
-     "under": {
-      "max": 1.7,
-      "mb": "Pinnacle",
-      "avg": 1.625,
-      "n": 2
-     }
-    },
-    "11.0": {
-     "over": {
-      "max": 2.45,
-      "mb": "Pinnacle",
-      "avg": 2.45,
-      "n": 1
-     },
-     "under": {
-      "max": 1.53,
-      "mb": "Pinnacle",
-      "avg": 1.53,
-      "n": 1
-     }
-    },
-    "7.5": {
-     "over": {
-      "max": 1.24,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.24,
-      "n": 1
-     },
-     "under": {
-      "max": 3.25,
-      "mb": "LeoVegas (SE)",
-      "avg": 3.25,
-      "n": 1
-     }
-    },
-    "8.5": {
-     "over": {
-      "max": 1.44,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.44,
-      "n": 1
-     },
-     "under": {
-      "max": 2.4,
-      "mb": "LeoVegas (SE)",
-      "avg": 2.4,
-      "n": 1
-     }
-    },
-    "11.5": {
-     "over": {
-      "max": 2.75,
-      "mb": "LeoVegas (SE)",
-      "avg": 2.75,
-      "n": 1
-     },
-     "under": {
-      "max": 1.35,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.35,
-      "n": 1
-     }
-    }
-   },
-   "ev_id": "614e16c3fea8e90c03ccb61f5f66eea7",
-   "ev": [
-    "Crystal Palace",
-    "Bournemouth"
-   ],
-   "t": "2026-12-30T19:30:00Z",
-   "at": "2026-12-29T00:55:05Z"
-  },
-  "5795589": {
-   "bk": [
-    "LeoVegas (SE)",
-    "MyBookie.ag",
-    "Pinnacle"
-   ],
-   "n": 3,
-   "lines": {
-    "9.5": {
-     "over": {
-      "max": 1.83,
-      "mb": "Pinnacle",
-      "avg": 1.783,
-      "n": 3
-     },
-     "under": {
-      "max": 1.99,
-      "mb": "Pinnacle",
-      "avg": 1.93,
-      "n": 3
-     }
-    },
-    "8.5": {
-     "over": {
-      "max": 1.49,
-      "mb": "Pinnacle",
-      "avg": 1.465,
-      "n": 2
-     },
-     "under": {
-      "max": 2.55,
-      "mb": "Pinnacle",
-      "avg": 2.475,
-      "n": 2
-     }
-    },
-    "9.0": {
-     "over": {
-      "max": 1.61,
-      "mb": "Pinnacle",
-      "avg": 1.61,
-      "n": 1
-     },
-     "under": {
-      "max": 2.29,
-      "mb": "Pinnacle",
-      "avg": 2.29,
-      "n": 1
-     }
-    },
-    "10.0": {
-     "over": {
-      "max": 2.04,
-      "mb": "Pinnacle",
-      "avg": 2.04,
-      "n": 1
-     },
-     "under": {
-      "max": 1.77,
-      "mb": "Pinnacle",
-      "avg": 1.77,
-      "n": 1
-     }
-    },
-    "10.5": {
-     "over": {
-      "max": 2.27,
-      "mb": "Pinnacle",
-      "avg": 2.21,
-      "n": 2
-     },
-     "under": {
-      "max": 1.61,
-      "mb": "Pinnacle",
-      "avg": 1.58,
-      "n": 2
-     }
-    },
-    "7.5": {
-     "over": {
-      "max": 1.25,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.25,
-      "n": 1
-     },
-     "under": {
-      "max": 3.25,
-      "mb": "LeoVegas (SE)",
-      "avg": 3.25,
-      "n": 1
-     }
-    },
-    "11.5": {
-     "over": {
-      "max": 2.75,
-      "mb": "LeoVegas (SE)",
-      "avg": 2.75,
-      "n": 1
-     },
-     "under": {
-      "max": 1.33,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.33,
-      "n": 1
-     }
-    }
-   },
-   "ev_id": "dd26c58d8d16d61459d2f466db206ed5",
-   "ev": [
-    "Fulham",
-    "Arsenal"
-   ],
-   "t": "2026-12-30T19:30:00Z",
-   "at": "2026-12-29T00:55:05Z"
-  },
-  "5795592": {
-   "bk": [
-    "LeoVegas (SE)",
-    "MyBookie.ag",
-    "Pinnacle"
-   ],
-   "n": 3,
-   "lines": {
-    "9.5": {
-     "over": {
-      "max": 1.85,
-      "mb": "Pinnacle",
-      "avg": 1.803,
-      "n": 3
-     },
-     "under": {
-      "max": 1.98,
-      "mb": "Pinnacle",
-      "avg": 1.92,
-      "n": 3
-     }
-    },
-    "8.5": {
-     "over": {
-      "max": 1.48,
-      "mb": "Pinnacle",
-      "avg": 1.46,
-      "n": 2
-     },
-     "under": {
-      "max": 2.58,
-      "mb": "Pinnacle",
-      "avg": 2.49,
-      "n": 2
-     }
-    },
-    "9.0": {
-     "over": {
-      "max": 1.61,
-      "mb": "Pinnacle",
-      "avg": 1.61,
-      "n": 1
-     },
-     "under": {
-      "max": 2.29,
-      "mb": "Pinnacle",
-      "avg": 2.29,
-      "n": 1
-     }
-    },
-    "10.0": {
-     "over": {
-      "max": 2.07,
-      "mb": "Pinnacle",
-      "avg": 2.07,
-      "n": 1
-     },
-     "under": {
-      "max": 1.75,
-      "mb": "Pinnacle",
-      "avg": 1.75,
-      "n": 1
-     }
-    },
-    "10.5": {
-     "over": {
-      "max": 2.3,
-      "mb": "Pinnacle",
-      "avg": 2.225,
-      "n": 2
-     },
-     "under": {
-      "max": 1.59,
-      "mb": "Pinnacle",
-      "avg": 1.57,
-      "n": 2
-     }
-    },
-    "7.5": {
-     "over": {
-      "max": 1.25,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.25,
-      "n": 1
-     },
-     "under": {
-      "max": 3.25,
-      "mb": "LeoVegas (SE)",
-      "avg": 3.25,
-      "n": 1
-     }
-    },
-    "11.5": {
-     "over": {
-      "max": 2.75,
-      "mb": "LeoVegas (SE)",
-      "avg": 2.75,
-      "n": 1
-     },
-     "under": {
-      "max": 1.33,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.33,
-      "n": 1
-     }
-    }
-   },
-   "ev_id": "f75d58e41afc77de7f5e1fbf892a579d",
-   "ev": [
-    "Manchester United",
-    "Sunderland"
-   ],
-   "t": "2026-12-30T19:30:00Z",
-   "at": "2026-12-29T00:55:05Z"
-  },
-  "5795593": {
-   "bk": [
-    "LeoVegas (SE)",
-    "MyBookie.ag",
-    "Pinnacle"
-   ],
-   "n": 3,
-   "lines": {
-    "10.0": {
-     "over": {
-      "max": 2.02,
-      "mb": "Pinnacle",
-      "avg": 2.02,
+      "avg": 2.01,
       "n": 1
      },
      "under": {
@@ -896,15 +898,15 @@
     },
     "9.0": {
      "over": {
-      "max": 1.56,
+      "max": 1.57,
       "mb": "Pinnacle",
-      "avg": 1.56,
+      "avg": 1.57,
       "n": 1
      },
      "under": {
-      "max": 2.36,
+      "max": 2.34,
       "mb": "Pinnacle",
-      "avg": 2.36,
+      "avg": 2.34,
       "n": 1
      }
     },
@@ -912,96 +914,182 @@
      "over": {
       "max": 1.79,
       "mb": "Pinnacle",
-      "avg": 1.77,
-      "n": 3
+      "avg": 1.73,
+      "n": 2
      },
      "under": {
-      "max": 2.02,
+      "max": 2.03,
       "mb": "Pinnacle",
-      "avg": 1.947,
-      "n": 3
+      "avg": 2.005,
+      "n": 2
      }
     },
     "10.5": {
      "over": {
       "max": 2.24,
       "mb": "Pinnacle",
-      "avg": 2.18,
+      "avg": 2.145,
       "n": 2
      },
      "under": {
       "max": 1.64,
       "mb": "Pinnacle",
-      "avg": 1.595,
+      "avg": 1.63,
       "n": 2
      }
     },
     "11.0": {
      "over": {
-      "max": 2.59,
+      "max": 2.62,
       "mb": "Pinnacle",
-      "avg": 2.59,
+      "avg": 2.62,
       "n": 1
      },
      "under": {
-      "max": 1.47,
+      "max": 1.46,
       "mb": "Pinnacle",
-      "avg": 1.47,
+      "avg": 1.46,
       "n": 1
      }
     },
     "7.5": {
      "over": {
-      "max": 1.24,
+      "max": 1.22,
       "mb": "LeoVegas (SE)",
-      "avg": 1.24,
+      "avg": 1.22,
       "n": 1
      },
      "under": {
-      "max": 3.3,
+      "max": 3.5,
       "mb": "LeoVegas (SE)",
-      "avg": 3.3,
+      "avg": 3.5,
       "n": 1
      }
     },
     "8.5": {
      "over": {
-      "max": 1.44,
+      "max": 1.4,
       "mb": "LeoVegas (SE)",
-      "avg": 1.44,
+      "avg": 1.4,
       "n": 1
      },
      "under": {
-      "max": 2.4,
+      "max": 2.55,
       "mb": "LeoVegas (SE)",
-      "avg": 2.4,
+      "avg": 2.55,
       "n": 1
      }
     },
     "11.5": {
      "over": {
-      "max": 2.7,
+      "max": 2.6,
       "mb": "LeoVegas (SE)",
-      "avg": 2.7,
+      "avg": 2.6,
       "n": 1
      },
      "under": {
-      "max": 1.35,
+      "max": 1.38,
       "mb": "LeoVegas (SE)",
-      "avg": 1.35,
+      "avg": 1.38,
       "n": 1
      }
     }
    },
-   "ev_id": "7173e037440dfe4d2677523af25d7a9c",
+   "ev_id": "abc1f8407d11fdad443f46c5e26ae3ed",
    "ev": [
-    "Newcastle United",
-    "Nottingham Forest"
+    "Bournemouth",
+    "Aston Villa"
    ],
-   "t": "2026-12-30T19:30:00Z",
-   "at": "2026-12-29T00:55:05Z"
+   "t": "2027-01-02T17:30:00Z",
+   "at": "2026-12-31T08:18:09Z"
   },
-  "5795585": {
+  "5795599": {
+   "bk": [
+    "LeoVegas (SE)",
+    "Pinnacle"
+   ],
+   "n": 2,
+   "lines": {
+    "10.5": {
+     "over": {
+      "max": 1.96,
+      "mb": "Pinnacle",
+      "avg": 1.895,
+      "n": 2
+     },
+     "under": {
+      "max": 1.86,
+      "mb": "Pinnacle",
+      "avg": 1.78,
+      "n": 2
+     }
+    },
+    "9.5": {
+     "over": {
+      "max": 1.58,
+      "mb": "Pinnacle",
+      "avg": 1.58,
+      "n": 1
+     },
+     "under": {
+      "max": 2.33,
+      "mb": "Pinnacle",
+      "avg": 2.33,
+      "n": 1
+     }
+    },
+    "10.0": {
+     "over": {
+      "max": 1.74,
+      "mb": "Pinnacle",
+      "avg": 1.74,
+      "n": 1
+     },
+     "under": {
+      "max": 2.09,
+      "mb": "Pinnacle",
+      "avg": 2.09,
+      "n": 1
+     }
+    },
+    "11.0": {
+     "over": {
+      "max": 2.22,
+      "mb": "Pinnacle",
+      "avg": 2.22,
+      "n": 1
+     },
+     "under": {
+      "max": 1.65,
+      "mb": "Pinnacle",
+      "avg": 1.65,
+      "n": 1
+     }
+    },
+    "11.5": {
+     "over": {
+      "max": 2.46,
+      "mb": "Pinnacle",
+      "avg": 2.46,
+      "n": 1
+     },
+     "under": {
+      "max": 1.52,
+      "mb": "Pinnacle",
+      "avg": 1.52,
+      "n": 1
+     }
+    }
+   },
+   "ev_id": "6776264263d5e568f589adf3611aea7b",
+   "ev": [
+    "Chelsea",
+    "Newcastle United"
+   ],
+   "t": "2027-01-03T14:00:00Z",
+   "at": "2026-12-31T08:18:09Z"
+  },
+  "5795602": {
    "bk": [
     "LeoVegas (SE)",
     "MyBookie.ag",
@@ -1011,13 +1099,13 @@
    "lines": {
     "10.5": {
      "over": {
-      "max": 1.88,
-      "mb": "MyBookie.ag",
-      "avg": 1.83,
+      "max": 1.91,
+      "mb": "Pinnacle",
+      "avg": 1.82,
       "n": 3
      },
      "under": {
-      "max": 2.02,
+      "max": 1.93,
       "mb": "Pinnacle",
       "avg": 1.88,
       "n": 3
@@ -1025,220 +1113,76 @@
     },
     "9.5": {
      "over": {
-      "max": 1.5,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.495,
-      "n": 2
+      "max": 1.54,
+      "mb": "Pinnacle",
+      "avg": 1.54,
+      "n": 1
      },
      "under": {
-      "max": 2.54,
+      "max": 2.42,
       "mb": "Pinnacle",
-      "avg": 2.395,
-      "n": 2
+      "avg": 2.42,
+      "n": 1
      }
     },
     "10.0": {
      "over": {
-      "max": 1.61,
+      "max": 1.68,
       "mb": "Pinnacle",
-      "avg": 1.61,
+      "avg": 1.68,
       "n": 1
      },
      "under": {
-      "max": 2.3,
+      "max": 2.17,
       "mb": "Pinnacle",
-      "avg": 2.3,
+      "avg": 2.17,
       "n": 1
      }
     },
     "11.0": {
      "over": {
-      "max": 2.01,
+      "max": 2.14,
       "mb": "Pinnacle",
-      "avg": 2.01,
+      "avg": 2.14,
       "n": 1
      },
      "under": {
-      "max": 1.8,
+      "max": 1.7,
       "mb": "Pinnacle",
-      "avg": 1.8,
+      "avg": 1.7,
       "n": 1
      }
     },
     "11.5": {
      "over": {
-      "max": 2.23,
+      "max": 2.38,
       "mb": "Pinnacle",
-      "avg": 2.215,
-      "n": 2
+      "avg": 2.38,
+      "n": 1
      },
      "under": {
-      "max": 1.63,
+      "max": 1.56,
       "mb": "Pinnacle",
-      "avg": 1.575,
-      "n": 2
-     }
-    },
-    "8.5": {
-     "over": {
-      "max": 1.29,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.29,
-      "n": 1
-     },
-     "under": {
-      "max": 3.0,
-      "mb": "LeoVegas (SE)",
-      "avg": 3.0,
-      "n": 1
-     }
-    },
-    "12.5": {
-     "over": {
-      "max": 2.8,
-      "mb": "LeoVegas (SE)",
-      "avg": 2.8,
-      "n": 1
-     },
-     "under": {
-      "max": 1.32,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.32,
+      "avg": 1.56,
       "n": 1
      }
     }
    },
-   "ev_id": "3a22512dccf13c475e6592e80fc898e3",
+   "ev_id": "71ae98755d91051c7f0644ef3f811520",
    "ev": [
-    "Aston Villa",
-    "Liverpool"
+    "Manchester City",
+    "Tottenham Hotspur"
    ],
-   "t": "2026-12-30T20:15:00Z",
-   "at": "2026-12-29T00:55:05Z"
-  },
-  "5795591": {
-   "bk": [
-    "LeoVegas (SE)",
-    "MyBookie.ag",
-    "Pinnacle"
-   ],
-   "n": 3,
-   "lines": {
-    "9.5": {
-     "over": {
-      "max": 1.81,
-      "mb": "Pinnacle",
-      "avg": 1.783,
-      "n": 3
-     },
-     "under": {
-      "max": 2.02,
-      "mb": "Pinnacle",
-      "avg": 1.933,
-      "n": 3
-     }
-    },
-    "8.5": {
-     "over": {
-      "max": 1.47,
-      "mb": "Pinnacle",
-      "avg": 1.455,
-      "n": 2
-     },
-     "under": {
-      "max": 2.59,
-      "mb": "Pinnacle",
-      "avg": 2.495,
-      "n": 2
-     }
-    },
-    "9.0": {
-     "over": {
-      "max": 1.6,
-      "mb": "Pinnacle",
-      "avg": 1.6,
-      "n": 1
-     },
-     "under": {
-      "max": 2.32,
-      "mb": "Pinnacle",
-      "avg": 2.32,
-      "n": 1
-     }
-    },
-    "10.0": {
-     "over": {
-      "max": 2.01,
-      "mb": "Pinnacle",
-      "avg": 2.01,
-      "n": 1
-     },
-     "under": {
-      "max": 1.8,
-      "mb": "Pinnacle",
-      "avg": 1.8,
-      "n": 1
-     }
-    },
-    "10.5": {
-     "over": {
-      "max": 2.23,
-      "mb": "Pinnacle",
-      "avg": 2.19,
-      "n": 2
-     },
-     "under": {
-      "max": 1.63,
-      "mb": "Pinnacle",
-      "avg": 1.59,
-      "n": 2
-     }
-    },
-    "7.5": {
-     "over": {
-      "max": 1.25,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.25,
-      "n": 1
-     },
-     "under": {
-      "max": 3.25,
-      "mb": "LeoVegas (SE)",
-      "avg": 3.25,
-      "n": 1
-     }
-    },
-    "11.5": {
-     "over": {
-      "max": 2.75,
-      "mb": "LeoVegas (SE)",
-      "avg": 2.75,
-      "n": 1
-     },
-     "under": {
-      "max": 1.33,
-      "mb": "LeoVegas (SE)",
-      "avg": 1.33,
-      "n": 1
-     }
-    }
-   },
-   "ev_id": "9c2249676e25040a6e28e430b8067ed3",
-   "ev": [
-    "Ipswich Town",
-    "Chelsea"
-   ],
-   "t": "2026-12-30T20:15:00Z",
-   "at": "2026-12-29T00:55:05Z"
+   "t": "2027-01-03T16:30:00Z",
+   "at": "2026-12-31T08:18:09Z"
   }
  },
  "it": {
   "src": "OddsPapi (oddspapi.io) · bookmaker italiani · Over/Under corner",
-  "ok": 7,
+  "ok": 8,
   "books": [
    "Sisal",
    "SNAI",
-   "Eurobet",
    "GoldBet",
    "Lottomatica",
    "Planetwin365",
@@ -1259,8 +1203,8 @@
    "11.5",
    "12.5"
   ],
-  "at": "2026-12-30T08:17:58Z",
-  "used_month": 59,
+  "at": "2026-12-31T08:18:40Z",
+  "used_month": 68,
   "limit": 250
  }
 }

@@ -107,3 +107,14 @@
 {"t": "2026-12-30T08:17:59Z", "path": "/v4/account", "status": 200, "billable": false}
 {"t": "2026-12-30T22:23:33Z", "path": "/v4/account", "status": 200, "billable": false}
 {"t": "2026-12-30T22:23:33Z", "path": "/v4/account", "status": 429, "billable": false}
+{"t": "2026-12-31T08:18:19Z", "path": "/v4/account", "status": 200, "billable": false}
+{"t": "2026-12-31T08:18:19Z", "path": "/v4/fixtures", "status": 200, "billable": true}
+{"t": "2026-12-31T08:18:21Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2026-12-31T08:18:24Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2026-12-31T08:18:26Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2026-12-31T08:18:29Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2026-12-31T08:18:31Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2026-12-31T08:18:35Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2026-12-31T08:18:37Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2026-12-31T08:18:40Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2026-12-31T08:18:41Z", "path": "/v4/account", "status": 200, "billable": false}
