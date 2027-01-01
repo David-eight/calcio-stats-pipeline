@@ -828,3 +828,14 @@
 {"t": "2027-01-01T08:45:42+00:00", "path": "/sports/soccer_brazil_campeonato/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "486", "x-requests-used": "14", "x-requests-last": "0"}
 {"t": "2027-01-01T08:45:42+00:00", "path": "/sports/soccer_argentina_primera_division/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "486", "x-requests-used": "14", "x-requests-last": "0"}
 {"t": "2027-01-01T08:45:42+00:00", "path": "/sports/soccer_usa_mls/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "486", "x-requests-used": "14", "x-requests-last": "0"}
+{"t": "2027-01-01T22:29:07+00:00", "path": "/sports/soccer_germany_bundesliga/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "486", "x-requests-used": "14", "x-requests-last": "0"}
+{"t": "2027-01-01T22:29:07+00:00", "path": "/sports/soccer_uefa_champs_league/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "486", "x-requests-used": "14", "x-requests-last": "0"}
+{"t": "2027-01-01T22:29:07+00:00", "path": "/sports/soccer_uefa_europa_league/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "486", "x-requests-used": "14", "x-requests-last": "0"}
+{"t": "2027-01-01T22:29:07+00:00", "path": "/sports/soccer_uefa_europa_conference_league/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "486", "x-requests-used": "14", "x-requests-last": "0"}
+{"t": "2027-01-01T22:29:07+00:00", "path": "/sports/soccer_italy_serie_b/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "486", "x-requests-used": "14", "x-requests-last": "0"}
+{"t": "2027-01-01T22:29:07+00:00", "path": "/sports/soccer_netherlands_eredivisie/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "486", "x-requests-used": "14", "x-requests-last": "0"}
+{"t": "2027-01-01T22:29:07+00:00", "path": "/sports/soccer_turkey_super_league/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "486", "x-requests-used": "14", "x-requests-last": "0"}
+{"t": "2027-01-01T22:29:07+00:00", "path": "/sports/soccer_germany_bundesliga2/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "486", "x-requests-used": "14", "x-requests-last": "0"}
+{"t": "2027-01-01T22:29:07+00:00", "path": "/sports/soccer_brazil_campeonato/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "486", "x-requests-used": "14", "x-requests-last": "0"}
+{"t": "2027-01-01T22:29:07+00:00", "path": "/sports/soccer_argentina_primera_division/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "486", "x-requests-used": "14", "x-requests-last": "0"}
+{"t": "2027-01-01T22:29:07+00:00", "path": "/sports/soccer_usa_mls/events", "status": 200, "cost_expected": 0, "x-requests-remaining": "486", "x-requests-used": "14", "x-requests-last": "0"}
