@@ -137,3 +137,15 @@
 {"t": "2027-01-01T22:30:43Z", "path": "/v4/odds", "status": 200, "billable": true}
 {"t": "2027-01-01T22:30:46Z", "path": "/v4/odds", "status": 200, "billable": true}
 {"t": "2027-01-01T22:30:49Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2027-01-02T08:28:11Z", "path": "/v4/account", "status": 200, "billable": false}
+{"t": "2027-01-02T08:28:12Z", "path": "/v4/fixtures", "status": 200, "billable": true}
+{"t": "2027-01-02T08:28:14Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2027-01-02T08:28:17Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2027-01-02T08:28:20Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2027-01-02T08:28:23Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2027-01-02T08:28:26Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2027-01-02T08:28:29Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2027-01-02T08:28:30Z", "path": "/v4/account", "status": 200, "billable": false}
+{"t": "2027-01-02T08:28:33Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2027-01-02T08:28:36Z", "path": "/v4/odds", "status": 200, "billable": true}
+{"t": "2027-01-02T08:28:39Z", "path": "/v4/odds", "status": 200, "billable": true}
